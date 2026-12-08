@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReWe Master-Quiz · 8-Formate-Chaos-Engine</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-kicker">HOFA Rechnungswesen / Controlling · Klausur-Hardcore</span>
+        <h1 class="brand-title">ReWe Master-Quiz (228 Fragen · 8 Formate)</h1>
+      </div>
+      <div class="topbar-actions">
+        <button id="themeToggle" class="btn">☀️ Hell</button>
+        <button id="resetProgressBtn" class="btn btn-danger">Fortschritt zurücksetzen</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:1.15rem;">Gesamtfortschritt über alle 4 Module</h2>
+          <div class="small-muted" id="hubSubtitle">Lokale Speicherung im Browser (GitHub Pages kompatibel)</div>
+        </div>
+        <span class="badge badge-hardcore">8-FORMATE-CHAOS-ENGINE</span>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">Fragen gesamt</div>
+          <div class="stat-val" id="statTotal">228</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Gemeistert</div>
+          <div class="stat-val" style="color:var(--success);" id="statSolved">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Offene Fehler</div>
+          <div class="stat-val" style="color:var(--danger);" id="statWrong">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Gesamtquote</div>
+          <div class="stat-val" style="color:var(--accent);" id="statPct">0 %</div>
+        </div>
+      </div>
+
+      <div class="progress-track" style="margin-top:12px;">
+        <div class="progress-fill" id="hubProgressFill"></div>
+      </div>
+    </section>
+
+    <section class="module-grid" id="moduleGrid"></section>
+
+    <section class="card" style="margin-top:20px;">
+      <h2 style="margin:0 0 6px;font-size:1.05rem;">Die 8 Hardcore-Fragetypen der Chaos-Engine</h2>
+      <p class="small-muted" style="margin:0;">Alle 4 Module kombinieren akademisch verschachtelte Fallkonstruktionen mit textmengenabhängigem Zeit-Stress-Modus:</p>
+      <div class="format-legend">
+        <div class="legend-item"><strong>1. Zwillingsmatrix</strong>Zwei scharf abgegrenzte Aussagen (I &amp; II) – nur I, nur II, beide oder keine?</div>
+        <div class="legend-item"><strong>2. Negativ-Falle</strong>Finde exakt die EINE falsche oder unzulässige Aussage unter plausiblen Fachsätzen.</div>
+        <div class="legend-item"><strong>3. All-Quantor-Falle</strong>Entlarve „immer“, „ausnahmslos“ &amp; „niemals“ anhand versteckter Ausnahmeregeln.</div>
+        <div class="legend-item"><strong>4. „Weil“-Kausalfalle</strong>Prüfe Behauptung, Begründung UND ob die logische Kausalität tatsächlich trägt.</div>
+        <div class="legend-item"><strong>5. Antwort-Raster</strong>4 Geschäftsvorfälle gleichzeitig fehlerfrei in Spalten (GE/NE/KK/BE, ARAP/PRAP etc.) sortieren.</div>
+        <div class="legend-item"><strong>6. Prozess-Reihenfolge</strong>Bringe Kreisläufe, Kalkulationsstufen &amp; Buchungsketten in die exakte Reihenfolge.</div>
+        <div class="legend-item"><strong>7. Mehrfachauswahl</strong>Markiere alle richtigen Aussagen – null Teilpunkte bei einer einzigen Fehlwahl.</div>
+        <div class="legend-item"><strong>8. Text-Minenfeld</strong>Klicke im dichten Fachtext direkt auf das eine falsche Segment [A–D].</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="./engine.js"></script>
+  <script>
+    const MODULES = [
+      {
+        id: "teil1",
+        file: "./teil1.html",
+        tag: "Modul 1 · 57 Fragen",
+        title: "ReWe-Kreislauf, Controlling & die 4 Wertebenen",
+        desc: "FiBu vs. KLR, externe Pflicht vs. interne Kür, 5-Phasen-Controlling-Kreislauf, Abweichungsanalyse, 3-Stufen-KLR (BAB) & alle 4 Stromgrößen inkl. AB 2.",
+        total: 57
+      },
+      {
+        id: "teil2",
+        file: "./teil2.html",
+        tag: "Modul 2 · 57 Fragen",
+        title: "Zeitliche & Sachliche Abgrenzung (GE, NE, BE)",
+        desc: "ARAP, PRAP, sonst. Ford./Verb., Rückstellungen, 3 Kriterien der sachlichen Abgrenzung, AB 1a (Hotel A vs. B), AB 3–7 & Richtig/Falsch-Fallen.",
+        total: 57
+      },
+      {
+        id: "teil3",
+        file: "./teil3.html",
+        tag: "Modul 3 · 57 Fragen",
+        title: "Kostenarten & Kalkulatorische Kosten",
+        desc: "Zweckaufwand/Grundkosten vs. Anders- & Zusatzkosten, alle 5 kalk. Kostenarten (UN-Lohn, AfA/WBK, Zinsen, Miete, Wagnisse), Rechtsformen & 10-Jahres-AfA.",
+        total: 57
+      },
+      {
+        id: "teil4",
+        file: "./teil4.html",
+        tag: "Modul 4 · 57 Fragen",
+        title: "Buchungssätze, Ergebnistabelle & Finanzkennzahlen",
+        desc: "Buchungssätze (Rechtsstand 2026: 7 %/19 %), Bruttolohn, KK (6980 an 6990), Aufgabe I & II, Leverage-Effekt, Umsatzrentabilität, Magisches Dreieck & Cashflow.",
+        total: 57
+      }
+    ];
+
+    window.ReWeQuizEngine.initTheme();
+
+    function renderHub() {
+      const store = window.ReWeQuizEngine.loadStore();
+      const grid = document.getElementById("moduleGrid");
+      grid.innerHTML = "";
+      let totalQ = 0, totalSolved = 0, totalWrong = 0;
+
+      MODULES.forEach(m => {
+        const st = store[m.id] || { answered: {}, wrongIds: [], bestPct: 0 };
+        const solved = Object.values(st.answered || {}).filter(Boolean).length;
+        const wrong = (st.wrongIds || []).length;
+        const pct = Math.round((solved / m.total) * 100);
+        totalQ += m.total;
+        totalSolved += solved;
+        totalWrong += wrong;
+
+        const card = document.createElement("div");
+        card.className = "module-card";
+        card.innerHTML = `
+          <div>
+            <span class="module-tag">${m.tag}</span>
+            <h3>${m.title}</h3>
+            <p>${m.desc}</p>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;margin-bottom:6px;">
+              <span>Gemeistert: ${solved}/${m.total} (${pct} %)</span>
+              <span style="color:${wrong > 0 ? 'var(--danger)' : 'var(--success)'};">${wrong} Fehler</span>
+            </div>
+            <div class="progress-track" style="margin-bottom:12px;">
+              <div class="progress-fill" style="width:${pct}%;"></div>
+            </div>
+            <a class="btn btn-primary" style="width:100%;" href="${m.file}">Modul starten →</a>
+          </div>`;
+        grid.appendChild(card);
+      });
+
+      const allPct = Math.round((totalSolved / totalQ) * 100);
+      document.getElementById("statTotal").textContent = totalQ;
+      document.getElementById("statSolved").textContent = totalSolved;
+      document.getElementById("statWrong").textContent = totalWrong;
+      document.getElementById("statPct").textContent = allPct + " %";
+      document.getElementById("hubProgressFill").style.width = allPct + "%";
+    }
+
+    document.getElementById("resetProgressBtn").onclick = () => {
+      if (confirm("Wirklich den gesamten gespeicherten Fortschritt aller 4 Module löschen?")) {
+        localStorage.removeItem("rewe_master_quiz_v1");
+        renderHub();
+      }
+    };
+
+    renderHub();
+  </script>
+</body>
+</html>

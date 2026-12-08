@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modul 2: Zeitliche & Sachliche Abgrenzung (GE, NE, BE) · ReWe Master-Quiz</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-kicker">ReWe Master-Quiz · Teil 2 von 4</span>
+        <h1 class="brand-title">Modul 2: Zeitliche & Sachliche Abgrenzung (GE, NE, BE)</h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="./index.html" class="btn">← Hub</a>
+        <button id="themeToggle" class="btn">☀️ Hell</button>
+      </div>
+    </header>
+
+    <!-- Setup View -->
+    <section class="card" id="setupView">
+      <h2 style="margin:0 0 6px;font-size:1.1rem;">Modul-Konfiguration (8-Formate-Chaos-Engine)</h2>
+      <p class="small-muted" id="setupMeta" style="margin:0 0 14px;"></p>
+
+      <div class="setup-grid">
+        <div class="setup-group">
+          <label for="stressMode">Zeit-Stress-Modus</label>
+          <select id="stressMode">
+            <option value="klausur" selected>Klausur-Takt (textmengenabhängig)</option>
+            <option value="hardcore">🔥 Hardcore-Stress (verkürzter Countdown)</option>
+            <option value="off">Entspannt (ohne Timer)</option>
+          </select>
+        </div>
+        <div class="setup-group">
+          <label for="filterType">Fragetyp-Filter</label>
+          <select id="filterType">
+            <option value="all" selected>Alle 8 Chaos-Formate gemischt</option>
+            <option value="twin_matrix">Nur Zwillingsmatrizen</option>
+            <option value="negative_trap">Nur Negativ-Fallen</option>
+            <option value="all_quantor">Nur All-Quantor-Fallen</option>
+            <option value="weil_trap">Nur „Weil“-Kausalfallen</option>
+            <option value="grid_matrix">Nur Antwort-Raster</option>
+            <option value="order_chain">Nur Prozess-Reihenfolgen</option>
+            <option value="multi_select">Nur Mehrfachauswahl</option>
+            <option value="text_minefield">Nur Text-Minenfelder</option>
+          </select>
+        </div>
+        <div class="setup-group">
+          <label for="subsetMode">Fragen-Auswahl</label>
+          <select id="subsetMode">
+            <option value="all" selected>Alle Fragen dieses Moduls</option>
+            <option value="unsolved">Nur noch nicht gemeisterte Fragen</option>
+            <option value="wrong">🔥 Nur gespeicherte Fehler-Fragen</option>
+          </select>
+        </div>
+        <div class="setup-group">
+          <label for="orderMode">Reihenfolge</label>
+          <select id="orderMode">
+            <option value="shuffle" selected>Zufällig mischen (Chaos-Modus)</option>
+            <option value="ordered">Thematisch geordnet (1 → 57)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="startQuizBtn" class="btn btn-primary" style="width:100%;font-size:1rem;">
+        🚀 Hardcore-Session starten
+      </button>
+    </section>
+
+    <!-- Quiz View -->
+    <section class="card hidden" id="quizView">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:0.86rem;font-weight:700;">
+        <span id="qCounter">Frage 1 / 57</span>
+        <span id="qScore">Treffer: 0 · Serie: 0</span>
+        <button id="backToSetupBtn" class="btn btn-ghost" style="padding:5px 10px;min-height:32px;font-size:0.8rem;">Abbrechen</button>
+      </div>
+      <div class="progress-track" style="margin-bottom:14px;">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="timer-wrap" id="timerWrap">
+        <div class="timer-head">
+          <span>⏱️ Zeit-Stress</span>
+          <span id="timerLabel"></span>
+        </div>
+        <div class="timer-track"><div class="timer-bar" id="timerBar"></div></div>
+      </div>
+
+      <div class="badges-row" id="qBadges"></div>
+      <h2 class="q-prompt" id="qPrompt"></h2>
+      <div class="q-context hidden" id="qContext"></div>
+      <div id="qInteractive"></div>
+
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="action-bar">
+        <span class="small-muted">Desktop-Shortcuts: Tasten 1–5 &amp; Enter</span>
+        <div style="display:flex;gap:8px;">
+          <button id="submitBtn" class="btn btn-primary">Antwort prüfen</button>
+          <button id="nextBtn" class="btn btn-primary hidden">Nächste Frage →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result View -->
+    <section class="card hidden" id="resultView">
+      <h2 style="margin:0 0 6px;">Session-Auswertung</h2>
+      <p class="small-muted" id="resGrade" style="font-size:1rem;font-weight:700;color:var(--accent);margin:0 0 14px;"></p>
+
+      <div class="hero-stats">
+        <div class="stat-box">
+          <div class="stat-label">Ergebnis</div>
+          <div class="stat-val" id="resPct">0 %</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Treffer</div>
+          <div class="stat-val" id="resRaw">0 / 0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Längste Serie</div>
+          <div class="stat-val" id="resStreak">0</div>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:10px;margin-top:18px;">
+        <button id="drillWrongBtn" class="btn btn-danger hidden"></button>
+        <button id="restartBtn" class="btn btn-primary">Neue Konfiguration starten</button>
+        <a href="./index.html" class="btn">← Zurück zum Start-Hub</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="./engine.js"></script>
+  <script src="./data_teil2.js"></script>
+  <script>
+    window.ReWeQuizEngine.mountModule({
+      moduleId: "teil2",
+      moduleTitle: "Modul 2: Zeitliche & Sachliche Abgrenzung (GE, NE, BE)",
+      questions: window.QUIZ_DATA_TEIL2
+    });
+  </script>
+</body>
+</html>
