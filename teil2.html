@@ -3,60 +3,697 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modul 2: Zeitliche & Sachliche Abgrenzung (GE, NE, BE) · ReWe Master-Quiz</title>
-  <link rel="stylesheet" href="./style.css" />
+  <title>Modul 2: Zeitliche & Sachliche Abgrenzung (GE, NE, BE) · ReWe Master-Quiz v5 Nightmare</title>
+  <style>
+/* ReWe Master-Quiz — 8-Formate-Chaos-Engine Stylesheet */
+:root {
+  --bg: #0b0f17;
+  --surface: #121826;
+  --surface-2: #1a2234;
+  --border: #263248;
+  --text: #eef2ff;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dim: rgba(56, 189, 248, 0.14);
+  --danger: #f43f5e;
+  --danger-dim: rgba(244, 63, 94, 0.15);
+  --success: #10b981;
+  --success-dim: rgba(16, 185, 129, 0.15);
+  --warn: #f59e0b;
+  --warn-dim: rgba(245, 158, 11, 0.16);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167, 139, 250, 0.16);
+  --radius: 14px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --border: #d5deec;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #0284c7;
+  --accent-dim: rgba(2, 132, 199, 0.12);
+  --danger: #e11d48;
+  --danger-dim: rgba(225, 29, 72, 0.12);
+  --success: #059669;
+  --success-dim: rgba(5, 150, 105, 0.12);
+  --warn: #d97706;
+  --warn-dim: rgba(217, 119, 6, 0.12);
+  --purple: #7c3aed;
+  --purple-dim: rgba(124, 58, 237, 0.12);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 16px 64px;
+}
+
+/* Header & Navigation */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+  user-select: none;
+  min-height: 42px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #06101c;
+  border-color: transparent;
+  font-weight: 700;
+}
+.btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
+
+.btn-danger {
+  background: var(--danger-dim);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn-ghost {
+  background: transparent;
+}
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.stat-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.stat-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.module-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.module-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.module-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.module-card h3 { margin: 0 0 6px; font-size: 1.06rem; }
+.module-card p { margin: 0 0 12px; font-size: 0.88rem; color: var(--text-muted); }
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+/* Format Badges */
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.badge {
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.badge-type { background: var(--purple-dim); color: var(--purple); border-color: rgba(167,139,250,0.35); }
+.badge-hardcore { background: var(--danger-dim); color: var(--danger); border-color: rgba(244,63,94,0.35); }
+.badge-topic { background: var(--accent-dim); color: var(--accent); border-color: rgba(56,189,248,0.3); }
+.badge-meta { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+
+/* Timer Bar */
+.timer-wrap {
+  margin-bottom: 14px;
+  display: none;
+}
+.timer-wrap.active { display: block; }
+.timer-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.timer-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--success);
+  transition: width 0.2s linear, background 0.2s ease;
+}
+.timer-bar.warn { background: var(--warn); }
+.timer-bar.danger { background: var(--danger); animation: pulse 0.7s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* Question Presentation */
+.q-prompt {
+  font-size: 1.07rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+.q-context {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 0.93rem;
+}
+
+/* Twin Matrix & Weil Cards */
+.dual-box {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.statement-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.statement-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.weil-connector {
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  color: var(--warn);
+  background: var(--warn-dim);
+  border: 1px dashed var(--warn);
+  border-radius: 8px;
+  padding: 5px;
+}
+
+/* Choice Buttons */
+.options-list {
+  display: grid;
+  gap: 10px;
+}
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 15px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--accent); }
+.option-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.option-btn.correct {
+  border-color: var(--success) !important;
+  background: var(--success-dim) !important;
+}
+.option-btn.wrong {
+  border-color: var(--danger) !important;
+  background: var(--danger-dim) !important;
+}
+.opt-key {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+.option-btn.selected .opt-key { background: var(--accent); color: #06101c; border-color: transparent; }
+.option-btn.correct .opt-key { background: var(--success); color: #04150e; border-color: transparent; }
+.option-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: transparent; }
+
+/* Grid Matrix (Antwort-Raster) */
+.matrix-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+.matrix-row {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.matrix-row.row-correct { border-color: var(--success); background: var(--success-dim); }
+.matrix-row.row-wrong { border-color: var(--danger); background: var(--danger-dim); }
+.matrix-item-text {
+  font-weight: 600;
+  font-size: 0.94rem;
+  margin-bottom: 9px;
+}
+.matrix-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.chip-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+.chip-btn.selected { border-color: var(--accent); background: var(--accent); color: #06101c; }
+.chip-btn.correct-hint { border-color: var(--success); color: var(--success); }
+
+/* Order Chain (Reihenfolge) */
+.order-list {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+.order-item.correct { border-color: var(--success); background: var(--success-dim); }
+.order-item.wrong { border-color: var(--danger); background: var(--danger-dim); }
+.order-pos {
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-text { flex: 1; font-size: 0.93rem; font-weight: 600; }
+.order-controls { display: flex; gap: 5px; }
+.order-controls button {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+.order-controls button:hover:not(:disabled) { border-color: var(--accent); }
+
+/* Text Minefield */
+.minefield-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+.mine-span {
+  display: inline;
+  padding: 2px 7px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: var(--accent-dim);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.mine-span:hover { border-color: var(--accent); }
+.mine-span.selected { background: var(--accent); color: #06101c; border-color: var(--accent); }
+.mine-span.correct { background: var(--success); color: #04150e; border-color: var(--success); }
+.mine-span.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+.mine-tag {
+  font-size: 0.76rem;
+  font-weight: 900;
+  opacity: 0.9;
+  margin-right: 4px;
+}
+
+/* Feedback Panel */
+.feedback-box {
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  display: none;
+}
+.feedback-box.show { display: block; }
+.feedback-box.is-correct { border-color: var(--success); background: var(--success-dim); }
+.feedback-box.is-wrong { border-color: var(--danger); background: var(--danger-dim); }
+.feedback-title { font-weight: 800; font-size: 1rem; margin: 0 0 6px; }
+.feedback-body { font-size: 0.92rem; margin: 0; }
+.feedback-formula {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  border: 1px solid var(--border);
+}
+
+/* Setup Panel */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.setup-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.setup-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.format-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.legend-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+.legend-item strong { color: var(--accent); display: block; margin-bottom: 2px; }
+
+.small-muted { font-size: 0.83rem; color: var(--text-muted); }
+.hidden { display: none !important; }
+
+/* v5 Nightmare / Frust-Edition Add-ons */
+.blind-active .q-prompt strong,
+.blind-active .q-prompt em,
+.blind-active .q-prompt span {
+  color: inherit !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+.lives-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--danger-dim);
+  color: var(--danger);
+  border: 1px solid rgba(244,63,94,0.35);
+}
+.modifier-box {
+  background: var(--surface-2);
+  border: 1.5px solid rgba(244,63,94,0.35);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+}
+.modifier-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--danger);
+  margin-bottom: 10px;
+}
+.modifier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+.check-card input[type="checkbox"] {
+  margin-top: 3px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--danger);
+  cursor: pointer;
+}
+.check-card strong { display: block; font-size: 0.86rem; color: var(--text); }
+.check-card span { color: var(--text-muted); font-size: 0.78rem; }
+.fb-answer-pill {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+  </style>
 </head>
 <body>
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-kicker">ReWe Master-Quiz · Teil 2 von 4</span>
+        <span class="brand-kicker">ReWe Master-Quiz v5 · NIGHTMARE Teil 2 von 4</span>
         <h1 class="brand-title">Modul 2: Zeitliche & Sachliche Abgrenzung (GE, NE, BE)</h1>
       </div>
       <div class="topbar-actions">
         <a href="./index.html" class="btn">← Hub</a>
+        <a href="./praxis.html" class="btn">✍️ Praxis-Trainer</a>
         <button id="themeToggle" class="btn">☀️ Hell</button>
       </div>
     </header>
 
-    <!-- Setup View -->
     <section class="card" id="setupView">
-      <h2 style="margin:0 0 6px;font-size:1.1rem;">Modul-Konfiguration (8-Formate-Chaos-Engine)</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px;">
+        <h2 style="margin:0;font-size:1.1rem;">Modul-Konfiguration (8-Formate-Chaos-Engine)</h2>
+        <span class="badge badge-hardcore">🔥 v5 NIGHTMARE · KLON-ANTWORTEN</span>
+      </div>
       <p class="small-muted" id="setupMeta" style="margin:0 0 14px;"></p>
 
       <div class="setup-grid">
         <div class="setup-group">
           <label for="stressMode">Zeit-Stress-Modus</label>
           <select id="stressMode">
-            <option value="klausur" selected>Klausur-Takt (textmengenabhängig)</option>
+            <option value="sanft" selected>🌿 Sanftes Lern-Tempo (+25 % Lesezeit je Textbaustein)</option>
+            <option value="klausur">⏱️ Klausur-Takt (textmengenabhängig, Standard)</option>
             <option value="hardcore">🔥 Hardcore-Stress (verkürzter Countdown)</option>
-            <option value="off">Entspannt (ohne Timer)</option>
+            <option value="off">♾️ Entspannt (ohne Timer)</option>
           </select>
         </div>
         <div class="setup-group">
           <label for="filterType">Fragetyp-Filter</label>
           <select id="filterType">
             <option value="all" selected>Alle 8 Chaos-Formate gemischt</option>
-            <option value="twin_matrix">Nur Zwillingsmatrizen</option>
-            <option value="negative_trap">Nur Negativ-Fallen</option>
-            <option value="all_quantor">Nur All-Quantor-Fallen</option>
-            <option value="weil_trap">Nur „Weil“-Kausalfallen</option>
-            <option value="grid_matrix">Nur Antwort-Raster</option>
-            <option value="order_chain">Nur Prozess-Reihenfolgen</option>
-            <option value="multi_select">Nur Mehrfachauswahl</option>
+            <option value="twin_matrix">Nur Zwillingsmatrizen (alle 4 Ausgänge!)</option>
+            <option value="negative_trap">Nur Negativ-Fallen (Klon-Antworten)</option>
+            <option value="all_quantor">Nur All-Quantor-Fallen (Klon-Antworten)</option>
+            <option value="weil_trap">Nur „Weil“-Kausalfallen (5 Optionen)</option>
+            <option value="grid_matrix">Nur Antwort-Raster (Zeilen &amp; Spalten gemischt)</option>
+            <option value="order_chain">Nur Prozess-Reihenfolgen (ohne Nummern-Hilfe)</option>
+            <option value="multi_select">Nur Mehrfachauswahl (1–5 Treffer)</option>
             <option value="text_minefield">Nur Text-Minenfelder</option>
           </select>
         </div>
         <div class="setup-group">
           <label for="subsetMode">Fragen-Auswahl</label>
           <select id="subsetMode">
-            <option value="all" selected>Alle Fragen dieses Moduls</option>
+            <option value="all" selected>Alle Fragen dieses Moduls (57)</option>
             <option value="unsolved">Nur noch nicht gemeisterte Fragen</option>
             <option value="wrong">🔥 Nur gespeicherte Fehler-Fragen</option>
           </select>
         </div>
         <div class="setup-group">
-          <label for="orderMode">Reihenfolge</label>
+          <label for="orderMode">Fragen-Reihenfolge</label>
           <select id="orderMode">
             <option value="shuffle" selected>Zufällig mischen (Chaos-Modus)</option>
             <option value="ordered">Thematisch geordnet (1 → 57)</option>
@@ -64,16 +701,45 @@
         </div>
       </div>
 
+      <!-- COMBINABLE HARDCORE MODIFIERS -->
+      <div class="modifier-box">
+        <div class="modifier-title">💀 Kombinierbare Hardcore- &amp; Frust-Parameter</div>
+        <div class="modifier-grid">
+          <label class="check-card">
+            <input type="checkbox" id="optChaosChk" checked />
+            <div>
+              <strong>🔀 Voll-Chaos-Rotation</strong>
+              <span>Mischt Antworten A–E sowie Matrix-Zeilen &amp; -Spalten bei jedem Start neu (kein Positions-Merken!).</span>
+            </div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" id="blindModeChk" />
+            <div>
+              <strong>🙈 Tarnkappe (Blindflug)</strong>
+              <span>Versteckt Fragetyp- &amp; Themen-Badges und entfernt farbige Warnwörter („NICHT“/„FALSCH“) im Text!</span>
+            </div>
+          </label>
+          <div class="setup-group" style="margin:0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 11px;">
+            <label for="livesMode" style="margin-bottom:5px;color:var(--danger);">❤️ Gnadenlos-Modus (Leben)</label>
+            <select id="livesMode" style="padding:7px 9px;font-size:0.84rem;">
+              <option value="0" selected>Unbegrenzt (alle Fragen bis Ende)</option>
+              <option value="3">🔥 3-Leben-Challenge (3 Fehler = Aus)</option>
+              <option value="1">💀 Sudden Death (1 Fehler = Sofort-Aus)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <button id="startQuizBtn" class="btn btn-primary" style="width:100%;font-size:1rem;">
-        🚀 Hardcore-Session starten
+        🚀 Nightmare-Session starten
       </button>
     </section>
 
-    <!-- Quiz View -->
     <section class="card hidden" id="quizView">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:0.86rem;font-weight:700;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:0.86rem;font-weight:700;">
         <span id="qCounter">Frage 1 / 57</span>
         <span id="qScore">Treffer: 0 · Serie: 0</span>
+        <span id="livesPill" class="lives-pill hidden"></span>
         <button id="backToSetupBtn" class="btn btn-ghost" style="padding:5px 10px;min-height:32px;font-size:0.8rem;">Abbrechen</button>
       </div>
       <div class="progress-track" style="margin-bottom:14px;">
@@ -104,7 +770,6 @@
       </div>
     </section>
 
-    <!-- Result View -->
     <section class="card hidden" id="resultView">
       <h2 style="margin:0 0 6px;">Session-Auswertung</h2>
       <p class="small-muted" id="resGrade" style="font-size:1rem;font-weight:700;color:var(--accent);margin:0 0 14px;"></p>
@@ -132,8 +797,1906 @@
     </section>
   </div>
 
-  <script src="./engine.js"></script>
-  <script src="./data_teil2.js"></script>
+  <script>
+/* ReWe Master-Quiz — 8-Formate-Chaos-Engine (v5 NIGHTMARE / KLON-EDITION) */
+(function () {
+  const STORAGE_KEY = "rewe_master_quiz_v1";
+
+  const TYPE_LABELS = {
+    twin_matrix: "Zwillingsmatrix",
+    negative_trap: "Negativ-Falle",
+    all_quantor: "All-Quantor-Falle",
+    weil_trap: "„Weil“-Kausalfalle",
+    grid_matrix: "Antwort-Raster",
+    order_chain: "Prozess-Reihenfolge",
+    multi_select: "Mehrfachauswahl",
+    text_minefield: "Text-Minenfeld"
+  };
+
+  const TWIN_OPTIONS = [
+    "Nur Aussage I ist korrekt (Aussage II ist falsch).",
+    "Nur Aussage II ist korrekt (Aussage I ist falsch).",
+    "Beide Aussagen (I und II) sind korrekt.",
+    "Keine der beiden Aussagen (weder I noch II) ist korrekt."
+  ];
+
+  const WEIL_OPTIONS = [
+    "Beide Aussagen sind richtig UND die „weil“-Verknüpfung stimmt.",
+    "Beide Aussagen sind richtig, ABER die „weil“-Verknüpfung ist FALSCH.",
+    "Aussage 1 ist richtig, Aussage 2 ist FALSCH.",
+    "Aussage 1 ist FALSCH, Aussage 2 ist richtig.",
+    "Beide Aussagen (1 und 2) sind FALSCH."
+  ];
+
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch (e) { return {}; }
+  }
+  function saveStore(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    catch (e) {}
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem("rewe_quiz_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", saved);
+    const btn = document.getElementById("themeToggle");
+    if (btn) {
+      btn.textContent = saved === "dark" ? "☀️ Hell" : "🌙 Dunkel";
+      btn.onclick = () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("rewe_quiz_theme", next);
+        btn.textContent = next === "dark" ? "☀️ Hell" : "🌙 Dunkel";
+      };
+    }
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Remaps standalone option letters (A..E) in explanation text when options are shuffled
+  function remapExplanation(text, oldToNew) {
+    if (!text || !oldToNew) return text;
+    // Match standalone A..E not preceded by Hotel/Betrieb/etc. or word chars
+    return text.replace(/(Hotel |Betrieb |Anlage |Teil |Fall |Typ )?(?<![A-Za-zÄÖÜäöüß0-9€])([A-E])(?![A-Za-zÄÖÜäöüß0-9°%])/g, (match, prefix, letter) => {
+      if (prefix) return match;
+      const oldIdx = LETTERS.indexOf(letter);
+      if (oldIdx >= 0 && oldToNew[oldIdx] !== undefined) {
+        return LETTERS[oldToNew[oldIdx]];
+      }
+      return match;
+    });
+  }
+
+  function computeStressSeconds(q, mode) {
+    if (mode === "off") return 0;
+    let chars = (q.prompt || "").length + (q.context || "").length;
+    if (q.statement1) chars += q.statement1.length + (q.statement2 || "").length;
+    if (q.options) chars += q.options.join("").length;
+    if (q.rows) chars += q.rows.join("").length + (q.cols || []).join("").length;
+    if (q.steps) chars += q.steps.join("").length;
+    if (q.segments) chars += q.segments.map(s => s.text).join("").length;
+
+    const typeBonus = {
+      twin_matrix: 14,
+      negative_trap: 12,
+      all_quantor: 12,
+      weil_trap: 16,
+      grid_matrix: 24,
+      order_chain: 22,
+      multi_select: 20,
+      text_minefield: 18
+    }[q.type] || 14;
+
+    const normalSec = Math.round(typeBonus + chars / 22);
+    if (mode === "sanft") return Math.max(25, Math.min(130, Math.round(normalSec * 1.25)));
+    if (mode === "klausur") return Math.max(20, Math.min(95, normalSec));
+    return Math.max(13, Math.min(62, Math.round(normalSec * 0.65)));
+  }
+
+  window.ReWeQuizEngine = {
+    TYPE_LABELS,
+    loadStore,
+    saveStore,
+    initTheme,
+
+    mountModule(config) {
+      initTheme();
+      const { moduleId, questions } = config;
+      const store = loadStore();
+      if (!store[moduleId]) {
+        store[moduleId] = { answered: {}, wrongIds: [], bestPct: 0 };
+        saveStore(store);
+      }
+
+      const setupView = document.getElementById("setupView");
+      const quizView = document.getElementById("quizView");
+      const resultView = document.getElementById("resultView");
+
+      const filterTypeSel = document.getElementById("filterType");
+      const orderModeSel = document.getElementById("orderMode");
+      const stressModeSel = document.getElementById("stressMode");
+      const subsetModeSel = document.getElementById("subsetMode");
+      const livesModeSel = document.getElementById("livesMode");
+      const optChaosChk = document.getElementById("optChaosChk");
+      const blindModeChk = document.getElementById("blindModeChk");
+      const startBtn = document.getElementById("startQuizBtn");
+      const setupMeta = document.getElementById("setupMeta");
+
+      function updateSetupMeta() {
+        const st = loadStore()[moduleId] || { answered: {}, wrongIds: [], bestPct: 0 };
+        const solvedCount = Object.values(st.answered || {}).filter(Boolean).length;
+        const wrongCount = (st.wrongIds || []).length;
+        setupMeta.innerHTML =
+          `<strong>${questions.length}</strong> Nightmare-Klon-Fragen · ` +
+          `<strong>${solvedCount}</strong> gemeistert · ` +
+          `<strong>${wrongCount}</strong> offene Fehler · ` +
+          `Bestleistung: <strong>${st.bestPct || 0} %</strong>`;
+      }
+      updateSetupMeta();
+
+      let queue = [];
+      let idx = 0;
+      let score = 0;
+      let streak = 0;
+      let maxStreak = 0;
+      let sessionWrong = [];
+      let stressMode = "sanft";
+      let optionChaos = true;
+      let blindMode = false;
+      let maxLives = 0; // 0 = unlimited, 3 = 3-Leben, 1 = Sudden Death
+      let livesLeft = 0;
+      let gameOverTriggered = false;
+
+      let timerHandle = null;
+      let remainingSec = 0;
+      let totalSec = 0;
+      let locked = false;
+
+      // Active per-question shuffled state
+      let selectedSingle = null;
+      let selectedMulti = new Set();
+      let selectedMatrix = [];
+      let currentOrder = [];
+      let activeAnswer = null;
+      let activeAnswers = null;
+      let activeOldToNew = null;
+      let activeRows = [];
+      let activeCols = [];
+      let activeMatrixAnswer = [];
+
+      function stopTimer() {
+        if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      }
+
+      function startTimer(q) {
+        stopTimer();
+        const wrap = document.getElementById("timerWrap");
+        const bar = document.getElementById("timerBar");
+        const label = document.getElementById("timerLabel");
+        totalSec = computeStressSeconds(q, stressMode);
+        if (!totalSec) {
+          wrap.classList.remove("active");
+          return;
+        }
+        remainingSec = totalSec;
+        wrap.classList.add("active");
+        const renderBar = () => {
+          const pct = Math.max(0, (remainingSec / totalSec) * 100);
+          bar.style.width = pct + "%";
+          bar.classList.remove("warn", "danger");
+          if (pct <= 25) bar.classList.add("danger");
+          else if (pct <= 50) bar.classList.add("warn");
+          const modeTag = stressMode === "sanft"
+            ? "SANFTES LERN-TEMPO (+25 %)"
+            : (stressMode === "hardcore" ? "HARDCORE-STRESS" : "KLAUSUR-TAKT");
+          label.textContent = `${remainingSec}s verbleibend (${modeTag})`;
+        };
+        renderBar();
+        timerHandle = setInterval(() => {
+          remainingSec -= 1;
+          renderBar();
+          if (remainingSec <= 0) {
+            stopTimer();
+            if (!locked) evaluateCurrent(true);
+          }
+        }, 1000);
+      }
+
+      function updateLivesUI() {
+        const el = document.getElementById("livesPill");
+        if (!maxLives) {
+          el.classList.add("hidden");
+          return;
+        }
+        el.classList.remove("hidden");
+        const hearts = "❤️".repeat(Math.max(0, livesLeft)) + "🖤".repeat(Math.max(0, maxLives - livesLeft));
+        el.textContent = maxLives === 1 ? `💀 Sudden Death (${livesLeft > 0 ? "aktiv" : "AUS"})` : `${hearts} (${livesLeft}/${maxLives})`;
+      }
+
+      function renderQuestion() {
+        locked = false;
+        selectedSingle = null;
+        selectedMulti = new Set();
+        activeOldToNew = null;
+        const q = queue[idx];
+
+        quizView.classList.toggle("blind-active", blindMode);
+
+        document.getElementById("qCounter").textContent = `Frage ${idx + 1} / ${queue.length}`;
+        document.getElementById("qScore").textContent = `Treffer: ${score} · Serie: ${streak}`;
+        document.getElementById("progressFill").style.width = `${(idx / queue.length) * 100}%`;
+        updateLivesUI();
+
+        const badges = document.getElementById("qBadges");
+        if (blindMode) {
+          badges.innerHTML =
+            `<span class="badge badge-hardcore">🙈 TARNKAPPE AKTIV</span>` +
+            `<span class="badge badge-meta">#${q.id}</span>`;
+        } else {
+          badges.innerHTML =
+            `<span class="badge badge-type">${TYPE_LABELS[q.type] || q.type}</span>` +
+            `<span class="badge badge-hardcore">NIGHTMARE</span>` +
+            `<span class="badge badge-topic">${q.topic}</span>` +
+            `<span class="badge badge-meta">#${q.id}</span>`;
+        }
+
+        document.getElementById("qPrompt").innerHTML = q.prompt;
+        const ctxEl = document.getElementById("qContext");
+        if (q.context) {
+          ctxEl.innerHTML = q.context;
+          ctxEl.classList.remove("hidden");
+        } else {
+          ctxEl.classList.add("hidden");
+        }
+
+        const fb = document.getElementById("feedbackBox");
+        fb.classList.remove("show", "is-correct", "is-wrong");
+        const submitBtn = document.getElementById("submitBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        submitBtn.classList.remove("hidden");
+        submitBtn.disabled = false;
+        nextBtn.classList.add("hidden");
+
+        const body = document.getElementById("qInteractive");
+        body.innerHTML = "";
+
+        if (q.type === "twin_matrix") {
+          activeAnswer = q.answer;
+          body.innerHTML = `
+            <div class="dual-box">
+              <div class="statement-card">
+                <div class="statement-label">Aussage I</div>
+                <div>${q.statement1}</div>
+              </div>
+              <div class="statement-card">
+                <div class="statement-label">Aussage II</div>
+                <div>${q.statement2}</div>
+              </div>
+            </div>
+            <div class="options-list" id="optList"></div>`;
+          renderSingleChoice(TWIN_OPTIONS);
+        } else if (q.type === "weil_trap") {
+          activeAnswer = q.answer;
+          body.innerHTML = `
+            <div class="dual-box">
+              <div class="statement-card">
+                <div class="statement-label">Behauptung (Teil 1)</div>
+                <div>${q.statement1}</div>
+              </div>
+              <div class="weil-connector">▼ WEIL ▼</div>
+              <div class="statement-card">
+                <div class="statement-label">Begründung (Teil 2)</div>
+                <div>${q.statement2}</div>
+              </div>
+            </div>
+            <div class="options-list" id="optList"></div>`;
+          renderSingleChoice(WEIL_OPTIONS);
+        } else if (q.type === "negative_trap" || q.type === "all_quantor") {
+          const indexed = q.options.map((text, oldIdx) => ({ text, oldIdx }));
+          const ordered = optionChaos ? shuffle(indexed) : indexed;
+          activeOldToNew = {};
+          ordered.forEach((it, newIdx) => { activeOldToNew[it.oldIdx] = newIdx; });
+          activeAnswer = activeOldToNew[q.answer];
+          body.innerHTML = `<div class="options-list" id="optList"></div>`;
+          renderSingleChoice(ordered.map(x => x.text));
+        } else if (q.type === "multi_select") {
+          const indexed = q.options.map((text, oldIdx) => ({ text, oldIdx }));
+          const ordered = optionChaos ? shuffle(indexed) : indexed;
+          activeOldToNew = {};
+          ordered.forEach((it, newIdx) => { activeOldToNew[it.oldIdx] = newIdx; });
+          activeAnswers = q.answers.map(a => activeOldToNew[a]).sort((a, b) => a - b);
+
+          body.innerHTML =
+            `<div class="small-muted" style="margin-bottom:10px;">⚠️ <strong>Mehrfachauswahl (Nightmare):</strong> 1 bis 5 Antworten können korrekt sein. Keine Teilpunkte!</div>` +
+            `<div class="options-list" id="optList"></div>`;
+          const list = document.getElementById("optList");
+          ordered.forEach((item, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.idx = i;
+            btn.innerHTML = `<span class="opt-key">${LETTERS[i]}</span><span>${item.text}</span>`;
+            btn.onclick = () => {
+              if (locked) return;
+              if (selectedMulti.has(i)) {
+                selectedMulti.delete(i);
+                btn.classList.remove("selected");
+              } else {
+                selectedMulti.add(i);
+                btn.classList.add("selected");
+              }
+            };
+            list.appendChild(btn);
+          });
+        } else if (q.type === "grid_matrix") {
+          // Dynamically shuffle BOTH rows AND columns when optionChaos is ON!
+          const rowIdxList = q.rows.map((_, i) => i);
+          const colIdxList = q.cols.map((_, i) => i);
+          const rOrder = optionChaos ? shuffle(rowIdxList) : rowIdxList;
+          const cOrder = optionChaos ? shuffle(colIdxList) : colIdxList;
+          const oldColToNew = {};
+          cOrder.forEach((oldC, newC) => { oldColToNew[oldC] = newC; });
+
+          activeRows = rOrder.map(r => q.rows[r]);
+          activeCols = cOrder.map(c => q.cols[c]);
+          activeMatrixAnswer = rOrder.map(r => oldColToNew[q.answer[r]]);
+          selectedMatrix = activeRows.map(() => null);
+
+          const wrap = document.createElement("div");
+          wrap.className = "matrix-table-wrap";
+          activeRows.forEach((rowTxt, rIdx) => {
+            const row = document.createElement("div");
+            row.className = "matrix-row";
+            row.id = `mRow_${rIdx}`;
+            const title = document.createElement("div");
+            title.className = "matrix-item-text";
+            title.innerHTML = `${rIdx + 1}. ${rowTxt}`;
+            const chips = document.createElement("div");
+            chips.className = "matrix-chips";
+            activeCols.forEach((colTxt, cIdx) => {
+              const chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "chip-btn";
+              chip.dataset.r = rIdx;
+              chip.dataset.c = cIdx;
+              chip.textContent = colTxt;
+              chip.onclick = () => {
+                if (locked) return;
+                selectedMatrix[rIdx] = cIdx;
+                chips.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("selected"));
+                chip.classList.add("selected");
+              };
+              chips.appendChild(chip);
+            });
+            row.appendChild(title);
+            row.appendChild(chips);
+            wrap.appendChild(row);
+          });
+          body.appendChild(wrap);
+        } else if (q.type === "order_chain") {
+          const indexed = q.steps.map((text, origIdx) => ({ text, origIdx }));
+          let shuffled = shuffle(indexed);
+          let guard = 0;
+          while (shuffled.every((it, p) => it.origIdx === p) && guard < 10) {
+            shuffled = shuffle(indexed);
+            guard++;
+          }
+          currentOrder = shuffled;
+          body.innerHTML =
+            `<div class="small-muted" style="margin-bottom:10px;">🔀 Bringe alle Schritte ohne Nummern-Hilfe mit ▲ / ▼ in die exakt richtige Abfolge (1 = Anfang).</div>` +
+            `<div class="order-list" id="orderList"></div>`;
+          renderOrderList();
+        } else if (q.type === "text_minefield") {
+          activeAnswer = q.answer;
+          const mf = document.createElement("div");
+          mf.className = "minefield-box";
+          mf.id = "minefieldBox";
+          q.segments.forEach(seg => {
+            if (seg.key === null || seg.key === undefined) {
+              mf.appendChild(document.createTextNode(seg.text));
+            } else {
+              const sp = document.createElement("span");
+              sp.className = "mine-span";
+              sp.dataset.key = seg.key;
+              sp.innerHTML = `<span class="mine-tag">[${LETTERS[seg.key]}]</span>${seg.text}`;
+              sp.onclick = () => selectMine(seg.key);
+              mf.appendChild(sp);
+            }
+          });
+          body.appendChild(mf);
+          const btnRow = document.createElement("div");
+          btnRow.className = "options-list";
+          btnRow.style.gridTemplateColumns = "repeat(auto-fit, minmax(140px, 1fr))";
+          btnRow.id = "mineBtnRow";
+          [0, 1, 2, 3].forEach(k => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.key = k;
+            btn.innerHTML = `<span class="opt-key">${LETTERS[k]}</span><span>Fehler in [${LETTERS[k]}]</span>`;
+            btn.onclick = () => selectMine(k);
+            btnRow.appendChild(btn);
+          });
+          body.appendChild(btnRow);
+        }
+
+        startTimer(q);
+      }
+
+      function renderSingleChoice(opts) {
+        const list = document.getElementById("optList");
+        opts.forEach((txt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.dataset.idx = i;
+          btn.innerHTML = `<span class="opt-key">${LETTERS[i]}</span><span>${txt}</span>`;
+          btn.onclick = () => {
+            if (locked) return;
+            selectedSingle = i;
+            list.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          };
+          list.appendChild(btn);
+        });
+      }
+
+      function selectMine(k) {
+        if (locked) return;
+        selectedSingle = k;
+        document.querySelectorAll(".mine-span").forEach(s => {
+          s.classList.toggle("selected", Number(s.dataset.key) === k);
+        });
+        document.querySelectorAll("#mineBtnRow .option-btn").forEach(b => {
+          b.classList.toggle("selected", Number(b.dataset.key) === k);
+        });
+      }
+
+      function renderOrderList() {
+        const list = document.getElementById("orderList");
+        list.innerHTML = "";
+        currentOrder.forEach((item, pos) => {
+          const el = document.createElement("div");
+          el.className = "order-item";
+          el.id = `ord_${pos}`;
+          el.innerHTML = `
+            <span class="order-pos">${pos + 1}</span>
+            <span class="order-text">${item.text}</span>
+            <div class="order-controls">
+              <button type="button" ${pos === 0 || locked ? "disabled" : ""} data-dir="-1" data-pos="${pos}">▲</button>
+              <button type="button" ${pos === currentOrder.length - 1 || locked ? "disabled" : ""} data-dir="1" data-pos="${pos}">▼</button>
+            </div>`;
+          list.appendChild(el);
+        });
+        list.querySelectorAll(".order-controls button").forEach(b => {
+          b.onclick = () => {
+            if (locked) return;
+            const p = Number(b.dataset.pos);
+            const d = Number(b.dataset.dir);
+            const target = p + d;
+            [currentOrder[p], currentOrder[target]] = [currentOrder[target], currentOrder[p]];
+            renderOrderList();
+          };
+        });
+      }
+
+      function evaluateCurrent(isTimeout = false) {
+        const q = queue[idx];
+        if (!isTimeout) {
+          if (["twin_matrix", "weil_trap", "negative_trap", "all_quantor", "text_minefield"].includes(q.type)) {
+            if (selectedSingle === null) { alert("Bitte wähle erst eine Antwort aus!"); return; }
+          } else if (q.type === "multi_select") {
+            if (selectedMulti.size === 0) { alert("Bitte markiere mindestens eine Aussage!"); return; }
+          } else if (q.type === "grid_matrix") {
+            if (selectedMatrix.some(v => v === null)) { alert("Bitte ordne jede der 4 Zeilen einer Spalte zu!"); return; }
+          }
+        }
+
+        locked = true;
+        stopTimer();
+        // Reveal badges after answering even in blind mode
+        quizView.classList.remove("blind-active");
+        document.getElementById("qBadges").innerHTML =
+          `<span class="badge badge-type">${TYPE_LABELS[q.type] || q.type}</span>` +
+          `<span class="badge badge-hardcore">NIGHTMARE</span>` +
+          `<span class="badge badge-topic">${q.topic}</span>` +
+          `<span class="badge badge-meta">#${q.id}</span>`;
+
+        let isCorrect = false;
+        let answerPill = "";
+
+        if (["twin_matrix", "weil_trap", "negative_trap", "all_quantor"].includes(q.type)) {
+          isCorrect = !isTimeout && selectedSingle === activeAnswer;
+          answerPill = `🎯 Korrekte Position: [${LETTERS[activeAnswer]}]`;
+          document.querySelectorAll("#optList .option-btn").forEach((btn, i) => {
+            btn.disabled = true;
+            if (i === activeAnswer) btn.classList.add("correct");
+            else if (i === selectedSingle && i !== activeAnswer) btn.classList.add("wrong");
+          });
+        } else if (q.type === "multi_select") {
+          const picked = Array.from(selectedMulti).sort((a, b) => a - b);
+          const expected = activeAnswers;
+          isCorrect = !isTimeout && picked.length === expected.length && picked.every((v, i) => v === expected[i]);
+          answerPill = `🎯 Alle korrekten Positionen (${expected.length}): [${expected.map(i => LETTERS[i]).join(", ")}]`;
+          document.querySelectorAll("#optList .option-btn").forEach((btn, i) => {
+            btn.disabled = true;
+            const shouldBe = expected.includes(i);
+            const wasPicked = selectedMulti.has(i);
+            if (shouldBe) btn.classList.add("correct");
+            else if (wasPicked && !shouldBe) btn.classList.add("wrong");
+          });
+        } else if (q.type === "grid_matrix") {
+          isCorrect = !isTimeout && selectedMatrix.every((v, r) => v === activeMatrixAnswer[r]);
+          activeRows.forEach((_, rIdx) => {
+            const rowEl = document.getElementById(`mRow_${rIdx}`);
+            const ok = !isTimeout && selectedMatrix[rIdx] === activeMatrixAnswer[rIdx];
+            rowEl.classList.add(ok ? "row-correct" : "row-wrong");
+            rowEl.querySelectorAll(".chip-btn").forEach(b => {
+              b.disabled = true;
+              if (Number(b.dataset.c) === activeMatrixAnswer[rIdx]) b.classList.add("correct-hint");
+            });
+          });
+        } else if (q.type === "order_chain") {
+          isCorrect = !isTimeout && currentOrder.every((it, p) => it.origIdx === p);
+          renderOrderList();
+          currentOrder.forEach((it, p) => {
+            const el = document.getElementById(`ord_${p}`);
+            el.classList.add(it.origIdx === p ? "correct" : "wrong");
+            if (it.origIdx !== p) {
+              const hint = document.createElement("span");
+              hint.className = "badge badge-meta";
+              hint.textContent = `Soll: #${it.origIdx + 1}`;
+              el.appendChild(hint);
+            }
+          });
+        } else if (q.type === "text_minefield") {
+          isCorrect = !isTimeout && selectedSingle === activeAnswer;
+          answerPill = `🎯 Fehler lag in Segment [${LETTERS[activeAnswer]}]`;
+          document.querySelectorAll(".mine-span").forEach(s => {
+            const k = Number(s.dataset.key);
+            if (k === activeAnswer) s.classList.add("correct");
+            else if (k === selectedSingle) s.classList.add("wrong");
+          });
+          document.querySelectorAll("#mineBtnRow .option-btn").forEach(b => {
+            b.disabled = true;
+            const k = Number(b.dataset.key);
+            if (k === activeAnswer) b.classList.add("correct");
+            else if (k === selectedSingle) b.classList.add("wrong");
+          });
+        }
+
+        const st = loadStore();
+        if (!st[moduleId]) st[moduleId] = { answered: {}, wrongIds: [], bestPct: 0 };
+        st[moduleId].answered[q.id] = isCorrect;
+        const wSet = new Set(st[moduleId].wrongIds || []);
+        if (isCorrect) {
+          score++;
+          streak++;
+          maxStreak = Math.max(maxStreak, streak);
+          wSet.delete(q.id);
+        } else {
+          streak = 0;
+          sessionWrong.push(q);
+          wSet.add(q.id);
+          if (maxLives > 0) {
+            livesLeft = Math.max(0, livesLeft - 1);
+            updateLivesUI();
+            if (livesLeft <= 0) gameOverTriggered = true;
+          }
+        }
+        st[moduleId].wrongIds = Array.from(wSet);
+        saveStore(st);
+
+        document.getElementById("qScore").textContent = `Treffer: ${score} · Serie: ${streak}`;
+
+        const expText = activeOldToNew ? remapExplanation(q.explanation, activeOldToNew) : q.explanation;
+
+        const fb = document.getElementById("feedbackBox");
+        fb.classList.add("show", isCorrect ? "is-correct" : "is-wrong");
+        const title = isTimeout
+          ? "⏱️ Zeit abgelaufen! (Stress-Modus)"
+          : isCorrect
+            ? "✅ Klon-Falle geknackt!"
+            : (gameOverTriggered ? "💀 GAME OVER – Alle Leben aufgebraucht!" : "❌ Klon-Falle zugeschnappt!");
+        fb.innerHTML =
+          `<div class="feedback-title">${title}</div>` +
+          (answerPill ? `<div class="fb-answer-pill">${answerPill}</div>` : "") +
+          `<p class="feedback-body">${expText}</p>` +
+          (q.formula ? `<div class="feedback-formula">${q.formula}</div>` : "");
+
+        document.getElementById("submitBtn").classList.add("hidden");
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = (gameOverTriggered || idx === queue.length - 1)
+          ? "Auswertung anzeigen →"
+          : "Nächste Frage →";
+      }
+
+      function showResult() {
+        stopTimer();
+        quizView.classList.add("hidden");
+        resultView.classList.remove("hidden");
+        const attempted = gameOverTriggered ? (idx + 1) : queue.length;
+        const pct = Math.round((score / attempted) * 100);
+        const st = loadStore();
+        if (!gameOverTriggered && pct > (st[moduleId].bestPct || 0)) {
+          st[moduleId].bestPct = pct;
+          saveStore(st);
+        }
+        let grade = "Gnadenlos erwischt – Fehler-Drill starten!";
+        if (gameOverTriggered) grade = `💀 Abbruch nach Frage ${attempted}/${queue.length} (Leben verbraucht)`;
+        else if (pct >= 92) grade = "🏆 Nightmare-Boss (absolute Note 1,0!)";
+        else if (pct >= 81) grade = "Sehr stark gegen Klon-Fallen (1,5–2,0)";
+        else if (pct >= 67) grade = "Ordentlich – aber die Fallen beißen noch!";
+        else if (pct >= 50) grade = "Wackelig – Detailwörter noch genauer lesen";
+
+        document.getElementById("resPct").textContent = `${pct} %`;
+        document.getElementById("resRaw").textContent = `${score} / ${attempted}`;
+        document.getElementById("resStreak").textContent = `${maxStreak}`;
+        document.getElementById("resGrade").textContent = grade;
+
+        const drillBtn = document.getElementById("drillWrongBtn");
+        if (sessionWrong.length > 0) {
+          drillBtn.classList.remove("hidden");
+          drillBtn.textContent = `🔥 Fehler-Drill (${sessionWrong.length} falsche Fragen sofort nochmal)`;
+          drillBtn.onclick = () => {
+            queue = shuffle(sessionWrong);
+            idx = 0; score = 0; streak = 0; maxStreak = 0; sessionWrong = [];
+            gameOverTriggered = false;
+            livesLeft = maxLives;
+            resultView.classList.add("hidden");
+            quizView.classList.remove("hidden");
+            renderQuestion();
+          };
+        } else {
+          drillBtn.classList.add("hidden");
+        }
+        updateSetupMeta();
+      }
+
+      document.getElementById("submitBtn").onclick = () => evaluateCurrent(false);
+      document.getElementById("nextBtn").onclick = () => {
+        if (!gameOverTriggered && idx < queue.length - 1) {
+          idx++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          showResult();
+        }
+      };
+
+      document.getElementById("backToSetupBtn").onclick = () => {
+        stopTimer();
+        quizView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        setupView.classList.remove("hidden");
+        updateSetupMeta();
+      };
+      document.getElementById("restartBtn").onclick = () => {
+        resultView.classList.add("hidden");
+        setupView.classList.remove("hidden");
+        updateSetupMeta();
+      };
+
+      startBtn.onclick = () => {
+        const fType = filterTypeSel.value;
+        const subset = subsetModeSel.value;
+        stressMode = stressModeSel.value;
+        optionChaos = optChaosChk ? optChaosChk.checked : true;
+        blindMode = blindModeChk ? blindModeChk.checked : false;
+        maxLives = livesModeSel ? Number(livesModeSel.value) : 0;
+        livesLeft = maxLives;
+        gameOverTriggered = false;
+
+        const st = loadStore()[moduleId] || { answered: {}, wrongIds: [] };
+        let pool = questions.slice();
+        if (fType !== "all") pool = pool.filter(q => q.type === fType);
+        if (subset === "wrong") {
+          const wSet = new Set(st.wrongIds || []);
+          pool = pool.filter(q => wSet.has(q.id));
+        } else if (subset === "unsolved") {
+          pool = pool.filter(q => !(st.answered && st.answered[q.id]));
+        }
+
+        if (pool.length === 0) {
+          alert("Für diese Filterkombination gibt es aktuell 0 Fragen (z. B. keine offenen Fehler). Wähle 'Alle Fragen'.");
+          return;
+        }
+        if (orderModeSel.value === "shuffle") pool = shuffle(pool);
+
+        queue = pool;
+        idx = 0; score = 0; streak = 0; maxStreak = 0; sessionWrong = [];
+        setupView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        quizView.classList.remove("hidden");
+        renderQuestion();
+      };
+
+      document.addEventListener("keydown", e => {
+        if (quizView.classList.contains("hidden")) return;
+        const q = queue[idx];
+        if (!q) return;
+        if (e.key === "Enter") {
+          if (!locked) evaluateCurrent(false);
+          else document.getElementById("nextBtn").click();
+        } else if (!locked && ["1", "2", "3", "4", "5"].includes(e.key)) {
+          const n = Number(e.key) - 1;
+          if (["twin_matrix", "weil_trap", "negative_trap", "all_quantor", "multi_select"].includes(q.type)) {
+            const btn = document.querySelector(`#optList .option-btn[data-idx="${n}"]`);
+            if (btn) btn.click();
+          } else if (q.type === "text_minefield" && n < 4) {
+            selectMine(n);
+          }
+        }
+      });
+    }
+  };
+})();
+
+  </script>
+  <script>
+window.QUIZ_DATA_TEIL2 = [
+  {
+    "id": "M2-01",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Zeitliche vs. Sachliche Abgrenzung",
+    "prompt": "Beurteile die beiden Aussagen zum Unterschied zwischen zeitlicher und sachlicher Abgrenzung:",
+    "statement1": "Die zeitliche Abgrenzung findet ausschließlich zwischen Finanzbuchhaltung und KLR statt, um betriebsfremde Spenden aus dem Betriebsergebnis herauszufiltern.",
+    "statement2": "Die sachliche Abgrenzung trennt innerhalb derselben Abrechnungsperiode betriebsbedingte Vorgänge (BE) von neutralen Vorgängen (NE) und bildet die Brücke von der FiBu zur KLR.",
+    "answer": 1,
+    "explanation": "Nur Aussage II ist korrekt! Aussage I vertauscht zeitliche und sachliche Abgrenzung: Die zeitliche Abgrenzung findet ausschließlich INNERHALB der FiBu beim Jahresabschluss statt (Periodengerechtigkeit)."
+  },
+  {
+    "id": "M2-02",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "ARAP vs. Anzahlungen (Klausurfalle!)",
+    "prompt": "Prüfe diese beiden Aussagen zur zeitlichen Abgrenzung beim Jahresabschluss (31.12.):",
+    "statement1": "Ein aktiver Rechnungsabgrenzungsposten (ARAP) setzt zwingend eine Ausgabe vor dem Abschlussstichtag voraus, die Aufwand für eine bestimmte Zeit nach dem Stichtag darstellt (z. B. im Dezember bezahlte Kfz-Versicherung für das Folgejahr).",
+    "statement2": "Bestellt ein Restaurant im Dezember Wein für 2.500,00 € und zahlt vorab, während die Lieferung erst am 17.01. erfolgt, handelt es sich streng genommen um eine geleistete Anzahlung und nicht um einen klassischen zeitraumbezogenen ARAP.",
+    "answer": 2,
+    "explanation": "Beide Aussagen sind Gold wert für die Klausur! Ein ARAP nach § 250 HGB erfordert einen bestimmten ZEITRAUM (Miete, Versicherung, Zinsen). Warenvorauszahlungen ohne Zeitraumbindung laufen über geleistete/erhaltene Anzahlungen."
+  },
+  {
+    "id": "M2-03",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Rückstellungen vs. sonst. Verb.",
+    "prompt": "Vergleiche sonstige Verbindlichkeiten und Rückstellungen im Rahmen der zeitlichen Abgrenzung (AB 7):",
+    "statement1": "Bei einer sonstigen Verbindlichkeit am 31.12. liegen Ausgabe und Aufwand bereits im neuen Geschäftsjahr, während die Zahlung im alten Jahr erfolgte.",
+    "statement2": "Bei einer Rückstellung stehen sowohl der exakte Euro-Betrag als auch der verbindliche Zahlungstag am Bilanzstichtag bereits unwiderruflich fest.",
+    "answer": 3,
+    "explanation": "KEINE der beiden Aussagen ist korrekt! Bei sonstigen Verbindlichkeiten liegt der Aufwand im ALTEN Jahr und die Ausgabe im NEUEN Jahr (Betrag & Fälligkeit sicher). Bei Rückstellungen sind Höhe und/oder Fälligkeit gerade UNGEWISS!"
+  },
+  {
+    "id": "M2-04",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Kriterien von BE und NE",
+    "prompt": "Beurteile die logischen Verknüpfungen (UND vs. ODER) bei Betriebsergebnis und Neutralem Ergebnis:",
+    "statement1": "Damit ein Wertfluss ins Betriebsergebnis (BE) einfließt, müssen alle drei Kriterien KUMULATIV erfüllt sein: betriebsbedingt UND periodengerecht UND ordentlich.",
+    "statement2": "Damit ein Posten im Neutralen Ergebnis (NE) abgegrenzt wird, müssen ebenfalls alle drei Gegenmerkmale (betriebsfremd, periodenfremd UND außerordentlich) gleichzeitig vorliegen.",
+    "answer": 0,
+    "explanation": "Aussage I ist richtig (alle 3 Kriterien müssen zusammen erfüllt sein!). Aussage II ist FALSCH: Für das Neutrale Ergebnis reicht bereits EIN einziges der drei Kriterien („1 von 3 reicht!“)."
+  },
+  {
+    "id": "M2-05",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 1a: Hotel A vs. Hotel B",
+    "prompt": "Auf AB 1a stehen Hotel A (GE –30.420 €) und Hotel B (GE +21.200 €) zur Betriebsübernahme. Beurteile beide Analyse-Aussagen:",
+    "statement1": "Obwohl Hotel A laut GuV einen Verlust von –30.420 € ausweist, erwirtschaftet es nach Bereinigung der Einmaleffekte (GewSt-Nachzahlung 27.100 €, Verlust Anlagenverkauf 31.200 €, Gewinn Anlagenverkauf 2.300 €) ein höheres Betriebsergebnis (+25.580 €) als Hotel B (+20.500 €).",
+    "statement2": "Die Abschreibungen (22.100 €) und Fremdkapitalzinsen (17.500 €) von Hotel A werden in AB 1a als neutrale Aufwendungen abgegrenzt, weil sie nicht durch Barzahlung entstehen.",
+    "answer": 0,
+    "explanation": "Aussage I ist exakt richtig! Hotel A: NE = +2.300 – 27.100 – 31.200 = –56.000 € → BE = –30.420 – (–56.000) = +25.580 €. Hotel B: NE = +700 € (Finanzanlagen) → BE = 21.200 – 700 = +20.500 €. Aussage II ist falsch: Planmäßige AfA und FK-Zinsen sind (ohne abweichende kalk. Angaben) normale betriebsbedingte Grundkosten!",
+    "formula": "Hotel A: BE = 1.054.800 – 1.029.220 = +25.580 € | Hotel B: BE = 1.002.100 – 981.600 = +20.500 €"
+  },
+  {
+    "id": "M2-06",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 7: Richtig/Falsch-Fallen",
+    "prompt": "Prüfe diese beiden klassischen Klausurfallen direkt aus AB 7 (Aufgabe 6):",
+    "statement1": "Ein Wareneinkauf hat nicht in jedem Fall sofort Einfluss auf GE und BE, da eingekaufte Lagerware erst bei ihrem Verbrauch (Wareneinsatz) erfolgswirksam wird.",
+    "statement2": "Außerplanmäßige Abschreibungen (z. B. wegen Totalschaden) beeinflussen zwar das Gesamtergebnis (GE), nicht jedoch das Betriebsergebnis (BE).",
+    "answer": 2,
+    "explanation": "Beide Aussagen sind richtig! Wareneinkauf auf Lager = Aktivtausch (`Warenbestand an Bank/Verb.`), erst der Wareneinsatz wirkt auf GE & BE. Außerplanmäßige Abschreibungen sind außerordentlich → NE und GE, niemals BE."
+  },
+  {
+    "id": "M2-07",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "5 Arten der zeitlichen Abgrenzung",
+    "prompt": "Welcher der folgenden Posten gehört <strong style='color:var(--danger)'>NICHT</strong> zu den fünf klassischen Arten der zeitlichen Abgrenzung (AB 7)?",
+    "options": [
+      "Aktiver Rechnungsabgrenzungsposten (ARAP)",
+      "Passiver Rechnungsabgrenzungsposten (PRAP)",
+      "Kalkulatorische Abschreibungen (Wiederbeschaffungswert)",
+      "Rückstellungen (Aufwand Jahr 01, Ausgabe Jahr 02 in Höhe/Fälligkeit ungewiss)"
+    ],
+    "answer": 2,
+    "explanation": "Kalkulatorische Abschreibungen gehören zur SACHLICHEN Abgrenzung (kostenrechnerische Korrekturen in der KLR), nicht zur zeitlichen Abgrenzung im Jahresabschluss! Die 5 zeitlichen Abgrenzungen sind: ARAP, PRAP, sonst. Forderungen, sonst. Verbindlichkeiten, Rückstellungen."
+  },
+  {
+    "id": "M2-08",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "AB 7: Aufgabe 6 Fallen",
+    "prompt": "Welche der folgenden Aussagen aus AB 7 (Aufgabe 6) ist <strong style='color:var(--danger)'>FALSCH</strong>?",
+    "options": [
+      "Das Gesamtergebnis (GE) kann auch als „Gewinn“ oder „Verlust“ (Jahresüberschuss/-fehlbetrag) bezeichnet werden.",
+      "Planmäßige Abschreibungen haben (ohne abweichende kalkulatorische AfA) Einfluss auf das Betriebsergebnis (BE).",
+      "Leasingaufwand für betrieblich genutzte Fahrzeuge hat Einfluss auf das GE und das BE.",
+      "Erhaltene Anzahlungen von Kunden haben sofort Einfluss auf das GE und das BE."
+    ],
+    "answer": 3,
+    "explanation": "Falsch! Erhaltene Anzahlungen sind ein passives Bestandskonto (Verbindlichkeit gegenüber Kunden) und damit absolut erfolgsneutral – kein Einfluss auf GE oder BE!"
+  },
+  {
+    "id": "M2-09",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "AB 3: Ergebnistabelle",
+    "prompt": "In AB 3 (Ergebnistabelle) stehen folgende Positionen. Welcher Posten gehört <strong style='color:var(--danger)'>NICHT</strong> ins Neutrale Ergebnis (NE), sondern als Grundkosten ins Betriebsergebnis (BE)?",
+    "options": [
+      "Erträge aus der Auflösung von Rückstellungen (12.000,00 €)",
+      "Laufende Gewerbesteuer (18.700,00 €)",
+      "Aufwand aus Feuerschaden (34.200,00 €)",
+      "Verlust aus Wertpapierverkauf (4.200,00 €)"
+    ],
+    "answer": 1,
+    "explanation": "Treffer! Die laufende Gewerbesteuer (18.700 €) ist eine reguläre betriebliche Steuer → Grundkosten im BE! (Nur Gewerbesteuer-Nachzahlungen oder -Erstattungen für VORJAHRE sind periodenfremd und neutral!). Auflösung von Rückstellungen ist periodenfremd, Feuerschaden außerordentlich, Wertpapierverlust betriebsfremd."
+  },
+  {
+    "id": "M2-10",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "AB 7: Aufgabe 6 Fallen",
+    "prompt": "Welche der folgenden Behauptungen über neutrale Vorgänge und Zinserträge ist <strong style='color:var(--danger)'>UNZUTREFFEND</strong>?",
+    "options": [
+      "Gewerbesteuer-Erstattungen für das Vorjahr beeinflussen das GE und das NE, aber nicht das BE.",
+      "Gewinne aus dem Verkauf gebrauchter Sachanlagen beeinflussen das GE und das NE, aber nicht das BE.",
+      "Zinserträge der Bank in einem Hotelbetrieb beeinflussen das NE und das BE.",
+      "Neutrale Vorgänge werden in der Abgrenzungsrechnung (NE) sachlich vom Betriebsergebnis getrennt."
+    ],
+    "answer": 2,
+    "explanation": "Falsch! Zinserträge aus Geldanlagen sind in einem Hotel-/Gastrobetrieb betriebsfremd → sie beeinflussen das GE und das NE, aber NIEMALS das BE!"
+  },
+  {
+    "id": "M2-11",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Zweck der zeitlichen Abgrenzung",
+    "prompt": "Welche Aussage zum Zweck der zeitlichen Abgrenzung in Bezug auf Bilanz und GuV ist <strong style='color:var(--danger)'>FALSCH</strong>?",
+    "options": [
+      "Sie sichert die periodengerechte Erfolgsermittlung in der GuV gemäß den Grundsätzen ordnungsmäßiger Buchführung (GoB).",
+      "Sie stellt sicher, dass Vermögens- und Schuldpositionen (z. B. sonstige Forderungen, PRAP, Rückstellungen) zum Bilanzstichtag vollständig ausgewiesen werden.",
+      "Ohne zeitliche Abgrenzung würden bloße Zahlungstermine (Banküberweisungen im Dezember/Januar) den Jahresgewinn willkürlich verzerren.",
+      "Sie ersetzt die sachliche Abgrenzung, sodass nach der zeitlichen Abgrenzung automatisch das reine Betriebsergebnis in der GuV steht."
+    ],
+    "answer": 3,
+    "explanation": "Falsch! Auch nach perfekter zeitlicher Abgrenzung enthält die GuV weiterhin betriebsfremde und außerordentliche Posten (z. B. Spenden, Unfallschäden) – fürs Betriebsergebnis bleibt die sachliche Abgrenzung zwingend nötig."
+  },
+  {
+    "id": "M2-12",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "AB 5: Geschäftsvorfälle",
+    "prompt": "In AB 5 (Sachliche Abgrenzung) werden 10 Geschäftsvorfälle gebucht und in einer Ergebnistabelle ausgewertet. Welcher Wert in dieser Liste ist <strong style='color:var(--danger)'>FALSCH</strong> berechnet?",
+    "options": [
+      "Nr. 1: Barzahlung Kfz-Reparatur 357,00 € brutto → 300,00 € Aufwand/Kosten (BE) + 57,00 € Vorsteuer.",
+      "Nr. 6: Bruttolohn 13.000,00 € + AG-Anteil SV 2.600,00 € → 15.600,00 € Personalaufwand/Kosten (BE).",
+      "Nr. 9: Ausgangsrechnungen F&B 44.434,60 € brutto (bei 19 %) → 37.340,00 € Netto-Umsatzerlöse (BE).",
+      "Nr. 10: Warenbestand Buchführung 14.280,00 €, Inventur 1.915,00 € → 16.195,00 € Wareneinsatz (BE)."
+    ],
+    "answer": 3,
+    "explanation": "Rechenfalle in D! Der Wareneinsatz ist Buchbestand MINUS Inventurbestand (nicht plus!): 14.280,00 € – 1.915,00 € = 12.365,00 €!",
+    "formula": "Wareneinsatz = 14.280,00 € – 1.915,00 € = 12.365,00 €"
+  },
+  {
+    "id": "M2-13",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "Kontrollgleichung GE / NE / BE",
+    "prompt": "Welche Aussage zur mathematischen Beziehung zwischen Gesamtergebnis (GE), Neutralem Ergebnis (NE) und Betriebsergebnis (BE) gilt <strong style='color:var(--success)'>AUSNAHMSLOS IMMER</strong> (ohne separate KK-Spalte)?",
+    "options": [
+      "Das Gesamtergebnis (GE) ergibt sich stets als Differenz aus Betriebsergebnis und Neutralem Ergebnis (GE = BE – NE), sodass GE immer kleiner ist als BE.",
+      "Es gilt rechnerisch ausnahmslos die Identität GE = BE + NE (bzw. BE = GE – NE), unabhängig davon, welche Vorzeichen GE, NE oder BE tragen.",
+      "Ein positives Gesamtergebnis (GE > 0) garantiert rechnerisch immer ein positives Betriebsergebnis (BE > 0), sofern keine kalkulatorischen Kosten angesetzt wurden.",
+      "Ist das Neutrale Ergebnis negativ (NE < 0), muss das Gesamtergebnis (GE) zwingend ein Jahresfehlbetrag sein, selbst bei stark positivem Betriebsergebnis."
+    ],
+    "answer": 1,
+    "explanation": "Exakt gleich lange Klon-Aussagen! Nur B (GE = BE + NE) gilt ausnahmslos immer. Gegenbeispiele: AB 5 (GE positiv, BE negativ); AB 4 Monat 2 (NE –12.000 €, BE +25.700 € → GE +13.700 €!).",
+    "formula": "GE = BE + NE  ⇔  BE = GE – NE  ⇔  NE = GE – BE"
+  },
+  {
+    "id": "M2-14",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "AB 7: Funktion des BE",
+    "prompt": "Warum ist die Aussage aus AB 7 (6e) „Das Betriebsergebnis erfüllt u. a. auch eine interne Funktion“ <strong style='color:var(--success)'>FALSCH</strong>?",
+    "options": [
+      "Weil das Betriebsergebnis überhaupt keine interne Steuerungsfunktion besitzt, sondern ausschließlich der gesetzlichen Besteuerung gegenüber dem Finanzamt dient.",
+      "Weil das Betriebsergebnis AUSSCHLIESSLICH interne Funktionen erfüllt und die Formulierung „u. a. auch“ fälschlich zusätzliche externe Pflichtfunktionen suggeriert.",
+      "Weil das Betriebsergebnis ausschließlich externe Funktionen für Kreditinstitute erfüllt und intern nur über das Gesamtergebnis der GuV gesteuert wird.",
+      "Weil das Betriebsergebnis sowohl interne als auch externe gesetzliche Pflichtfunktionen erfüllt und die Aussage auf AB 7 daher in Wahrheit richtig ist."
+    ],
+    "answer": 1,
+    "explanation": "Präzise AB-7-Wortlautfalle: Das BE erfüllt AUSSCHLIESSLICH interne Funktionen — das kleine Wörtchen „u. a. auch“ macht Aussage 6e auf AB 7 falsch!"
+  },
+  {
+    "id": "M2-15",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "AB 3: Gesamtauswertung",
+    "prompt": "In AB 3 beträgt das Gesamtergebnis –3.600,00 € (Aufw. 422.600 € vs. Ertr. 419.000 €). Nach sachlicher Abgrenzung (NE-Ertr.: Aufl. Rückst. 12.000 €; NE-Aufw.: Spenden 3.200 €, Verlust Anlagenverkauf 16.100 €, Feuerschaden 34.200 €, Verlust Wertpapierverkauf 4.200 €) gilt <strong style='color:var(--success)'>EXAKT</strong>:",
+    "options": [
+      "NE = –45.700,00 € und BE = +42.100,00 € (operativ kerngesund, Verlust im GE nur durch Sondereffekte).",
+      "NE = –64.400,00 € und BE = +60.800,00 €, weil auch die laufende Gewerbesteuer (18.700 €) immer neutral ist.",
+      "NE = +45.700,00 € und BE = –49.300,00 € (schwere operative Krise).",
+      "NE = –57.700,00 € und BE = +54.100,00 €, weil die Auflösung von Rückstellungen immer zum BE zählt."
+    ],
+    "answer": 0,
+    "explanation": "Exakt gerechnet! NE = 12.000 – (3.200 + 16.100 + 34.200 + 4.200) = 12.000 – 57.700 = –45.700 €. BE = 407.000 – (31.500 + 89.100 + 10.600 + 18.700 + 215.000) = 407.000 – 364.900 = +42.100 €. Probe: +42.100 + (–45.700) = –3.600 € = GE ✓!",
+    "formula": "NE = 12.000 – 57.700 = –45.700 € | BE = 407.000 – 364.900 = +42.100 €"
+  },
+  {
+    "id": "M2-16",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "AB 5: Bruttolohn-Rechnung",
+    "prompt": "In AB 5 (Nr. 6) beträgt der Bruttolohn 13.000,00 €. Im Folgemonat werden 2.480,00 € LSt an das Finanzamt und 5.470,00 € gesamte SV-Beiträge an die Krankenkasse überwiesen; der AG-Anteil SV beträgt 2.600,00 €. Welcher Nettolohn wird an die Mitarbeiter ausgezahlt?",
+    "options": [
+      "5.050,00 € (Bruttolohn 13.000 € abzgl. LSt 2.480 € und abzgl. der gesamten Krankenkassenüberweisung von 5.470 €)",
+      "7.650,00 € (Bruttolohn 13.000 € abzgl. LSt 2.480 € und abzgl. des reinen AN-Anteils SV von 2.870 €, da 5.470 € – 2.600 € AG-Anteil = 2.870 €)",
+      "7.920,00 € (Bruttolohn 13.000 € abzgl. LSt 2.480 € und abzgl. des AG-Anteils SV von 2.600 €, da der AN-Anteil steuerfrei bleibt)",
+      "10.130,00 € (Bruttolohn 13.000 € abzgl. des reinen AN-Anteils SV von 2.870 €, da die Lohnsteuer erst im Folgemonat vom Arbeitgeber getragen wird)"
+    ],
+    "answer": 1,
+    "explanation": "Vier täuschend plausible Bruttolohn-Rechnungen! Nur B stimmt exakt: AN-SV = 5.470 – 2.600 = 2.870 € → Nettolohn = 13.000 – 2.480 – 2.870 = 7.650,00 €!",
+    "formula": "AN-SV = 5.470 – 2.600 = 2.870 € → Nettolohn = 13.000 – 2.480 – 2.870 = 7.650,00 €"
+  },
+  {
+    "id": "M2-17",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "AB 6: Rückwärtsrechnen Nr. 1",
+    "prompt": "AB 6, Aufgabe 1: Gegeben sind Kosten 52.300 €, Erträge 80.630 €, neutrale Aufwendungen 9.990 € und Leistungen 69.700 € (keine kalk. Kosten). Welche Werte für GE und NE ergeben sich <strong style='color:var(--success)'>ZWINGEND</strong>?",
+    "options": [
+      "GE = +18.340,00 € und NE = +940,00 €",
+      "GE = +28.330,00 € und NE = –9.990,00 €",
+      "GE = +18.340,00 € und NE = –940,00 €",
+      "GE = +38.320,00 € und NE = +20.920,00 €"
+    ],
+    "answer": 0,
+    "explanation": "Schritt für Schritt: Gesamtaufwendungen = Kosten (52.300) + neutr. Aufw. (9.990) = 62.290 €. GE = Erträge (80.630) – Aufwendungen (62.290) = +18.340 €. Neutrale Erträge = Erträge (80.630) – Leistungen (69.700) = 10.930 €. NE = 10.930 – 9.990 = +940 €. Probe: BE (69.700 – 52.300 = 17.400) + NE (940) = 18.340 € = GE ✓!",
+    "formula": "Aufw = 52.300 + 9.990 = 62.290 → GE = 18.340 € | NE-Ertr = 10.930 → NE = +940 €"
+  },
+  {
+    "id": "M2-18",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "AB 6: Rückwärtsrechnen Nr. 3",
+    "prompt": "AB 6, Aufgabe 3: Gegeben sind neutrale Erträge 11.850 €, Aufwendungen 91.250 €, Leistungen 70.600 € und neutrale Aufwendungen 150 €. Welche Kombination für BE und GE ist <strong style='color:var(--success)'>EXAKT RICHTIG</strong>?",
+    "options": [
+      "BE = –20.500,00 € und GE = –8.800,00 €",
+      "BE = –20.650,00 € und GE = –8.950,00 €",
+      "BE = –8.800,00 € und GE = –20.500,00 €",
+      "BE = +20.500,00 € und GE = +8.800,00 €"
+    ],
+    "answer": 0,
+    "explanation": "Kosten = Aufwendungen (91.250) – neutr. Aufw. (150) = 91.100 €. BE = Leistungen (70.600) – Kosten (91.100) = –20.500 €. Gesamterträge = Leistungen (70.600) + neutr. Ertr. (11.850) = 82.450 €. GE = 82.450 – 91.250 = –8.800 €. Probe: BE (–20.500) + NE (11.850 – 150 = +11.700) = –8.800 € ✓!",
+    "formula": "Kosten = 91.100 → BE = –20.500 € | Erträge = 82.450 → GE = –8.800 €"
+  },
+  {
+    "id": "M2-19",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "AB 1a: Übernahmeentscheidung",
+    "prompt": "Prüfe Behauptung, Begründung und Kausalität zur Betriebsübernahme in AB 1a:",
+    "statement1": "Aus rein kostenrechnerischer Sicht ist Hotel A (GE –30.420 €) gegenüber Hotel B (GE +21.200 €) operativ attraktiver,",
+    "statement2": "Hotel A nach Abzug der einmaligen Sondereffekte ein höheres Betriebsergebnis (+25.580 €) erzielt als Hotel B (+20.500 €).",
+    "answer": 0,
+    "explanation": "Beide Aussagen sind richtig und kausal exakt verknüpft! Genau das ist die Kernbotschaft von AB 1a: Wer nur auf die GuV (GE) schaut, trifft eine Fehlentscheidung."
+  },
+  {
+    "id": "M2-20",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Zeitliche Abgrenzung (PRAP)",
+    "prompt": "Prüfe Behauptung, Begründung und Kausalität:",
+    "statement1": "Überweist ein Mieter am 20.12.2026 die Geschäftsmiete für Januar 2027 (800,00 €), muss der Vermieter zum 31.12.2026 einen Aktiven Rechnungsabgrenzungsposten (ARAP) bilden,",
+    "statement2": "die Einnahme bereits im alten Jahr (2026) erfolgt, der zugehörige Ertrag wirtschaftlich aber erst ins neue Geschäftsjahr (2027) gehört.",
+    "answer": 3,
+    "explanation": "Aussage 1 ist FALSCH (der Vermieter bildet einen PASSIVEN Rechnungsabgrenzungsposten = PRAP, keinen ARAP — ARAP bildet der Mieter!), Aussage 2 ist RICHTIG!"
+  },
+  {
+    "id": "M2-21",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Rückstellungen (AB 7)",
+    "prompt": "Prüfe Behauptung, Begründung und Kausalität:",
+    "statement1": "Wenn sich ein arbeitsgerichtlicher Prozess mit einem ehemaligen Mitarbeiter von November 2026 bis April 2027 hinzieht, bildet das Unternehmen zum 31.12.2026 eine Rückstellung,",
+    "statement2": "bereits am 31.12.2026 sowohl der genaue Euro-Betrag des Urteils als auch der exakte Zahlungstag verbindlich feststehen.",
+    "answer": 2,
+    "explanation": "Teil 1 ist richtig (Rückstellung wird gebildet, weil der Grund im alten Jahr liegt). Teil 2 ist FALSCH: Gerade WEIL Höhe und/oder Fälligkeit noch UNGEWISS sind, wird eine Rückstellung gebildet (stünden sie fest, wäre es eine sonstige Verbindlichkeit)."
+  },
+  {
+    "id": "M2-22",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "AB 5: Ergebnisinterpretation",
+    "prompt": "Prüfe Behauptung, Begründung und Kausalität zum Ergebnis von AB 5 (GE +5.525 €, NE +10.350 €, BE –4.825 €):",
+    "statement1": "In AB 5 täuscht das positive Gesamtergebnis (+5.525,00 €) über ein tiefrotes operatives Kerngeschäft (BE –4.825,00 €) hinweg,",
+    "statement2": "der einmalige Verkauf eines voll abgeschriebenen Oldtimers (+22.800,00 €) als außerordentlicher neutraler Ertrag den Totalschaden (–12.500,00 €) und den Betriebsverlust (–4.825,00 €) überkompensiert.",
+    "answer": 0,
+    "explanation": "Beide Aussagen sind richtig und kausal absolut treffend! Ohne den Oldtimer-Verkauf wäre das Unternehmen massiv in den roten Zahlen.",
+    "formula": "NE = (22.800 + 150) – (100 + 12.500) = +10.350 € | BE = 37.340 – 42.165 = –4.825 € → GE = +5.525 €"
+  },
+  {
+    "id": "M2-23",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Neutrale Vorgänge & GE",
+    "prompt": "Prüfe Behauptung, Begründung und Kausalität:",
+    "statement1": "Neutrale Vorgänge (wie Spenden oder Brandschäden) haben keinerlei Einfluss auf das Gesamtergebnis (GE),",
+    "statement2": "neutrale Vorgänge aus der Kosten- und Leistungsrechnung herausgefiltert werden, um das reine Betriebsergebnis (BE) nicht zu verfälschen.",
+    "answer": 3,
+    "explanation": "Teil 1 ist FALSCH! Neutrale Vorgänge haben SEHR WOHL Einfluss auf das Gesamtergebnis (GE / GuV) – sie haben nur keinen Einfluss auf das Betriebsergebnis (BE). Teil 2 ist richtig."
+  },
+  {
+    "id": "M2-24",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "AB 5: Mitarbeiterdarlehenszinsen",
+    "prompt": "Prüfe Behauptung, Begründung und Kausalität zu AB 5, Nr. 7 (150 € Zinsen für ein Mitarbeiterdarlehen):",
+    "statement1": "Die berechneten 150,00 € Zinsen für ein gewährtes Mitarbeiterdarlehen werden im Neutralen Ergebnis (NE) als neutraler Ertrag erfasst,",
+    "statement2": "das Unternehmen zum 31.12. für noch nicht bezahlte Dezember-Stromrechnungen sonstige Verbindlichkeiten passiviert.",
+    "answer": 1,
+    "explanation": "Klassische „Beide wahr, Verknüpfung FALSCH“-Falle! Aussage 1 stimmt (Kreditvergabe/Zinsertrag ist im Gastronomiebetrieb betriebsfremd → NE), Aussage 2 stimmt ebenfalls – aber die Stromrechnung hat logisch null Zusammenhang mit dem Mitarbeiterdarlehen!"
+  },
+  {
+    "id": "M2-25",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 7: Die 5 zeitlichen Abgrenzungen",
+    "prompt": "Ordne die 4 klassischen Jahr-01/Jahr-02-Muster aus AB 7 (Aufgabe 2) der exakten zeitlichen Abgrenzungsart zu:",
+    "cols": [
+      "ARAP",
+      "PRAP",
+      "sonst. Forderung",
+      "sonst. Verbindlichkeit"
+    ],
+    "rows": [
+      "Jahr 01: Aufwand | Jahr 02: Ausgabe (Betrag & Fälligkeit sicher, z. B. Dez.-Stromrechnung)",
+      "Jahr 01: Einnahme | Jahr 02: Ertrag (z. B. im Dez. erhaltene Januarmiete)",
+      "Jahr 01: Ertrag | Jahr 02: Einnahme (z. B. im Dez. verdiente Zinsen, Gutschrift im Jan.)",
+      "Jahr 01: Ausgabe | Jahr 02: Aufwand (z. B. im Dez. bezahlte Kfz-Versicherung fürs Folgejahr)"
+    ],
+    "answer": [
+      3,
+      1,
+      2,
+      0
+    ],
+    "explanation": "Aufwand 01 / Ausgabe 02 = sonst. Verbindlichkeit; Einnahme 01 / Ertrag 02 = PRAP; Ertrag 01 / Einnahme 02 = sonst. Forderung; Ausgabe 01 / Aufwand 02 = ARAP. (Ist bei Aufwand 01 / Ausgabe 02 die Höhe/Fälligkeit ungewiss → Rückstellung!)"
+  },
+  {
+    "id": "M2-26",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 4: Lückentabelle GE / NE / BE",
+    "prompt": "Berechne aus AB 4 jeweils die fehlende Zahl (Formel: GE = NE + BE) und ordne jeder Zeile das richtige Ergebnis zu:",
+    "cols": [
+      "+24.080,00 €",
+      "+7.400,00 €",
+      "+18.270,00 €",
+      "+6.700,00 €"
+    ],
+    "rows": [
+      "Monat 1: NE = +1.000,00 €, BE = +23.080,00 € → Gesucht: GE",
+      "Monat 3: GE = +4.580,00 €, BE = –2.820,00 € → Gesucht: NE",
+      "Monat 4: GE = +10.200,00 €, NE = –8.070,00 € → Gesucht: BE",
+      "Monat 5: GE = –20.800,00 €, NE = –27.500,00 € → Gesucht: BE"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "M1: 1.000 + 23.080 = +24.080 €; M3: 4.580 – (–2.820) = +7.400 €; M4: 10.200 – (–8.070) = +18.270 €; M5: –20.800 – (–27.500) = +6.700 € (Minus mal Minus = Plus!).",
+    "formula": "Vorzeichen-Falle: GE – (–NE) = GE + NE!"
+  },
+  {
+    "id": "M2-27",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Die 3 Kategorien neutraler Vorgänge",
+    "prompt": "Ordne jeden neutralen Vorgang exakt seiner treffendsten Kategorie im Abgrenzungsbereich zu:",
+    "cols": [
+      "Betriebsfremd",
+      "Periodenfremd",
+      "Außerordentlich",
+      "Betriebsbedingt (kein NE!)"
+    ],
+    "rows": [
+      "Gewerbesteuer-Nachzahlung für vergangene Geschäftsjahre aufgrund einer Betriebsprüfung (27.100 €).",
+      "Unversicherter Feuerschaden im Lager (34.200 €) bzw. Totalschaden am Lieferwagen (12.500 €).",
+      "Spende an Unicef (100 €) oder Kursverlust aus dem Verkauf von Wertpapieren (4.200 €).",
+      "Laufende planmäßige Abschreibung auf betrieblich genutzte Küchengeräte (ohne kalk. AfA)."
+    ],
+    "answer": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "explanation": "GewSt-Nachzahlung Vorjahre = periodenfremd; Feuer-/Totalschaden = außerordentlich; Spende/Wertpapiere = betriebsfremd; laufende planmäßige AfA = betriebsbedingt (Grundkosten)."
+  },
+  {
+    "id": "M2-28",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 3: Zuordnung in der Ergebnistabelle",
+    "prompt": "Ordne diese vier Konten aus AB 3 der exakt richtigen Zielspalte neben dem GE zu:",
+    "cols": [
+      "NE: Neutrale Aufwendungen",
+      "NE: Neutrale Erträge",
+      "BE: Kosten",
+      "BE: Leistungen"
+    ],
+    "rows": [
+      "Erträge aus der Auflösung von Rückstellungen (12.000,00 €)",
+      "Verlust aus Anlagenverkauf (16.100,00 €)",
+      "Laufende Gewerbesteuer (18.700,00 €)",
+      "Umsatzerlöse (407.000,00 €)"
+    ],
+    "answer": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "explanation": "Auflösung von Rückstellungen = periodenfremder neutraler Ertrag; Verlust Anlagenverkauf = außerordentlicher neutraler Aufwand; laufende GewSt = BE Kosten; Umsatzerlöse = BE Leistungen."
+  },
+  {
+    "id": "M2-29",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 5: Ergebnistabelle prüfen",
+    "prompt": "Ordne vier Positionen aus AB 5 exakt ihrer Spalte (NE vs. BE) zu:",
+    "cols": [
+      "NE: Neutrale Aufwendungen",
+      "NE: Neutrale Erträge",
+      "BE: Kosten",
+      "BE: Leistungen"
+    ],
+    "rows": [
+      "Verkauf des abgeschriebenen Oldtimers für 22.800,00 € netto",
+      "Kfz-Reparatur für den betrieblichen Lieferwagen (300,00 € netto)",
+      "Totalschaden am Lieferwagen mit Buchwert 12.500,00 €",
+      "Ausgangsrechnungen F&B (37.340,00 € netto)"
+    ],
+    "answer": [
+      1,
+      2,
+      0,
+      3
+    ],
+    "explanation": "Oldtimer-Verkauf = NE Ertrag (a.o./betriebsfremd); laufende Kfz-Reparatur = BE Kosten; Totalschaden = NE Aufwand (a.o.); F&B-Umsätze = BE Leistungen."
+  },
+  {
+    "id": "M2-30",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 7: Richtig/Falsch-Blitzcheck",
+    "prompt": "Bewerte diese vier Klausuraussagen (AB 7, Aufgabe 6) eindeutig als RICHTIG oder FALSCH:",
+    "cols": [
+      "Aussage ist RICHTIG",
+      "Aussage ist FALSCH"
+    ],
+    "rows": [
+      "Neutrale Vorgänge werden im GE (Gesamtergebnis) sachlich abgegrenzt.",
+      "F&B-Umsätze haben Einfluss auf das GE und das BE.",
+      "Gewinne aus Anlagenverkäufen haben Einfluss auf das GE und das BE.",
+      "Leasingaufwand für betriebliche Anlagen hat Einfluss auf das GE und das BE."
+    ],
+    "answer": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "explanation": "1 FALSCH (sachliche Abgrenzung findet im Abgrenzungsbereich/NE statt, nicht im GE); 2 RICHTIG; 3 FALSCH (nur GE & NE, nicht BE); 4 RICHTIG."
+  },
+  {
+    "id": "M2-31",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Sachliche Abgrenzung durchführen",
+    "prompt": "Bringe die 4 Arbeitsschritte zur Erstellung einer Ergebnistabelle (ohne kalk. Kosten) in die exakte Reihenfolge:",
+    "steps": [
+      "Übernahme aller Erfolgskonten (Klassen 5–7, netto, ohne Bestandskonten) in die Spalten des Gesamtergebnisses (GE)",
+      "Prüfung jedes Postens auf die drei Kriterien (betriebsbedingt, periodengerecht, ordentlich) und Aussortierung neutraler Posten ins NE",
+      "Übertrag der verbleibenden betriebstypischen Aufwendungen und Erträge als Kosten und Leistungen ins Betriebsergebnis (BE)",
+      "Summen- und Saldenbildung aller Spalten sowie Pflicht-Kontrollrechnung: BE + NE = GE"
+    ],
+    "explanation": "Immer erst Erfolgskonten ins GE → dann sachlich filtern (NE vs. BE) → Summen/Salden ziehen → zwingend die Probe BE + NE = GE rechnen!"
+  },
+  {
+    "id": "M2-32",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Zeitliche Abgrenzung eines ARAP",
+    "prompt": "Am 01.12.2026 überweist ein Hotel 2.400,00 € Kfz-Versicherung für das komplette Jahr 2027. Ordne die 4 Buchungsschritte über den Jahreswechsel chronologisch:",
+    "steps": [
+      "Zahlungsabgang vor dem Stichtag: Buchung der Versicherungsüberweisung (Versicherungsaufwand 2.400 € an Bank 2.400 €)",
+      "Abschlussbuchung am Bilanzstichtag: Ausbuchung des Folgejahres-Aufwands auf ein Abgrenzungskonto (ARAP 2.400 € an Versicherungsaufwand 2.400 €)",
+      "Jahresabschluss-Ausweis: Darstellung des ARAP auf der Aktivseite der Bilanz; die GuV des alten Jahres bleibt mit 0 € unberührt",
+      "Auflösung zu Beginn des Folgejahres: Umwandlung des abgegrenzten Postens in regulären Aufwand (Versicherungsaufwand 2.400 € an ARAP 2.400 €)"
+    ],
+    "explanation": "So funktioniert die periodengerechte ARAP-Abgrenzung über den Jahreswechsel nach § 250 Abs. 1 HGB."
+  },
+  {
+    "id": "M2-33",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "AB 6: Rückwärtsrechnung Aufgabe 2",
+    "prompt": "AB 6, Aufgabe 2: Gegeben sind Aufwendungen (91.250 €), neutrale Erträge (3.100 €), Kosten (78.980 €) und Erträge (113.450 €). Bringe die Rechenschritte zu BE (+31.370 €) und NE (–9.170 €) in die logische Reihenfolge:",
+    "steps": [
+      "Betriebliche Leistungen berechnen: Gesamterträge (113.450 €) – neutrale Erträge (3.100 €) = 110.350 €",
+      "Neutrale Aufwendungen berechnen: Gesamtaufwendungen (91.250 €) – Kosten (78.980 €) = 12.270 €",
+      "Betriebsergebnis (BE) und Neutrales Ergebnis (NE) saldieren: BE = 110.350 – 78.980 = +31.370 €; NE = 3.100 – 12.270 = –9.170 €",
+      "Kontrollprobe gegen das GE: BE (+31.370 €) + NE (–9.170 €) = +22.200 € = GE (113.450 – 91.250 €) ✓"
+    ],
+    "explanation": "Mit dieser 4-Schritt-Methode löst du jede Rückwärtsaufgabe vom Typ AB 6 in unter 60 Sekunden absolut fehlerfrei!",
+    "formula": "BE = +31.370 € | NE = –9.170 € | GE = +22.200 €"
+  },
+  {
+    "id": "M2-34",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Rückstellung über den Jahreswechsel",
+    "prompt": "Ein Rechtsstreit beginnt im November 2026 und endet im April 2027 mit einer Zahlung. Ordne die 4 bilanziellen Phasen chronologisch:",
+    "steps": [
+      "Wirtschaftliche Verursachung des Risikos durch Klageerhebung noch im laufenden Geschäftsjahr (genaue Höhe noch ungewiss)",
+      "Bildung einer Prozessrückstellung am Bilanzstichtag (Aufwand an Rückstellungen) zur Gewinnminderung im Verursachungsjahr",
+      "Rechtskräftiges Urteil im Folgejahr samt Banküberweisung und Verbrauch bzw. Auflösung der gebildeten Rückstellung",
+      "Falls das Urteil günstiger ausfällt als zurückgestellt: Erfassung der Differenz als periodenfremder Ertrag im Neutralen Ergebnis"
+    ],
+    "explanation": "Genau deshalb stehen „Erträge aus der Auflösung von Rückstellungen“ (wie 12.000 € in AB 3) im nächsten Jahr als periodenfremder Ertrag im Neutralen Ergebnis!"
+  },
+  {
+    "id": "M2-35",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Hotel-Übernahmeprüfung (AB 1a)",
+    "prompt": "Du berätst einen Investor bei der Auswahl zwischen Hotel A und Hotel B (AB 1a). Bringe deine Prüfungslogik in die professionelle Reihenfolge:",
+    "steps": [
+      "Ausgangs-GuV vergleichen: Hotel A weist einen Verlust (GE –30.420 €) aus, Hotel B einen Gewinn (GE +21.200 €)",
+      "Neutrale Posten je Betrieb identifizieren und saldieren (Hotel A: NE –56.000 €; Hotel B: NE +700 €)",
+      "Betriebsergebnisse bereinigt ermitteln (Hotel A: BE +25.580 €; Hotel B: BE +20.500 €)",
+      "Kostenrechnerische Empfehlung ableiten: Operativ arbeitet Hotel A profitabler, da sein GuV-Verlust nur auf einmaligen Sondereffekten beruht"
+    ],
+    "explanation": "Strukturierte Management-Analyse: Erst GE sichten → NE isolieren → echtes BE berechnen → fundierte Übernahmeempfehlung begründen."
+  },
+  {
+    "id": "M2-36",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "Zeitliche Abgrenzung (AB 7)",
+    "prompt": "Welche der folgenden Aussagen zu den fünf Arten der zeitlichen Abgrenzung sind <strong style='color:var(--accent)'>KORREKT</strong>?",
+    "options": [
+      "ARAP und sonstige Forderungen werden auf der Aktivseite der Bilanz ausgewiesen.",
+      "PRAP und sonstige Verbindlichkeiten werden auf der Aktivseite der Bilanz ausgewiesen.",
+      "Bei sonstigen Forderungen entsteht der Ertrag im alten Jahr (Jahr 01), die Einnahme folgt im neuen Jahr (Jahr 02).",
+      "Bei einem PRAP entsteht der Aufwand im alten Jahr (Jahr 01) und die Ausgabe im neuen Jahr (Jahr 02).",
+      "Eine unterlassene zeitliche Abgrenzung ist zulässig, solange sie in der KLR sachlich nachgeholt wird."
+    ],
+    "answers": [
+      0,
+      2
+    ],
+    "explanation": "Nur 2 von 5 (A & C) sind wahr! B falsch (PRAP & sonst. Verb. stehen auf der PASSIVseite); D falsch (PRAP = Einnahme 01 / Ertrag 02); E falsch (verstößt zwingend gegen die GoB im Jahresabschluss!)."
+  },
+  {
+    "id": "M2-37",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "AB 3: Neutrale Posten filtern",
+    "prompt": "Welche Positionen aus der GuV von AB 3 müssen in der Spalte <strong style='color:var(--accent)'>Neutrale Aufwendungen</strong> (NE) eingetragen werden?",
+    "options": [
+      "Spenden (3.200,00 €)",
+      "Verlust aus Anlagenverkauf (16.100,00 €)",
+      "Aufwand aus Feuerschaden (34.200,00 €)",
+      "Laufende Gewerbesteuer (18.700,00 €)",
+      "Verlust aus Wertpapierverkauf (4.200,00 €)"
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "Spenden (betriebsfremd), Verlust Anlagenverkauf (a.o.), Feuerschaden (a.o.) und Verlust Wertpapierverkauf (betriebsfremd) ergeben zusammen exakt 57.700,00 € neutrale Aufwendungen. Die laufende Gewerbesteuer (18.700 €) bleibt im BE!"
+  },
+  {
+    "id": "M2-38",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "AB 4: Vorzeichen-Härtetest",
+    "prompt": "Prüfe alle fünf Monate aus AB 4! Welche der folgenden vollständigen Zeilen (GE = NE + BE) sind mathematisch <strong style='color:var(--accent)'>EXAKT RICHTIG</strong>?",
+    "options": [
+      "Monat 1: GE = +24.080 € | NE = +1.000 € | BE = +23.080 €",
+      "Monat 2: GE = +37.700 € | NE = –12.000 € | BE = +25.700 €",
+      "Monat 3: GE = +4.580 € | NE = +1.760 € | BE = –2.820 €",
+      "Monat 4: GE = +10.200 € | NE = –8.070 € | BE = +18.270 €",
+      "Monat 5: GE = –20.800 € | NE = –27.500 € | BE = –6.700 €"
+    ],
+    "answers": [
+      0,
+      3
+    ],
+    "explanation": "Brutaler Vorzeichen-Drill — nur 2 Zeilen (A & D) stimmen! M2: –12.000 + 25.700 = +13.700 € (nicht +37.700 €); M3: NE = +7.400 € (nicht +1.760 €); M5: BE = +6.700 € (nicht –6.700 €)!"
+  },
+  {
+    "id": "M2-39",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "AB 5: Buchungssätze & Erfolgsrelevanz",
+    "prompt": "Welche Aussagen zu den 10 Geschäftsvorfällen aus AB 5 sind <strong style='color:var(--accent)'>ZUTREFFEND</strong>?",
+    "options": [
+      "Die gezahlte Vorsteuer aus der Kfz-Reparatur (57,00 €) fließt als neutraler Aufwand in die Ergebnistabelle ein.",
+      "Die Spende an Unicef (100,00 €) mindert das GE und das NE, aber nicht das BE.",
+      "Der Wareneinsatz beträgt 12.365,00 € (Buchbestand 14.280 € minus Inventurbestand 1.915 €) und gehört ins BE.",
+      "Im Personalaufwand (15.600,00 €) sind sowohl der Bruttolohn (13.000 €) als auch der Arbeitgeberanteil zur SV (2.600 €) enthalten.",
+      "Die Zinsen für das Mitarbeiterdarlehen (150,00 €) erhöhen das NE und das GE."
+    ],
+    "answers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "explanation": "B, C, D und E sind vollständig korrekt! A ist falsch: Vorsteuer ist ein durchlaufendes Bestandskonto und taucht in keiner Spalte der Ergebnistabelle auf."
+  },
+  {
+    "id": "M2-40",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "Wirtschaftliche Aussage von GE vs. BE",
+    "prompt": "Welche betriebswirtschaftlichen Schlüsse darfst du in einer Klausur aus einem Vergleich von GE und BE ziehen?",
+    "options": [
+      "Ist BE deutlich positiv, aber GE negativ (wie in AB 3 und AB 1a Hotel A), arbeitet das Kerngeschäft profitabel; der GuV-Verlust stammt aus neutralen Einmaleffekten.",
+      "Ist GE positiv, aber BE deutlich negativ (wie in AB 5), droht langfristig Gefahr, weil das operative Kerngeschäft Verluste schreibt und nur durch Einmaleffekte kaschiert wird.",
+      "Das Betriebsergebnis ersetzt gegenüber dem Finanzamt das Gesamtergebnis, sobald neutrale Aufwendungen mehr als 10 % des Umsatzes ausmachen.",
+      "Sind alle neutralen Aufwendungen exakt 0 €, müssen GE und BE zwingend identisch sein — auch wenn hohe neutrale Erträge vorliegen.",
+      "Bei einer Betriebsübernahme sollte der Käufer stets allein das höhere Gesamtergebnis (GE) der letzten GuV als Kaufkriterium heranziehen."
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "explanation": "Nur 2 von 5 (A & B) stimmen! C falsch (Finanzamt besteuert immer nach FiBu/Steuerbilanz); D falsch (auch neutrale ERTRÄGE sorgen für GE ≠ BE!); E falsch (AB 1a zeigt genau das Gegenteil: Hotel A hat das bessere BE trotz negativem GE!)."
+  },
+  {
+    "id": "M2-41",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: Zeitliche Abgrenzung",
+    "prompt": "Finde das <strong style='color:var(--danger)'>EINE falsche Segment [A–D]</strong> zur zeitlichen Abgrenzung:",
+    "segments": [
+      {
+        "text": "Die zeitliche Abgrenzung dient im Jahresabschluss der periodengerechten Erfolgsermittlung gemäß GoB. Wird im Dezember die Miete für das kommende Quartal überwiesen, bildet der Mieter ",
+        "key": null
+      },
+      {
+        "text": "einen Aktiven Rechnungsabgrenzungsposten (ARAP)",
+        "key": 0
+      },
+      {
+        "text": ". Erhält der Vermieter im Dezember bereits Miete für Januar, passiviert er ",
+        "key": null
+      },
+      {
+        "text": "einen Passiven Rechnungsabgrenzungsposten (PRAP)",
+        "key": 1
+      },
+      {
+        "text": ". Steht eine Dezember-Stromrechnung erst im Januar zur Zahlung an (Betrag bekannt), entsteht ",
+        "key": null
+      },
+      {
+        "text": "eine sonstige Forderung auf der Aktivseite",
+        "key": 2
+      },
+      {
+        "text": ". Ist hingegen bei einem laufenden Prozess die genaue Höhe noch ungewiss, muss ",
+        "key": null
+      },
+      {
+        "text": "eine Rückstellung auf der Passivseite gebildet werden",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 2,
+    "explanation": "Fehler in [C]! Eine noch nicht bezahlte Stromrechnung für Dezember ist Aufwand Jahr 01 / Ausgabe Jahr 02 → das ist eine SONSTIGE VERBINDLICHKEIT auf der Passivseite (keine Forderung!)."
+  },
+  {
+    "id": "M2-42",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: AB 1a Analyse",
+    "prompt": "Entlarve die eingebaute Rechen- bzw. Zuordnungsfalle zu AB 1a [A–D]:",
+    "segments": [
+      {
+        "text": "Beim Vergleich von Hotel A und Hotel B (AB 1a) zeigt Hotel A zunächst ein Gesamtergebnis von –30.420 €. Im Neutralen Ergebnis von Hotel A werden ",
+        "key": null
+      },
+      {
+        "text": "die Gewerbesteuer-Nachzahlung für Vorjahre (–27.100 €) und der Verlust aus Anlagenverkäufen (–31.200 €)",
+        "key": 0
+      },
+      {
+        "text": " als neutrale Aufwendungen sowie ",
+        "key": null
+      },
+      {
+        "text": "die Gewinne aus Anlagenverkäufen (+2.300 €)",
+        "key": 1
+      },
+      {
+        "text": " als neutraler Ertrag erfasst. Zusätzlich werden ",
+        "key": null
+      },
+      {
+        "text": "die planmäßigen Abschreibungen (–22.100 €) als neutraler Aufwand ausgesondert",
+        "key": 2
+      },
+      {
+        "text": ". Im Ergebnis übertrifft das bereinigte Betriebsergebnis von Hotel A ",
+        "key": null
+      },
+      {
+        "text": "das Betriebsergebnis von Hotel B (+20.500 €)",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 2,
+    "explanation": "Fehler in [C]! Die planmäßigen Abschreibungen (22.100 €) sind in AB 1a betriebsbedingte Grundkosten im BE – sie werden NICHT ins NE ausgesondert!"
+  },
+  {
+    "id": "M2-43",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: AB 7 Prüfungsfallen",
+    "prompt": "Welches der vier Segmente [A–D] verstößt gegen die Regeln der sachlichen Abgrenzung?",
+    "segments": [
+      {
+        "text": "In der Ergebnistabelle werden nur Erfolgskonten verarbeitet. Während ",
+        "key": null
+      },
+      {
+        "text": "F&B-Umsätze sowohl das GE als auch das BE erhöhen",
+        "key": 0
+      },
+      {
+        "text": ", wirken sich ",
+        "key": null
+      },
+      {
+        "text": "Gewerbesteuer-Erstattungen für Vorjahre ausschließlich auf GE und NE aus",
+        "key": 1
+      },
+      {
+        "text": ". Dagegen beeinflussen ",
+        "key": null
+      },
+      {
+        "text": "erhaltene Kundenanzahlungen sowie bloße Wareneinkäufe aufs Lager sofort das Betriebsergebnis",
+        "key": 2
+      },
+      {
+        "text": ". Außerplanmäßige Abschreibungen wegen eines Unfallschadens ",
+        "key": null
+      },
+      {
+        "text": "werden über das Neutrale Ergebnis abgegrenzt und lassen das BE unberührt",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 2,
+    "explanation": "Fehler in [C]! Sowohl erhaltene Anzahlungen (Verbindlichkeit) als auch bloße Wareneinkäufe aufs Lager (Bestandskonto) sind erfolgsneutral und beeinflussen weder GE noch BE."
+  },
+  {
+    "id": "M2-44",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: AB 5 Auswertung",
+    "prompt": "Finde die versteckte Fehlaussage in der Zusammenfassung zu AB 5 [A–D]:",
+    "segments": [
+      {
+        "text": "In AB 5 betragen die Gesamterträge 60.290 € und die Gesamtaufwendungen 54.765 €, sodass ",
+        "key": null
+      },
+      {
+        "text": "ein positives Gesamtergebnis (GE) von +5.525 € entsteht",
+        "key": 0
+      },
+      {
+        "text": ". Im neutralen Bereich stehen den neutralen Erträgen von 22.950 € (Oldtimer + Zinsen) ",
+        "key": null
+      },
+      {
+        "text": "neutrale Aufwendungen von 12.600 € (Spende + Totalschaden)",
+        "key": 1
+      },
+      {
+        "text": " gegenüber, was ein Neutrales Ergebnis von +10.350 € ergibt. Das Betriebsergebnis beträgt folglich ",
+        "key": null
+      },
+      {
+        "text": "+4.825 € (Betriebsgewinn)",
+        "key": 2
+      },
+      {
+        "text": ", und die Kontrollgleichung ",
+        "key": null
+      },
+      {
+        "text": "BE + NE = GE muss am Ende zwingend aufgehen",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 2,
+    "explanation": "Vorzeichen-Falle in [C]! Leistungen (37.340 €) minus Kosten (42.165 €) = –4.825 € (BetriebsVERLUST, nicht +4.825 €!). Probe: –4.825 + 10.350 = +5.525 € = GE ✓."
+  },
+  {
+    "id": "M2-45",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: Kriterien GE/NE/BE",
+    "prompt": "Welcher Baustein [A–D] in dieser Prüfungsdefinition ist FALSCH?",
+    "segments": [
+      {
+        "text": "Die sachliche Abgrenzung trennt strikt zwischen neutralem und betrieblichem Bereich. Ein Posten gehört nur dann ins Betriebsergebnis, wenn er ",
+        "key": null
+      },
+      {
+        "text": "betriebsbedingt, periodengerecht und ordentlich zugleich ist",
+        "key": 0
+      },
+      {
+        "text": ". Für die Zuordnung ins Neutrale Ergebnis genügt bereits ",
+        "key": null
+      },
+      {
+        "text": "eines der drei Merkmale betriebsfremd, periodenfremd oder außerordentlich",
+        "key": 1
+      },
+      {
+        "text": ". So wird die laufende Gewerbesteuer ",
+        "key": null
+      },
+      {
+        "text": "als betriebsbedingter Aufwand im BE erfasst",
+        "key": 2
+      },
+      {
+        "text": ", während die Auflösung von Rückstellungen aus dem Vorjahr ",
+        "key": null
+      },
+      {
+        "text": "als betriebstypische Leistung das BE erhöht",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 3,
+    "explanation": "Fehler in [D]! Die Auflösung von Rückstellungen aus dem Vorjahr ist ein PERIODENFREMDER neutraler Ertrag – sie erhöht das NE und das GE, aber niemals das BE!"
+  },
+  {
+    "id": "M2-46",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Zweckaufwand & Zweckertrag (Leitsätze)",
+    "prompt": "Prüfe diese beiden prüfungsrelevanten Leitsätze aus dem Skript „Ergebnisermittlung“ (reine sachliche Abgrenzung ohne Zusatzkosten):",
+    "statement1": "Ein Aufwand der FiBu darf bereits dann als Grundkosten ins Betriebsergebnis (BE) übernommen werden, wenn er mindestens eines der drei Kriterien (betriebsbedingt, periodengerecht ODER ordentlich) erfüllt.",
+    "statement2": "Ein Posten wird erst dann als neutraler Aufwand im Neutralen Ergebnis (NE) abgegrenzt, wenn sämtliche drei Kriterien (betriebsfremd, periodenfremd UND außerordentlich) gleichzeitig kumulativ erfüllt sind.",
+    "answer": 3,
+    "explanation": "Doppelte Klon-Falle: KEINE der beiden Aussagen ist korrekt! Beide Regeln wurden genau auf den Kopf gestellt: BE erfordert ALLE 3 Kriterien kumulativ (UND); fürs NE reicht bereits EIN einziges Merkmal (ODER / „1 von 3 reicht!“)."
+  },
+  {
+    "id": "M2-47",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "AB 1a: Hotel A & Hotel B Detailprüfung",
+    "prompt": "Auf AB 1a stehen in den GuV-Tabellen von Hotel A und Hotel B zahlreiche Posten. Welcher dieser Posten gehört <strong style='color:var(--danger)'>NICHT</strong> ins Betriebsergebnis (BE), sondern ins Neutrale Ergebnis (NE)?",
+    "options": [
+      "Leasingaufwand (Hotel A: 9.300,00 €)",
+      "Instandhaltungskosten (Hotel A: 34.900,00 € / Hotel B: 14.800,00 €)",
+      "Erträge aus Finanzanlagen (Hotel B: 700,00 €)",
+      "Mieten (Hotel A: 166.400,00 € / Hotel B: 155.800,00 €)"
+    ],
+    "answer": 2,
+    "explanation": "Erträge aus Finanzanlagen (700 € bei Hotel B) sind in einem Hotelbetrieb betriebsfremd → Neutraler Ertrag (NE)! Leasing, Instandhaltung und Geschäftsmieten sind laufende betriebstypische Grundkosten."
+  },
+  {
+    "id": "M2-48",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "AB 4: Vorzeichen-Doppelfalle",
+    "prompt": "In einem Monat meldet ein Hotel ein Gesamtergebnis (GE) von –20.800,00 € und ein Neutrales Ergebnis (NE) von –27.500,00 € (AB 4, Monat 5). Welche Aussage stimmt <strong style='color:var(--success)'>EXAKT</strong>?",
+    "options": [
+      "Das Betriebsergebnis (BE) beträgt –48.300,00 €, da sich der Gesamtverlust (–20.800 €) und der neutrale Verlust (–27.500 €) zum operativen Verlust addieren.",
+      "Das Betriebsergebnis (BE) beträgt +6.700,00 €, da BE = GE – NE = –20.800 € – (–27.500 €) = +6.700,00 € und das Kerngeschäft somit im Plus liegt.",
+      "Das Betriebsergebnis (BE) beträgt –6.700,00 €, da bei einem negativen Gesamtergebnis (–20.800 €) rechnerisch auch das Betriebsergebnis ein Minuszeichen tragen muss.",
+      "Das Betriebsergebnis (BE) beträgt +48.300,00 €, da der neutrale Verlust (–27.500 €) beim Übergang ins Betriebsergebnis mit dem positiven GE (+20.800 €) addiert wird."
+    ],
+    "answer": 1,
+    "explanation": "Vorzeichen-Klon-Falle! BE = –20.800 – (–27.500) = –20.800 + 27.500 = +6.700,00 €. Probe: +6.700 + (–27.500) = –20.800 € = GE ✓!",
+    "formula": "BE = –20.800 – (–27.500) = –20.800 + 27.500 = +6.700,00 €"
+  },
+  {
+    "id": "M2-49",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Sonstige Forderungen (antizipativ)",
+    "prompt": "Prüfe Behauptung, Begründung und Kausalität zur zeitlichen Abgrenzung am 31.12.:",
+    "statement1": "Hat ein Hotel am 15.12.2026 ein Weihnachtsessen geliefert, dessen Zahlung erst im Januar 2027 eingeht, muss zum 31.12.2026 ein Passiver Rechnungsabgrenzungsposten (PRAP) gebildet werden,",
+    "statement2": "die Zahlung bereits im Dezember 2026 eingegangen ist, während die zugehörige Bewirtungsleistung erst im Januar 2027 erbracht wird.",
+    "answer": 4,
+    "explanation": "BEIDE Aussagen sind FALSCH! Die Leistung/der Ertrag liegt im Dezember 2026, die Zahlung folgt im Januar 2027 → das ist eine (sonstige) FORDERUNG auf der Aktivseite, kein PRAP!"
+  },
+  {
+    "id": "M2-50",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Jahreswechsel-Praxisfälle (31.12.)",
+    "prompt": "Ordne diese 4 konkreten Praxisfälle zum Bilanzstichtag 31.12.2026 der exakt passenden Bilanzposition zu:",
+    "cols": [
+      "ARAP (Aktiva)",
+      "PRAP (Passiva)",
+      "Sonstige Verbindlichkeit",
+      "Rückstellung"
+    ],
+    "rows": [
+      "Am 15.12.2026 bezahlte Kfz-Haftpflichtversicherung für das volle Kalenderjahr 2027 (1.800 €).",
+      "Handwerker haben im Dezember die Küche repariert; Rechnung über exakt 1.450 € wird im Januar bezahlt.",
+      "Ein Mieter überweist am 28.12.2026 vorab die Ladenmiete für das 1. Quartal 2027 (3.600 €).",
+      "Laufender Kündigungsschutzprozess (Nov. 2026 – Apr. 2027), erwartete Kosten ungewiss (ca. 6.000–9.000 €)."
+    ],
+    "answer": [
+      0,
+      2,
+      1,
+      3
+    ],
+    "explanation": "Versicherung 2027 vorab bezahlt = ARAP; Handwerkerleistung Dez. mit festem Betrag = sonst. Verbindlichkeit; Miete Q1/2027 vorab erhalten = PRAP; laufender Prozess mit ungewisser Höhe = Rückstellung."
+  },
+  {
+    "id": "M2-51",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 1a: Vollständige Spaltenzuordnung",
+    "prompt": "Ordne vier Original-Positionen aus AB 1a (Hotel A & Hotel B) eindeutig ihrer Ergebniskategorie zu:",
+    "cols": [
+      "BE: Leistung",
+      "BE: Kosten",
+      "NE: Neutraler Ertrag",
+      "NE: Neutraler Aufwand"
+    ],
+    "rows": [
+      "Umsätze Logis (Hotel A: 551.600,00 €)",
+      "Gewerbesteuer-Nachzahlung Vorjahre aufgrund Betriebsprüfung (Hotel A: 27.100,00 €)",
+      "Erträge aus Finanzanlagen (Hotel B: 700,00 €)",
+      "Leasingaufwand für Hotelausstattung (Hotel A: 9.300,00 €)"
+    ],
+    "answer": [
+      0,
+      3,
+      2,
+      1
+    ],
+    "explanation": "Logis-Umsätze = BE Leistung; GewSt-NZ Vorjahre = periodenfremder NE Aufwand; Erträge Finanzanlagen = betriebsfremder NE Ertrag; Leasing = laufende BE Kosten."
+  },
+  {
+    "id": "M2-52",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "PRAP-Buchung über den Jahreswechsel",
+    "prompt": "Ein Hotel vermietet eine Ladenfläche im Erdgeschoss; der Mieter überweist am 22.12.2026 die Januarmiete 2027 (1.200 €). Ordne die 4 Buchungsschritte chronologisch:",
+    "steps": [
+      "Zahlungseingang vor dem Stichtag: Buchung der vorab überwiesenen Januarmiete (Bank 1.200 € an Mieterträge 1.200 €)",
+      "Abschlussbuchung am Bilanzstichtag: Neutralisierung für das alte Jahr durch Passivierung (Mieterträge 1.200 € an PRAP 1.200 €)",
+      "Jahresabschluss-Ausweis: Darstellung des PRAP auf der Passivseite der Bilanz; die GuV des alten Jahres enthält 0 € Januarmiete",
+      "Auflösung zu Beginn des Folgejahres: Periodengerechte Ertragsbuchung im Nutzungsjahr (PRAP 1.200 € an Mieterträge 1.200 €)"
+    ],
+    "explanation": "Spiegelbild zum ARAP! So landet der Ertrag genau in dem Jahr (2027), in dem die Räume tatsächlich überlassen werden."
+  },
+  {
+    "id": "M2-53",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "AB 5: Bruttolohn & Mitarbeiterdarlehen richtig verbuchen",
+    "prompt": "Bringe die 4 Prüfungs- und Buchungsschritte für Fall 6 (Bruttolohn) und Fall 7 (Zinsen Mitarbeiterdarlehen 150 €) aus AB 5 in die richtige Reihenfolge:",
+    "steps": [
+      "AN-Anteil SV aus den gesamten Krankenkassenbeiträgen herausrechnen (5.470 € – 2.600 € AG-Anteil = 2.870 €)",
+      "Bruttolohn (13.000 €) abzgl. LSt (2.480 €) und AN-SV (2.870 €) → Nettolohn 7.650 € plus separaten AG-Anteil 2.600 € buchen",
+      "Zinsen fürs Mitarbeiterdarlehen (150 €) erfolgswirksam als Zinsertrag gegen Forderungen ggü. Mitarbeitern erfassen",
+      "Übertrag in die Ergebnistabelle: 15.600 € Personalaufwand ins BE (Kosten) und 150 € Zinsertrag ins NE (neutraler Ertrag)"
+    ],
+    "explanation": "Präzise Schrittfolge für die beiden anspruchsvollsten Geschäftsvorfälle aus AB 5!"
+  },
+  {
+    "id": "M2-54",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "AB 6: Komplettcheck aller 3 Aufgaben",
+    "prompt": "Welche der folgenden Ergebnisse zu den drei Rückwärts-Aufgaben auf <strong style='color:var(--accent)'>AB 6</strong> sind mathematisch exakt korrekt?",
+    "options": [
+      "Aufgabe 1: Gesamtergebnis (GE) = +18.340,00 € und Neutrales Ergebnis (NE) = +940,00 €.",
+      "Aufgabe 1 (Kontrolle): Betriebsergebnis (BE) = +17.400,00 € (Leistungen 69.700 € – Kosten 52.300 €).",
+      "Aufgabe 2: Betriebsergebnis (BE) = +31.370,00 € und Neutrales Ergebnis (NE) = –9.170,00 €.",
+      "Aufgabe 3: Betriebsergebnis (BE) = –20.500,00 € und Gesamtergebnis (GE) = –8.800,00 €.",
+      "Aufgabe 3: Neutrales Ergebnis (NE) = –11.700,00 €."
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "A, B, C und D stimmen alle bis auf den Cent! Falle in E: In Aufgabe 3 ist NE = neutr. Erträge (11.850 €) – neutr. Aufw. (150 €) = +11.700,00 € (positiv, nicht negativ!)."
+  },
+  {
+    "id": "M2-55",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "AB 7 (Aufgabe 6): Alle FALSCHEN Aussagen entlarven!",
+    "prompt": "Achtung Umkehr-Frage! Markiere <strong style='color:var(--danger)'>ALLE FALSCHEN</strong> Aussagen direkt aus AB 7 (Aufgabe 6):",
+    "options": [
+      "„GewSt-Erstattungen für Vorjahre haben Einfluss auf das BE.“",
+      "„Neutrale Vorgänge haben keinen Einfluss auf das GE.“",
+      "„F&B-Umsätze haben Einfluss auf das GE und das BE.“",
+      "„Erhaltene Anzahlungen haben Einfluss auf das GE und das BE.“",
+      "„Leasingaufwand für betriebliche Anlagen hat Einfluss auf das GE und das BE.“"
+    ],
+    "answers": [
+      0,
+      1,
+      3
+    ],
+    "explanation": "Exakt 3 Aussagen (A, B, D) sind FALSCH und mussten daher markiert werden! C (F&B-Umsätze) und E (Leasingaufwand) sind wahr."
+  },
+  {
+    "id": "M2-56",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: AB 3 Ergebnistabelle",
+    "prompt": "Finde die <strong style='color:var(--danger)'>EINE fachliche Falle [A–D]</strong> in der Auswertung von AB 3:",
+    "segments": [
+      {
+        "text": "In AB 3 stehen Gesamterträgen von 419.000 € Gesamtaufwendungen von 422.600 € gegenüber, was ",
+        "key": null
+      },
+      {
+        "text": "ein negatives Gesamtergebnis (GE) von –3.600 € ergibt",
+        "key": 0
+      },
+      {
+        "text": ". Im Abgrenzungsbereich (NE) werden ",
+        "key": null
+      },
+      {
+        "text": "Spenden (3.200 €), Anlagenverlust (16.100 €), Feuerschaden (34.200 €) und Wertpapierverlust (4.200 €)",
+        "key": 1
+      },
+      {
+        "text": " als neutrale Aufwendungen erfasst. Die Erträge aus der Auflösung von Rückstellungen (12.000 €) ",
+        "key": null
+      },
+      {
+        "text": "erhöhen als betriebliche Leistung das Betriebsergebnis (BE)",
+        "key": 2
+      },
+      {
+        "text": ", während die laufende Gewerbesteuer (18.700 €) ",
+        "key": null
+      },
+      {
+        "text": "als normale Grundkosten im BE verbleibt",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 2,
+    "explanation": "Fehler in [C]! Erträge aus der Auflösung von Rückstellungen (12.000 €) sind periodenfremd → sie gehören ins NE (neutrale Erträge), NICHT ins BE!"
+  },
+  {
+    "id": "M2-57",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: Transitorisch vs. Antizipativ",
+    "prompt": "Welches der vier markierten Segmente [A–D] zur Systematik der zeitlichen Abgrenzung ist FALSCH?",
+    "segments": [
+      {
+        "text": "Bei der zeitlichen Abgrenzung unterscheidet man zwei Grundrichtungen. Erfolgt die Zahlung bereits im alten Jahr, während Aufwand oder Ertrag erst ins neue Jahr gehören, bildet man ",
+        "key": null
+      },
+      {
+        "text": "einen ARAP (bei Vorauszahlung) oder PRAP (bei Vorauseinnahme)",
+        "key": 0
+      },
+      {
+        "text": ". Erfolgen Aufwand oder Ertrag hingegen schon im alten Jahr und die Zahlung erst im neuen Jahr, bildet man ",
+        "key": null
+      },
+      {
+        "text": "sonstige Forderungen (bei Ertrag) oder sonstige Verbindlichkeiten / Rückstellungen (bei Aufwand)",
+        "key": 1
+      },
+      {
+        "text": ". Ein ARAP setzt dabei zwingend ",
+        "key": null
+      },
+      {
+        "text": "einen bestimmten Zeitraum nach dem Abschlussstichtag voraus (z. B. Miete/Versicherung)",
+        "key": 2
+      },
+      {
+        "text": ". Eine Rückstellung wird immer dann gebildet, wenn ",
+        "key": null
+      },
+      {
+        "text": "sowohl Betrag als auch Zahlungstermin auf den Cent und Tag genau feststehen",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 3,
+    "explanation": "Fehler in [D]! Stehen Betrag und Fälligkeit genau fest, ist es eine SONSTIGE VERBINDLICHKEIT – Rückstellungen greifen genau dann, wenn Höhe und/oder Fälligkeit UNGEWISS sind!"
+  }
+];
+  </script>
   <script>
     window.ReWeQuizEngine.mountModule({
       moduleId: "teil2",

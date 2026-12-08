@@ -1,16 +1,19 @@
-# ReWe Master-Quiz (8-Formate-Chaos-Engine)
+# ReWe Master-Quiz v5 — NIGHTMARE / KLON-EDITION (228 Fragen + Praxis-Trainer)
 
-Vollständiges, statisches GitHub-Pages-Quizpaket mit **228 Hardcore-Prüfungsfragen** in 4 Modulen (je 57 Fragen), optimiert für Desktop und Android-Tablet.
+100 % eigenständiges GitHub-Pages-Paket (**nur 6 reine HTML-Dateien**, keine `.js`- oder `.css`-Uploads nötig).
 
-## Dateien im Repository
-- `index.html` — Zentraler Start-Hub mit Gesamtfortschritt & Fehler-Tracking (`localStorage`)
-- `teil1.html` + `data_teil1.js` — Modul 1: ReWe-Kreislauf, Controlling-Kreislauf, 3-Stufen-KLR & 4 Wertebenen (AB 2)
-- `teil2.html` + `data_teil2.js` — Modul 2: Zeitliche & Sachliche Abgrenzung, ARAP/PRAP/Rückstellungen, GE/NE/BE (AB 1a, 3–7)
-- `teil3.html` + `data_teil3.js` — Modul 3: Kostenarten, Grund-, Anders- & Zusatzkosten, alle 5 kalk. Kostenarten
-- `teil4.html` + `data_teil4.js` — Modul 4: Buchungssätze (Rechtsstand 2026), KK (`6980 an 6990`), Aufgabe I & II, Leverage-Effekt, Magisches Dreieck & Cashflow
-- `engine.js` & `style.css` — Gemeinsame 8-Formate-Chaos-Engine & responsives Design
+## Neu in v5 (NIGHTMARE-Upgrade)
+1. **Klon-Antworten (Längen- & Syntax-Angleichung):** Alle auffällig kurzen oder zu offensichtlichen Ablenker wurden zu nahezu identisch klingenden Fachtext-Klonen umgeschrieben, die sich oft nur in einem einzigen kritischen Fachbegriff oder Vorzeichen unterscheiden.
+2. **Keine Nummern-Leaks mehr in Prozess-Reihenfolgen:** Sämtliche `1.`/`2.`/`3.`-, Stufen- und Datums-Hinweise wurden aus allen 28 Reihenfolge-Fragen entfernt.
+3. **Ausgeglichene, unberechenbare Fallen-Quoten:**
+   - **Zwillingsmatrizen:** Alle 4 Ausgänge (*Nur I*, *Nur II*, *Beide*, *Keine*) gleichmäßig in jedem Modul.
+   - **„Weil“-Kausalfallen:** Deutlich mehr *„Beide richtig, ABER Kausalität FALSCH“*, *„I falsch, II richtig“* und *„Beide FALSCH“*.
+   - **Mehrfachauswahl:** Unvorhersehbare Trefferzahlen (2, 3, 4 oder alle 5 richtig).
+4. **Kombinierbare Hardcore-Parameter im Setup:**
+   - 🔀 **Voll-Chaos-Rotation** (mischt Antworten A–E UND Matrix-Zeilen/-Spalten bei jedem Start neu — inkl. automatischer Buchstaben-Anpassung im Feedback!).
+   - 🙈 **Tarnkappe (Blindflug):** Blendet Fragetyp- & Themen-Badges aus und entfernt farbige Warnwörter („NICHT“/„FALSCH“) im Fragetext.
+   - 💀 **Gnadenlos-Modus:** Optional als *3-Leben-Challenge* oder *Sudden Death (1 Fehler = Aus)*.
+   - 🌿 **Sanftes Lern-Tempo (+25 % Lesezeit)** bleibt standardmäßig vorausgewählt!
 
-## In 30 Sekunden auf GitHub Pages deployen
-1. Entpacke die ZIP-Datei.
-2. Lade alle enthaltenen Dateien direkt in das Root-Verzeichnis eines GitHub-Repositories hoch (Drag & Drop über „Add file → Upload files“).
-3. Aktiviere unter **Settings → Pages → Branch: `main` / `/ (root)`** – fertig!
+## Dateien zum Hochladen auf GitHub (nur diese 6 HTML-Dateien!)
+`index.html`, `praxis.html`, `teil1.html`, `teil2.html`, `teil3.html`, `teil4.html`

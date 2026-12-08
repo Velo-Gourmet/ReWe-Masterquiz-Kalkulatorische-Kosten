@@ -3,60 +3,697 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modul 1: ReWe-Kreislauf, Controlling & 4 Wertebenen · ReWe Master-Quiz</title>
-  <link rel="stylesheet" href="./style.css" />
+  <title>Modul 1: ReWe-Kreislauf, Controlling & 4 Wertebenen · ReWe Master-Quiz v5 Nightmare</title>
+  <style>
+/* ReWe Master-Quiz — 8-Formate-Chaos-Engine Stylesheet */
+:root {
+  --bg: #0b0f17;
+  --surface: #121826;
+  --surface-2: #1a2234;
+  --border: #263248;
+  --text: #eef2ff;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dim: rgba(56, 189, 248, 0.14);
+  --danger: #f43f5e;
+  --danger-dim: rgba(244, 63, 94, 0.15);
+  --success: #10b981;
+  --success-dim: rgba(16, 185, 129, 0.15);
+  --warn: #f59e0b;
+  --warn-dim: rgba(245, 158, 11, 0.16);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167, 139, 250, 0.16);
+  --radius: 14px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --border: #d5deec;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #0284c7;
+  --accent-dim: rgba(2, 132, 199, 0.12);
+  --danger: #e11d48;
+  --danger-dim: rgba(225, 29, 72, 0.12);
+  --success: #059669;
+  --success-dim: rgba(5, 150, 105, 0.12);
+  --warn: #d97706;
+  --warn-dim: rgba(217, 119, 6, 0.12);
+  --purple: #7c3aed;
+  --purple-dim: rgba(124, 58, 237, 0.12);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 16px 64px;
+}
+
+/* Header & Navigation */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+  user-select: none;
+  min-height: 42px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #06101c;
+  border-color: transparent;
+  font-weight: 700;
+}
+.btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
+
+.btn-danger {
+  background: var(--danger-dim);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn-ghost {
+  background: transparent;
+}
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.stat-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.stat-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.module-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.module-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.module-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.module-card h3 { margin: 0 0 6px; font-size: 1.06rem; }
+.module-card p { margin: 0 0 12px; font-size: 0.88rem; color: var(--text-muted); }
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+/* Format Badges */
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.badge {
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.badge-type { background: var(--purple-dim); color: var(--purple); border-color: rgba(167,139,250,0.35); }
+.badge-hardcore { background: var(--danger-dim); color: var(--danger); border-color: rgba(244,63,94,0.35); }
+.badge-topic { background: var(--accent-dim); color: var(--accent); border-color: rgba(56,189,248,0.3); }
+.badge-meta { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+
+/* Timer Bar */
+.timer-wrap {
+  margin-bottom: 14px;
+  display: none;
+}
+.timer-wrap.active { display: block; }
+.timer-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.timer-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--success);
+  transition: width 0.2s linear, background 0.2s ease;
+}
+.timer-bar.warn { background: var(--warn); }
+.timer-bar.danger { background: var(--danger); animation: pulse 0.7s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* Question Presentation */
+.q-prompt {
+  font-size: 1.07rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+.q-context {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 0.93rem;
+}
+
+/* Twin Matrix & Weil Cards */
+.dual-box {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.statement-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.statement-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.weil-connector {
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  color: var(--warn);
+  background: var(--warn-dim);
+  border: 1px dashed var(--warn);
+  border-radius: 8px;
+  padding: 5px;
+}
+
+/* Choice Buttons */
+.options-list {
+  display: grid;
+  gap: 10px;
+}
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 15px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--accent); }
+.option-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.option-btn.correct {
+  border-color: var(--success) !important;
+  background: var(--success-dim) !important;
+}
+.option-btn.wrong {
+  border-color: var(--danger) !important;
+  background: var(--danger-dim) !important;
+}
+.opt-key {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+.option-btn.selected .opt-key { background: var(--accent); color: #06101c; border-color: transparent; }
+.option-btn.correct .opt-key { background: var(--success); color: #04150e; border-color: transparent; }
+.option-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: transparent; }
+
+/* Grid Matrix (Antwort-Raster) */
+.matrix-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+.matrix-row {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.matrix-row.row-correct { border-color: var(--success); background: var(--success-dim); }
+.matrix-row.row-wrong { border-color: var(--danger); background: var(--danger-dim); }
+.matrix-item-text {
+  font-weight: 600;
+  font-size: 0.94rem;
+  margin-bottom: 9px;
+}
+.matrix-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.chip-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+.chip-btn.selected { border-color: var(--accent); background: var(--accent); color: #06101c; }
+.chip-btn.correct-hint { border-color: var(--success); color: var(--success); }
+
+/* Order Chain (Reihenfolge) */
+.order-list {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+.order-item.correct { border-color: var(--success); background: var(--success-dim); }
+.order-item.wrong { border-color: var(--danger); background: var(--danger-dim); }
+.order-pos {
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-text { flex: 1; font-size: 0.93rem; font-weight: 600; }
+.order-controls { display: flex; gap: 5px; }
+.order-controls button {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+.order-controls button:hover:not(:disabled) { border-color: var(--accent); }
+
+/* Text Minefield */
+.minefield-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+.mine-span {
+  display: inline;
+  padding: 2px 7px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: var(--accent-dim);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.mine-span:hover { border-color: var(--accent); }
+.mine-span.selected { background: var(--accent); color: #06101c; border-color: var(--accent); }
+.mine-span.correct { background: var(--success); color: #04150e; border-color: var(--success); }
+.mine-span.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+.mine-tag {
+  font-size: 0.76rem;
+  font-weight: 900;
+  opacity: 0.9;
+  margin-right: 4px;
+}
+
+/* Feedback Panel */
+.feedback-box {
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  display: none;
+}
+.feedback-box.show { display: block; }
+.feedback-box.is-correct { border-color: var(--success); background: var(--success-dim); }
+.feedback-box.is-wrong { border-color: var(--danger); background: var(--danger-dim); }
+.feedback-title { font-weight: 800; font-size: 1rem; margin: 0 0 6px; }
+.feedback-body { font-size: 0.92rem; margin: 0; }
+.feedback-formula {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  border: 1px solid var(--border);
+}
+
+/* Setup Panel */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.setup-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.setup-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.format-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.legend-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+.legend-item strong { color: var(--accent); display: block; margin-bottom: 2px; }
+
+.small-muted { font-size: 0.83rem; color: var(--text-muted); }
+.hidden { display: none !important; }
+
+/* v5 Nightmare / Frust-Edition Add-ons */
+.blind-active .q-prompt strong,
+.blind-active .q-prompt em,
+.blind-active .q-prompt span {
+  color: inherit !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+.lives-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--danger-dim);
+  color: var(--danger);
+  border: 1px solid rgba(244,63,94,0.35);
+}
+.modifier-box {
+  background: var(--surface-2);
+  border: 1.5px solid rgba(244,63,94,0.35);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+}
+.modifier-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--danger);
+  margin-bottom: 10px;
+}
+.modifier-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.check-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 11px;
+  cursor: pointer;
+  font-size: 0.84rem;
+}
+.check-card input[type="checkbox"] {
+  margin-top: 3px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--danger);
+  cursor: pointer;
+}
+.check-card strong { display: block; font-size: 0.86rem; color: var(--text); }
+.check-card span { color: var(--text-muted); font-size: 0.78rem; }
+.fb-answer-pill {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+  </style>
 </head>
 <body>
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-kicker">ReWe Master-Quiz · Teil 1 von 4</span>
+        <span class="brand-kicker">ReWe Master-Quiz v5 · NIGHTMARE Teil 1 von 4</span>
         <h1 class="brand-title">Modul 1: ReWe-Kreislauf, Controlling & 4 Wertebenen</h1>
       </div>
       <div class="topbar-actions">
         <a href="./index.html" class="btn">← Hub</a>
+        <a href="./praxis.html" class="btn">✍️ Praxis-Trainer</a>
         <button id="themeToggle" class="btn">☀️ Hell</button>
       </div>
     </header>
 
-    <!-- Setup View -->
     <section class="card" id="setupView">
-      <h2 style="margin:0 0 6px;font-size:1.1rem;">Modul-Konfiguration (8-Formate-Chaos-Engine)</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:4px;">
+        <h2 style="margin:0;font-size:1.1rem;">Modul-Konfiguration (8-Formate-Chaos-Engine)</h2>
+        <span class="badge badge-hardcore">🔥 v5 NIGHTMARE · KLON-ANTWORTEN</span>
+      </div>
       <p class="small-muted" id="setupMeta" style="margin:0 0 14px;"></p>
 
       <div class="setup-grid">
         <div class="setup-group">
           <label for="stressMode">Zeit-Stress-Modus</label>
           <select id="stressMode">
-            <option value="klausur" selected>Klausur-Takt (textmengenabhängig)</option>
+            <option value="sanft" selected>🌿 Sanftes Lern-Tempo (+25 % Lesezeit je Textbaustein)</option>
+            <option value="klausur">⏱️ Klausur-Takt (textmengenabhängig, Standard)</option>
             <option value="hardcore">🔥 Hardcore-Stress (verkürzter Countdown)</option>
-            <option value="off">Entspannt (ohne Timer)</option>
+            <option value="off">♾️ Entspannt (ohne Timer)</option>
           </select>
         </div>
         <div class="setup-group">
           <label for="filterType">Fragetyp-Filter</label>
           <select id="filterType">
             <option value="all" selected>Alle 8 Chaos-Formate gemischt</option>
-            <option value="twin_matrix">Nur Zwillingsmatrizen</option>
-            <option value="negative_trap">Nur Negativ-Fallen</option>
-            <option value="all_quantor">Nur All-Quantor-Fallen</option>
-            <option value="weil_trap">Nur „Weil“-Kausalfallen</option>
-            <option value="grid_matrix">Nur Antwort-Raster</option>
-            <option value="order_chain">Nur Prozess-Reihenfolgen</option>
-            <option value="multi_select">Nur Mehrfachauswahl</option>
+            <option value="twin_matrix">Nur Zwillingsmatrizen (alle 4 Ausgänge!)</option>
+            <option value="negative_trap">Nur Negativ-Fallen (Klon-Antworten)</option>
+            <option value="all_quantor">Nur All-Quantor-Fallen (Klon-Antworten)</option>
+            <option value="weil_trap">Nur „Weil“-Kausalfallen (5 Optionen)</option>
+            <option value="grid_matrix">Nur Antwort-Raster (Zeilen &amp; Spalten gemischt)</option>
+            <option value="order_chain">Nur Prozess-Reihenfolgen (ohne Nummern-Hilfe)</option>
+            <option value="multi_select">Nur Mehrfachauswahl (1–5 Treffer)</option>
             <option value="text_minefield">Nur Text-Minenfelder</option>
           </select>
         </div>
         <div class="setup-group">
           <label for="subsetMode">Fragen-Auswahl</label>
           <select id="subsetMode">
-            <option value="all" selected>Alle Fragen dieses Moduls</option>
+            <option value="all" selected>Alle Fragen dieses Moduls (57)</option>
             <option value="unsolved">Nur noch nicht gemeisterte Fragen</option>
             <option value="wrong">🔥 Nur gespeicherte Fehler-Fragen</option>
           </select>
         </div>
         <div class="setup-group">
-          <label for="orderMode">Reihenfolge</label>
+          <label for="orderMode">Fragen-Reihenfolge</label>
           <select id="orderMode">
             <option value="shuffle" selected>Zufällig mischen (Chaos-Modus)</option>
             <option value="ordered">Thematisch geordnet (1 → 57)</option>
@@ -64,16 +701,45 @@
         </div>
       </div>
 
+      <!-- COMBINABLE HARDCORE MODIFIERS -->
+      <div class="modifier-box">
+        <div class="modifier-title">💀 Kombinierbare Hardcore- &amp; Frust-Parameter</div>
+        <div class="modifier-grid">
+          <label class="check-card">
+            <input type="checkbox" id="optChaosChk" checked />
+            <div>
+              <strong>🔀 Voll-Chaos-Rotation</strong>
+              <span>Mischt Antworten A–E sowie Matrix-Zeilen &amp; -Spalten bei jedem Start neu (kein Positions-Merken!).</span>
+            </div>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" id="blindModeChk" />
+            <div>
+              <strong>🙈 Tarnkappe (Blindflug)</strong>
+              <span>Versteckt Fragetyp- &amp; Themen-Badges und entfernt farbige Warnwörter („NICHT“/„FALSCH“) im Text!</span>
+            </div>
+          </label>
+          <div class="setup-group" style="margin:0;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:9px 11px;">
+            <label for="livesMode" style="margin-bottom:5px;color:var(--danger);">❤️ Gnadenlos-Modus (Leben)</label>
+            <select id="livesMode" style="padding:7px 9px;font-size:0.84rem;">
+              <option value="0" selected>Unbegrenzt (alle Fragen bis Ende)</option>
+              <option value="3">🔥 3-Leben-Challenge (3 Fehler = Aus)</option>
+              <option value="1">💀 Sudden Death (1 Fehler = Sofort-Aus)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
       <button id="startQuizBtn" class="btn btn-primary" style="width:100%;font-size:1rem;">
-        🚀 Hardcore-Session starten
+        🚀 Nightmare-Session starten
       </button>
     </section>
 
-    <!-- Quiz View -->
     <section class="card hidden" id="quizView">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-size:0.86rem;font-weight:700;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;font-size:0.86rem;font-weight:700;">
         <span id="qCounter">Frage 1 / 57</span>
         <span id="qScore">Treffer: 0 · Serie: 0</span>
+        <span id="livesPill" class="lives-pill hidden"></span>
         <button id="backToSetupBtn" class="btn btn-ghost" style="padding:5px 10px;min-height:32px;font-size:0.8rem;">Abbrechen</button>
       </div>
       <div class="progress-track" style="margin-bottom:14px;">
@@ -104,7 +770,6 @@
       </div>
     </section>
 
-    <!-- Result View -->
     <section class="card hidden" id="resultView">
       <h2 style="margin:0 0 6px;">Session-Auswertung</h2>
       <p class="small-muted" id="resGrade" style="font-size:1rem;font-weight:700;color:var(--accent);margin:0 0 14px;"></p>
@@ -132,8 +797,1900 @@
     </section>
   </div>
 
-  <script src="./engine.js"></script>
-  <script src="./data_teil1.js"></script>
+  <script>
+/* ReWe Master-Quiz — 8-Formate-Chaos-Engine (v5 NIGHTMARE / KLON-EDITION) */
+(function () {
+  const STORAGE_KEY = "rewe_master_quiz_v1";
+
+  const TYPE_LABELS = {
+    twin_matrix: "Zwillingsmatrix",
+    negative_trap: "Negativ-Falle",
+    all_quantor: "All-Quantor-Falle",
+    weil_trap: "„Weil“-Kausalfalle",
+    grid_matrix: "Antwort-Raster",
+    order_chain: "Prozess-Reihenfolge",
+    multi_select: "Mehrfachauswahl",
+    text_minefield: "Text-Minenfeld"
+  };
+
+  const TWIN_OPTIONS = [
+    "Nur Aussage I ist korrekt (Aussage II ist falsch).",
+    "Nur Aussage II ist korrekt (Aussage I ist falsch).",
+    "Beide Aussagen (I und II) sind korrekt.",
+    "Keine der beiden Aussagen (weder I noch II) ist korrekt."
+  ];
+
+  const WEIL_OPTIONS = [
+    "Beide Aussagen sind richtig UND die „weil“-Verknüpfung stimmt.",
+    "Beide Aussagen sind richtig, ABER die „weil“-Verknüpfung ist FALSCH.",
+    "Aussage 1 ist richtig, Aussage 2 ist FALSCH.",
+    "Aussage 1 ist FALSCH, Aussage 2 ist richtig.",
+    "Beide Aussagen (1 und 2) sind FALSCH."
+  ];
+
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch (e) { return {}; }
+  }
+  function saveStore(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
+    catch (e) {}
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem("rewe_quiz_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", saved);
+    const btn = document.getElementById("themeToggle");
+    if (btn) {
+      btn.textContent = saved === "dark" ? "☀️ Hell" : "🌙 Dunkel";
+      btn.onclick = () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("rewe_quiz_theme", next);
+        btn.textContent = next === "dark" ? "☀️ Hell" : "🌙 Dunkel";
+      };
+    }
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  // Remaps standalone option letters (A..E) in explanation text when options are shuffled
+  function remapExplanation(text, oldToNew) {
+    if (!text || !oldToNew) return text;
+    // Match standalone A..E not preceded by Hotel/Betrieb/etc. or word chars
+    return text.replace(/(Hotel |Betrieb |Anlage |Teil |Fall |Typ )?(?<![A-Za-zÄÖÜäöüß0-9€])([A-E])(?![A-Za-zÄÖÜäöüß0-9°%])/g, (match, prefix, letter) => {
+      if (prefix) return match;
+      const oldIdx = LETTERS.indexOf(letter);
+      if (oldIdx >= 0 && oldToNew[oldIdx] !== undefined) {
+        return LETTERS[oldToNew[oldIdx]];
+      }
+      return match;
+    });
+  }
+
+  function computeStressSeconds(q, mode) {
+    if (mode === "off") return 0;
+    let chars = (q.prompt || "").length + (q.context || "").length;
+    if (q.statement1) chars += q.statement1.length + (q.statement2 || "").length;
+    if (q.options) chars += q.options.join("").length;
+    if (q.rows) chars += q.rows.join("").length + (q.cols || []).join("").length;
+    if (q.steps) chars += q.steps.join("").length;
+    if (q.segments) chars += q.segments.map(s => s.text).join("").length;
+
+    const typeBonus = {
+      twin_matrix: 14,
+      negative_trap: 12,
+      all_quantor: 12,
+      weil_trap: 16,
+      grid_matrix: 24,
+      order_chain: 22,
+      multi_select: 20,
+      text_minefield: 18
+    }[q.type] || 14;
+
+    const normalSec = Math.round(typeBonus + chars / 22);
+    if (mode === "sanft") return Math.max(25, Math.min(130, Math.round(normalSec * 1.25)));
+    if (mode === "klausur") return Math.max(20, Math.min(95, normalSec));
+    return Math.max(13, Math.min(62, Math.round(normalSec * 0.65)));
+  }
+
+  window.ReWeQuizEngine = {
+    TYPE_LABELS,
+    loadStore,
+    saveStore,
+    initTheme,
+
+    mountModule(config) {
+      initTheme();
+      const { moduleId, questions } = config;
+      const store = loadStore();
+      if (!store[moduleId]) {
+        store[moduleId] = { answered: {}, wrongIds: [], bestPct: 0 };
+        saveStore(store);
+      }
+
+      const setupView = document.getElementById("setupView");
+      const quizView = document.getElementById("quizView");
+      const resultView = document.getElementById("resultView");
+
+      const filterTypeSel = document.getElementById("filterType");
+      const orderModeSel = document.getElementById("orderMode");
+      const stressModeSel = document.getElementById("stressMode");
+      const subsetModeSel = document.getElementById("subsetMode");
+      const livesModeSel = document.getElementById("livesMode");
+      const optChaosChk = document.getElementById("optChaosChk");
+      const blindModeChk = document.getElementById("blindModeChk");
+      const startBtn = document.getElementById("startQuizBtn");
+      const setupMeta = document.getElementById("setupMeta");
+
+      function updateSetupMeta() {
+        const st = loadStore()[moduleId] || { answered: {}, wrongIds: [], bestPct: 0 };
+        const solvedCount = Object.values(st.answered || {}).filter(Boolean).length;
+        const wrongCount = (st.wrongIds || []).length;
+        setupMeta.innerHTML =
+          `<strong>${questions.length}</strong> Nightmare-Klon-Fragen · ` +
+          `<strong>${solvedCount}</strong> gemeistert · ` +
+          `<strong>${wrongCount}</strong> offene Fehler · ` +
+          `Bestleistung: <strong>${st.bestPct || 0} %</strong>`;
+      }
+      updateSetupMeta();
+
+      let queue = [];
+      let idx = 0;
+      let score = 0;
+      let streak = 0;
+      let maxStreak = 0;
+      let sessionWrong = [];
+      let stressMode = "sanft";
+      let optionChaos = true;
+      let blindMode = false;
+      let maxLives = 0; // 0 = unlimited, 3 = 3-Leben, 1 = Sudden Death
+      let livesLeft = 0;
+      let gameOverTriggered = false;
+
+      let timerHandle = null;
+      let remainingSec = 0;
+      let totalSec = 0;
+      let locked = false;
+
+      // Active per-question shuffled state
+      let selectedSingle = null;
+      let selectedMulti = new Set();
+      let selectedMatrix = [];
+      let currentOrder = [];
+      let activeAnswer = null;
+      let activeAnswers = null;
+      let activeOldToNew = null;
+      let activeRows = [];
+      let activeCols = [];
+      let activeMatrixAnswer = [];
+
+      function stopTimer() {
+        if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      }
+
+      function startTimer(q) {
+        stopTimer();
+        const wrap = document.getElementById("timerWrap");
+        const bar = document.getElementById("timerBar");
+        const label = document.getElementById("timerLabel");
+        totalSec = computeStressSeconds(q, stressMode);
+        if (!totalSec) {
+          wrap.classList.remove("active");
+          return;
+        }
+        remainingSec = totalSec;
+        wrap.classList.add("active");
+        const renderBar = () => {
+          const pct = Math.max(0, (remainingSec / totalSec) * 100);
+          bar.style.width = pct + "%";
+          bar.classList.remove("warn", "danger");
+          if (pct <= 25) bar.classList.add("danger");
+          else if (pct <= 50) bar.classList.add("warn");
+          const modeTag = stressMode === "sanft"
+            ? "SANFTES LERN-TEMPO (+25 %)"
+            : (stressMode === "hardcore" ? "HARDCORE-STRESS" : "KLAUSUR-TAKT");
+          label.textContent = `${remainingSec}s verbleibend (${modeTag})`;
+        };
+        renderBar();
+        timerHandle = setInterval(() => {
+          remainingSec -= 1;
+          renderBar();
+          if (remainingSec <= 0) {
+            stopTimer();
+            if (!locked) evaluateCurrent(true);
+          }
+        }, 1000);
+      }
+
+      function updateLivesUI() {
+        const el = document.getElementById("livesPill");
+        if (!maxLives) {
+          el.classList.add("hidden");
+          return;
+        }
+        el.classList.remove("hidden");
+        const hearts = "❤️".repeat(Math.max(0, livesLeft)) + "🖤".repeat(Math.max(0, maxLives - livesLeft));
+        el.textContent = maxLives === 1 ? `💀 Sudden Death (${livesLeft > 0 ? "aktiv" : "AUS"})` : `${hearts} (${livesLeft}/${maxLives})`;
+      }
+
+      function renderQuestion() {
+        locked = false;
+        selectedSingle = null;
+        selectedMulti = new Set();
+        activeOldToNew = null;
+        const q = queue[idx];
+
+        quizView.classList.toggle("blind-active", blindMode);
+
+        document.getElementById("qCounter").textContent = `Frage ${idx + 1} / ${queue.length}`;
+        document.getElementById("qScore").textContent = `Treffer: ${score} · Serie: ${streak}`;
+        document.getElementById("progressFill").style.width = `${(idx / queue.length) * 100}%`;
+        updateLivesUI();
+
+        const badges = document.getElementById("qBadges");
+        if (blindMode) {
+          badges.innerHTML =
+            `<span class="badge badge-hardcore">🙈 TARNKAPPE AKTIV</span>` +
+            `<span class="badge badge-meta">#${q.id}</span>`;
+        } else {
+          badges.innerHTML =
+            `<span class="badge badge-type">${TYPE_LABELS[q.type] || q.type}</span>` +
+            `<span class="badge badge-hardcore">NIGHTMARE</span>` +
+            `<span class="badge badge-topic">${q.topic}</span>` +
+            `<span class="badge badge-meta">#${q.id}</span>`;
+        }
+
+        document.getElementById("qPrompt").innerHTML = q.prompt;
+        const ctxEl = document.getElementById("qContext");
+        if (q.context) {
+          ctxEl.innerHTML = q.context;
+          ctxEl.classList.remove("hidden");
+        } else {
+          ctxEl.classList.add("hidden");
+        }
+
+        const fb = document.getElementById("feedbackBox");
+        fb.classList.remove("show", "is-correct", "is-wrong");
+        const submitBtn = document.getElementById("submitBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        submitBtn.classList.remove("hidden");
+        submitBtn.disabled = false;
+        nextBtn.classList.add("hidden");
+
+        const body = document.getElementById("qInteractive");
+        body.innerHTML = "";
+
+        if (q.type === "twin_matrix") {
+          activeAnswer = q.answer;
+          body.innerHTML = `
+            <div class="dual-box">
+              <div class="statement-card">
+                <div class="statement-label">Aussage I</div>
+                <div>${q.statement1}</div>
+              </div>
+              <div class="statement-card">
+                <div class="statement-label">Aussage II</div>
+                <div>${q.statement2}</div>
+              </div>
+            </div>
+            <div class="options-list" id="optList"></div>`;
+          renderSingleChoice(TWIN_OPTIONS);
+        } else if (q.type === "weil_trap") {
+          activeAnswer = q.answer;
+          body.innerHTML = `
+            <div class="dual-box">
+              <div class="statement-card">
+                <div class="statement-label">Behauptung (Teil 1)</div>
+                <div>${q.statement1}</div>
+              </div>
+              <div class="weil-connector">▼ WEIL ▼</div>
+              <div class="statement-card">
+                <div class="statement-label">Begründung (Teil 2)</div>
+                <div>${q.statement2}</div>
+              </div>
+            </div>
+            <div class="options-list" id="optList"></div>`;
+          renderSingleChoice(WEIL_OPTIONS);
+        } else if (q.type === "negative_trap" || q.type === "all_quantor") {
+          const indexed = q.options.map((text, oldIdx) => ({ text, oldIdx }));
+          const ordered = optionChaos ? shuffle(indexed) : indexed;
+          activeOldToNew = {};
+          ordered.forEach((it, newIdx) => { activeOldToNew[it.oldIdx] = newIdx; });
+          activeAnswer = activeOldToNew[q.answer];
+          body.innerHTML = `<div class="options-list" id="optList"></div>`;
+          renderSingleChoice(ordered.map(x => x.text));
+        } else if (q.type === "multi_select") {
+          const indexed = q.options.map((text, oldIdx) => ({ text, oldIdx }));
+          const ordered = optionChaos ? shuffle(indexed) : indexed;
+          activeOldToNew = {};
+          ordered.forEach((it, newIdx) => { activeOldToNew[it.oldIdx] = newIdx; });
+          activeAnswers = q.answers.map(a => activeOldToNew[a]).sort((a, b) => a - b);
+
+          body.innerHTML =
+            `<div class="small-muted" style="margin-bottom:10px;">⚠️ <strong>Mehrfachauswahl (Nightmare):</strong> 1 bis 5 Antworten können korrekt sein. Keine Teilpunkte!</div>` +
+            `<div class="options-list" id="optList"></div>`;
+          const list = document.getElementById("optList");
+          ordered.forEach((item, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.idx = i;
+            btn.innerHTML = `<span class="opt-key">${LETTERS[i]}</span><span>${item.text}</span>`;
+            btn.onclick = () => {
+              if (locked) return;
+              if (selectedMulti.has(i)) {
+                selectedMulti.delete(i);
+                btn.classList.remove("selected");
+              } else {
+                selectedMulti.add(i);
+                btn.classList.add("selected");
+              }
+            };
+            list.appendChild(btn);
+          });
+        } else if (q.type === "grid_matrix") {
+          // Dynamically shuffle BOTH rows AND columns when optionChaos is ON!
+          const rowIdxList = q.rows.map((_, i) => i);
+          const colIdxList = q.cols.map((_, i) => i);
+          const rOrder = optionChaos ? shuffle(rowIdxList) : rowIdxList;
+          const cOrder = optionChaos ? shuffle(colIdxList) : colIdxList;
+          const oldColToNew = {};
+          cOrder.forEach((oldC, newC) => { oldColToNew[oldC] = newC; });
+
+          activeRows = rOrder.map(r => q.rows[r]);
+          activeCols = cOrder.map(c => q.cols[c]);
+          activeMatrixAnswer = rOrder.map(r => oldColToNew[q.answer[r]]);
+          selectedMatrix = activeRows.map(() => null);
+
+          const wrap = document.createElement("div");
+          wrap.className = "matrix-table-wrap";
+          activeRows.forEach((rowTxt, rIdx) => {
+            const row = document.createElement("div");
+            row.className = "matrix-row";
+            row.id = `mRow_${rIdx}`;
+            const title = document.createElement("div");
+            title.className = "matrix-item-text";
+            title.innerHTML = `${rIdx + 1}. ${rowTxt}`;
+            const chips = document.createElement("div");
+            chips.className = "matrix-chips";
+            activeCols.forEach((colTxt, cIdx) => {
+              const chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "chip-btn";
+              chip.dataset.r = rIdx;
+              chip.dataset.c = cIdx;
+              chip.textContent = colTxt;
+              chip.onclick = () => {
+                if (locked) return;
+                selectedMatrix[rIdx] = cIdx;
+                chips.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("selected"));
+                chip.classList.add("selected");
+              };
+              chips.appendChild(chip);
+            });
+            row.appendChild(title);
+            row.appendChild(chips);
+            wrap.appendChild(row);
+          });
+          body.appendChild(wrap);
+        } else if (q.type === "order_chain") {
+          const indexed = q.steps.map((text, origIdx) => ({ text, origIdx }));
+          let shuffled = shuffle(indexed);
+          let guard = 0;
+          while (shuffled.every((it, p) => it.origIdx === p) && guard < 10) {
+            shuffled = shuffle(indexed);
+            guard++;
+          }
+          currentOrder = shuffled;
+          body.innerHTML =
+            `<div class="small-muted" style="margin-bottom:10px;">🔀 Bringe alle Schritte ohne Nummern-Hilfe mit ▲ / ▼ in die exakt richtige Abfolge (1 = Anfang).</div>` +
+            `<div class="order-list" id="orderList"></div>`;
+          renderOrderList();
+        } else if (q.type === "text_minefield") {
+          activeAnswer = q.answer;
+          const mf = document.createElement("div");
+          mf.className = "minefield-box";
+          mf.id = "minefieldBox";
+          q.segments.forEach(seg => {
+            if (seg.key === null || seg.key === undefined) {
+              mf.appendChild(document.createTextNode(seg.text));
+            } else {
+              const sp = document.createElement("span");
+              sp.className = "mine-span";
+              sp.dataset.key = seg.key;
+              sp.innerHTML = `<span class="mine-tag">[${LETTERS[seg.key]}]</span>${seg.text}`;
+              sp.onclick = () => selectMine(seg.key);
+              mf.appendChild(sp);
+            }
+          });
+          body.appendChild(mf);
+          const btnRow = document.createElement("div");
+          btnRow.className = "options-list";
+          btnRow.style.gridTemplateColumns = "repeat(auto-fit, minmax(140px, 1fr))";
+          btnRow.id = "mineBtnRow";
+          [0, 1, 2, 3].forEach(k => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.key = k;
+            btn.innerHTML = `<span class="opt-key">${LETTERS[k]}</span><span>Fehler in [${LETTERS[k]}]</span>`;
+            btn.onclick = () => selectMine(k);
+            btnRow.appendChild(btn);
+          });
+          body.appendChild(btnRow);
+        }
+
+        startTimer(q);
+      }
+
+      function renderSingleChoice(opts) {
+        const list = document.getElementById("optList");
+        opts.forEach((txt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.dataset.idx = i;
+          btn.innerHTML = `<span class="opt-key">${LETTERS[i]}</span><span>${txt}</span>`;
+          btn.onclick = () => {
+            if (locked) return;
+            selectedSingle = i;
+            list.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          };
+          list.appendChild(btn);
+        });
+      }
+
+      function selectMine(k) {
+        if (locked) return;
+        selectedSingle = k;
+        document.querySelectorAll(".mine-span").forEach(s => {
+          s.classList.toggle("selected", Number(s.dataset.key) === k);
+        });
+        document.querySelectorAll("#mineBtnRow .option-btn").forEach(b => {
+          b.classList.toggle("selected", Number(b.dataset.key) === k);
+        });
+      }
+
+      function renderOrderList() {
+        const list = document.getElementById("orderList");
+        list.innerHTML = "";
+        currentOrder.forEach((item, pos) => {
+          const el = document.createElement("div");
+          el.className = "order-item";
+          el.id = `ord_${pos}`;
+          el.innerHTML = `
+            <span class="order-pos">${pos + 1}</span>
+            <span class="order-text">${item.text}</span>
+            <div class="order-controls">
+              <button type="button" ${pos === 0 || locked ? "disabled" : ""} data-dir="-1" data-pos="${pos}">▲</button>
+              <button type="button" ${pos === currentOrder.length - 1 || locked ? "disabled" : ""} data-dir="1" data-pos="${pos}">▼</button>
+            </div>`;
+          list.appendChild(el);
+        });
+        list.querySelectorAll(".order-controls button").forEach(b => {
+          b.onclick = () => {
+            if (locked) return;
+            const p = Number(b.dataset.pos);
+            const d = Number(b.dataset.dir);
+            const target = p + d;
+            [currentOrder[p], currentOrder[target]] = [currentOrder[target], currentOrder[p]];
+            renderOrderList();
+          };
+        });
+      }
+
+      function evaluateCurrent(isTimeout = false) {
+        const q = queue[idx];
+        if (!isTimeout) {
+          if (["twin_matrix", "weil_trap", "negative_trap", "all_quantor", "text_minefield"].includes(q.type)) {
+            if (selectedSingle === null) { alert("Bitte wähle erst eine Antwort aus!"); return; }
+          } else if (q.type === "multi_select") {
+            if (selectedMulti.size === 0) { alert("Bitte markiere mindestens eine Aussage!"); return; }
+          } else if (q.type === "grid_matrix") {
+            if (selectedMatrix.some(v => v === null)) { alert("Bitte ordne jede der 4 Zeilen einer Spalte zu!"); return; }
+          }
+        }
+
+        locked = true;
+        stopTimer();
+        // Reveal badges after answering even in blind mode
+        quizView.classList.remove("blind-active");
+        document.getElementById("qBadges").innerHTML =
+          `<span class="badge badge-type">${TYPE_LABELS[q.type] || q.type}</span>` +
+          `<span class="badge badge-hardcore">NIGHTMARE</span>` +
+          `<span class="badge badge-topic">${q.topic}</span>` +
+          `<span class="badge badge-meta">#${q.id}</span>`;
+
+        let isCorrect = false;
+        let answerPill = "";
+
+        if (["twin_matrix", "weil_trap", "negative_trap", "all_quantor"].includes(q.type)) {
+          isCorrect = !isTimeout && selectedSingle === activeAnswer;
+          answerPill = `🎯 Korrekte Position: [${LETTERS[activeAnswer]}]`;
+          document.querySelectorAll("#optList .option-btn").forEach((btn, i) => {
+            btn.disabled = true;
+            if (i === activeAnswer) btn.classList.add("correct");
+            else if (i === selectedSingle && i !== activeAnswer) btn.classList.add("wrong");
+          });
+        } else if (q.type === "multi_select") {
+          const picked = Array.from(selectedMulti).sort((a, b) => a - b);
+          const expected = activeAnswers;
+          isCorrect = !isTimeout && picked.length === expected.length && picked.every((v, i) => v === expected[i]);
+          answerPill = `🎯 Alle korrekten Positionen (${expected.length}): [${expected.map(i => LETTERS[i]).join(", ")}]`;
+          document.querySelectorAll("#optList .option-btn").forEach((btn, i) => {
+            btn.disabled = true;
+            const shouldBe = expected.includes(i);
+            const wasPicked = selectedMulti.has(i);
+            if (shouldBe) btn.classList.add("correct");
+            else if (wasPicked && !shouldBe) btn.classList.add("wrong");
+          });
+        } else if (q.type === "grid_matrix") {
+          isCorrect = !isTimeout && selectedMatrix.every((v, r) => v === activeMatrixAnswer[r]);
+          activeRows.forEach((_, rIdx) => {
+            const rowEl = document.getElementById(`mRow_${rIdx}`);
+            const ok = !isTimeout && selectedMatrix[rIdx] === activeMatrixAnswer[rIdx];
+            rowEl.classList.add(ok ? "row-correct" : "row-wrong");
+            rowEl.querySelectorAll(".chip-btn").forEach(b => {
+              b.disabled = true;
+              if (Number(b.dataset.c) === activeMatrixAnswer[rIdx]) b.classList.add("correct-hint");
+            });
+          });
+        } else if (q.type === "order_chain") {
+          isCorrect = !isTimeout && currentOrder.every((it, p) => it.origIdx === p);
+          renderOrderList();
+          currentOrder.forEach((it, p) => {
+            const el = document.getElementById(`ord_${p}`);
+            el.classList.add(it.origIdx === p ? "correct" : "wrong");
+            if (it.origIdx !== p) {
+              const hint = document.createElement("span");
+              hint.className = "badge badge-meta";
+              hint.textContent = `Soll: #${it.origIdx + 1}`;
+              el.appendChild(hint);
+            }
+          });
+        } else if (q.type === "text_minefield") {
+          isCorrect = !isTimeout && selectedSingle === activeAnswer;
+          answerPill = `🎯 Fehler lag in Segment [${LETTERS[activeAnswer]}]`;
+          document.querySelectorAll(".mine-span").forEach(s => {
+            const k = Number(s.dataset.key);
+            if (k === activeAnswer) s.classList.add("correct");
+            else if (k === selectedSingle) s.classList.add("wrong");
+          });
+          document.querySelectorAll("#mineBtnRow .option-btn").forEach(b => {
+            b.disabled = true;
+            const k = Number(b.dataset.key);
+            if (k === activeAnswer) b.classList.add("correct");
+            else if (k === selectedSingle) b.classList.add("wrong");
+          });
+        }
+
+        const st = loadStore();
+        if (!st[moduleId]) st[moduleId] = { answered: {}, wrongIds: [], bestPct: 0 };
+        st[moduleId].answered[q.id] = isCorrect;
+        const wSet = new Set(st[moduleId].wrongIds || []);
+        if (isCorrect) {
+          score++;
+          streak++;
+          maxStreak = Math.max(maxStreak, streak);
+          wSet.delete(q.id);
+        } else {
+          streak = 0;
+          sessionWrong.push(q);
+          wSet.add(q.id);
+          if (maxLives > 0) {
+            livesLeft = Math.max(0, livesLeft - 1);
+            updateLivesUI();
+            if (livesLeft <= 0) gameOverTriggered = true;
+          }
+        }
+        st[moduleId].wrongIds = Array.from(wSet);
+        saveStore(st);
+
+        document.getElementById("qScore").textContent = `Treffer: ${score} · Serie: ${streak}`;
+
+        const expText = activeOldToNew ? remapExplanation(q.explanation, activeOldToNew) : q.explanation;
+
+        const fb = document.getElementById("feedbackBox");
+        fb.classList.add("show", isCorrect ? "is-correct" : "is-wrong");
+        const title = isTimeout
+          ? "⏱️ Zeit abgelaufen! (Stress-Modus)"
+          : isCorrect
+            ? "✅ Klon-Falle geknackt!"
+            : (gameOverTriggered ? "💀 GAME OVER – Alle Leben aufgebraucht!" : "❌ Klon-Falle zugeschnappt!");
+        fb.innerHTML =
+          `<div class="feedback-title">${title}</div>` +
+          (answerPill ? `<div class="fb-answer-pill">${answerPill}</div>` : "") +
+          `<p class="feedback-body">${expText}</p>` +
+          (q.formula ? `<div class="feedback-formula">${q.formula}</div>` : "");
+
+        document.getElementById("submitBtn").classList.add("hidden");
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = (gameOverTriggered || idx === queue.length - 1)
+          ? "Auswertung anzeigen →"
+          : "Nächste Frage →";
+      }
+
+      function showResult() {
+        stopTimer();
+        quizView.classList.add("hidden");
+        resultView.classList.remove("hidden");
+        const attempted = gameOverTriggered ? (idx + 1) : queue.length;
+        const pct = Math.round((score / attempted) * 100);
+        const st = loadStore();
+        if (!gameOverTriggered && pct > (st[moduleId].bestPct || 0)) {
+          st[moduleId].bestPct = pct;
+          saveStore(st);
+        }
+        let grade = "Gnadenlos erwischt – Fehler-Drill starten!";
+        if (gameOverTriggered) grade = `💀 Abbruch nach Frage ${attempted}/${queue.length} (Leben verbraucht)`;
+        else if (pct >= 92) grade = "🏆 Nightmare-Boss (absolute Note 1,0!)";
+        else if (pct >= 81) grade = "Sehr stark gegen Klon-Fallen (1,5–2,0)";
+        else if (pct >= 67) grade = "Ordentlich – aber die Fallen beißen noch!";
+        else if (pct >= 50) grade = "Wackelig – Detailwörter noch genauer lesen";
+
+        document.getElementById("resPct").textContent = `${pct} %`;
+        document.getElementById("resRaw").textContent = `${score} / ${attempted}`;
+        document.getElementById("resStreak").textContent = `${maxStreak}`;
+        document.getElementById("resGrade").textContent = grade;
+
+        const drillBtn = document.getElementById("drillWrongBtn");
+        if (sessionWrong.length > 0) {
+          drillBtn.classList.remove("hidden");
+          drillBtn.textContent = `🔥 Fehler-Drill (${sessionWrong.length} falsche Fragen sofort nochmal)`;
+          drillBtn.onclick = () => {
+            queue = shuffle(sessionWrong);
+            idx = 0; score = 0; streak = 0; maxStreak = 0; sessionWrong = [];
+            gameOverTriggered = false;
+            livesLeft = maxLives;
+            resultView.classList.add("hidden");
+            quizView.classList.remove("hidden");
+            renderQuestion();
+          };
+        } else {
+          drillBtn.classList.add("hidden");
+        }
+        updateSetupMeta();
+      }
+
+      document.getElementById("submitBtn").onclick = () => evaluateCurrent(false);
+      document.getElementById("nextBtn").onclick = () => {
+        if (!gameOverTriggered && idx < queue.length - 1) {
+          idx++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          showResult();
+        }
+      };
+
+      document.getElementById("backToSetupBtn").onclick = () => {
+        stopTimer();
+        quizView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        setupView.classList.remove("hidden");
+        updateSetupMeta();
+      };
+      document.getElementById("restartBtn").onclick = () => {
+        resultView.classList.add("hidden");
+        setupView.classList.remove("hidden");
+        updateSetupMeta();
+      };
+
+      startBtn.onclick = () => {
+        const fType = filterTypeSel.value;
+        const subset = subsetModeSel.value;
+        stressMode = stressModeSel.value;
+        optionChaos = optChaosChk ? optChaosChk.checked : true;
+        blindMode = blindModeChk ? blindModeChk.checked : false;
+        maxLives = livesModeSel ? Number(livesModeSel.value) : 0;
+        livesLeft = maxLives;
+        gameOverTriggered = false;
+
+        const st = loadStore()[moduleId] || { answered: {}, wrongIds: [] };
+        let pool = questions.slice();
+        if (fType !== "all") pool = pool.filter(q => q.type === fType);
+        if (subset === "wrong") {
+          const wSet = new Set(st.wrongIds || []);
+          pool = pool.filter(q => wSet.has(q.id));
+        } else if (subset === "unsolved") {
+          pool = pool.filter(q => !(st.answered && st.answered[q.id]));
+        }
+
+        if (pool.length === 0) {
+          alert("Für diese Filterkombination gibt es aktuell 0 Fragen (z. B. keine offenen Fehler). Wähle 'Alle Fragen'.");
+          return;
+        }
+        if (orderModeSel.value === "shuffle") pool = shuffle(pool);
+
+        queue = pool;
+        idx = 0; score = 0; streak = 0; maxStreak = 0; sessionWrong = [];
+        setupView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        quizView.classList.remove("hidden");
+        renderQuestion();
+      };
+
+      document.addEventListener("keydown", e => {
+        if (quizView.classList.contains("hidden")) return;
+        const q = queue[idx];
+        if (!q) return;
+        if (e.key === "Enter") {
+          if (!locked) evaluateCurrent(false);
+          else document.getElementById("nextBtn").click();
+        } else if (!locked && ["1", "2", "3", "4", "5"].includes(e.key)) {
+          const n = Number(e.key) - 1;
+          if (["twin_matrix", "weil_trap", "negative_trap", "all_quantor", "multi_select"].includes(q.type)) {
+            const btn = document.querySelector(`#optList .option-btn[data-idx="${n}"]`);
+            if (btn) btn.click();
+          } else if (q.type === "text_minefield" && n < 4) {
+            selectMine(n);
+          }
+        }
+      });
+    }
+  };
+})();
+
+  </script>
+  <script>
+window.QUIZ_DATA_TEIL1 = [
+  {
+    "id": "M1-01",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Externes vs. Internes ReWe",
+    "prompt": "Beurteile die beiden Aussagen zur Systematik von Bilanz und Finanzbuchhaltung im betrieblichen Rechnungswesen:",
+    "statement1": "Die Aktivseite der Bilanz dokumentiert das Kapital als Mittelherkunft, während die Passivseite das Vermögen als Mittelverwendung ausweist.",
+    "statement2": "Die Kosten- und Leistungsrechnung (KLR) ist ein freiwilliges Instrument des internen Rechnungswesens und unterliegt keinen handelsrechtlichen Gliederungsvorschriften des HGB.",
+    "answer": 1,
+    "explanation": "Nur Aussage II ist korrekt! Falle in Aussage I: Genau vertauscht! Aktivseite = VERMÖGEN (Mittelverwendung); Passivseite = KAPITAL (Mittelherkunft)."
+  },
+  {
+    "id": "M1-02",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Ist-Vergleich & Controlling",
+    "prompt": "Prüfe beide Aussagen zum innerbetrieblichen Zeitvergleich (Ist-Ist-Vergleich):",
+    "statement1": "Ein wesentlicher Schwachpunkt des reinen Ist-Ist-Vergleichs liegt darin, dass Unwirtschaftlichkeiten der Vorperiode unentdeckt als Maßstab fortgeschrieben werden können („Schlendrian mit Schlendrian“).",
+    "statement2": "Der Soll-Ist-Vergleich behebt diese Schwäche, indem er reale Ist-Kosten der KLR an vorab fundiert geplanten Zielvorgaben (Budgets) misst.",
+    "answer": 2,
+    "explanation": "Beide Aussagen sind richtig. Der bloße Zeitvergleich zeigt zwar Trends, vergleicht aber bei bereits ineffizientem Vorjahr „Schlendrian mit Schlendrian“. Erst der Soll-Ist-Vergleich im Controlling prüft gegen verbindliche wirtschaftliche Soll-Budgets."
+  },
+  {
+    "id": "M1-03",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Strategische vs. Operative Planung",
+    "prompt": "Analysiere die Abgrenzung zwischen strategischer und operativer Planungsebene im Controlling-Kreislauf:",
+    "statement1": "Die strategische Budgetierung umfasst einen Zeithorizont von bis zu einem Jahr und beantwortet die operative Leitfrage „Tun wir die Dinge richtig?“.",
+    "statement2": "Die operative Planung umfasst einen mehrjährigen Zeithorizont von 3 bis 5+ Jahren und beantwortet die strategische Leitfrage „Tun wir die richtigen Dinge?“.",
+    "answer": 3,
+    "explanation": "KEINE der beiden Aussagen ist korrekt — beide wurden spiegelverkehrt vertauscht! Strategisch = 3–5+ Jahre („Tun wir die richtigen Dinge?“); Operativ = bis zu 1 Jahr („Tun wir die Dinge richtig?“)."
+  },
+  {
+    "id": "M1-04",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "4 Wertebenen (AB 2)",
+    "prompt": "Beurteile die stromgrößenmäßige Einordnung zweier typischer Hotel-Geschäftsvorfälle (AB 2):",
+    "statement1": "Ein Gast begleicht eine bereits in der Vorperiode gestellte offene Rechnung über 3.250,00 € per Banküberweisung: Es liegt eine Einzahlung vor, aber keine Einnahme.",
+    "statement2": "Ein Lieferant erhält per Banküberweisung 780,00 € zur Begleichung einer offenen Verbindlichkeit: Es liegt eine Auszahlung vor, das Geldvermögen bleibt jedoch unverändert.",
+    "answer": 2,
+    "explanation": "Beide Aussagen sind korrekt! Bei Begleichung einer bestehenden Forderung steigt die Bank (+3.250 €) und die Forderung sinkt (-3.250 €) → Geldvermögen unverändert (Einzahlung, keine Einnahme). Analog sinken bei Tilgung einer Verbindlichkeit Bank (-780 €) und Schulden (-780 €) → Auszahlung, keine Ausgabe.",
+    "formula": "Geldvermögen = Zahlungsmittelbestand + Forderungen – Verbindlichkeiten"
+  },
+  {
+    "id": "M1-05",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "4 Wertebenen (AB 2)",
+    "prompt": "Prüfe diese beiden Aussagen zur Rohstoffverarbeitung und zur Abschreibung (AB 2):",
+    "statement1": "Werden in der hauseigenen Pâtisserie Rohstoffe im Wert von 320,00 € verarbeitet, die bereits in der Vorperiode angeschafft und bezahlt wurden, entsteht in dieser Periode ein Aufwand und Kosten – jedoch weder eine Ausgabe noch eine Auszahlung.",
+    "statement2": "Die planmäßige Abschreibung eines Geschäftswagens über 3.500,00 € stellt zugleich eine Auszahlung, eine Ausgabe, einen Aufwand und betriebliche Kosten dar.",
+    "answer": 0,
+    "explanation": "Aussage I ist richtig: Der Geldabfluss erfolgte bereits in der Vorperiode; der Verbrauch im laufenden Monat ist erfolgswirksamer Aufwand (Wareneinsatz) und betriebsbedingte Kosten. Aussage II ist falsch: Die Abschreibung ist absolut zahlungsunwirksam – weder Auszahlung noch Ausgabe, sondern nur Aufwand und Kosten."
+  },
+  {
+    "id": "M1-06",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "3-Stufen-System der KLR",
+    "prompt": "Beurteile die Funktionen von Kostenstellenrechnung und Kostenträgerrechnung im 3-Stufen-System der KLR:",
+    "statement1": "Die Kostenträgerstückrechnung (Kalkulation) verteilt sämtliche Gemeinkosten per Betriebsabrechnungsbogen (BAB) nach Schlüsseln auf die einzelnen Abteilungen.",
+    "statement2": "Die Kostenstellenrechnung beantwortet die Leitfrage „Wo sind die Kosten angefallen?“ und ordnet Gemeinkosten über den Betriebsabrechnungsbogen (BAB) den jeweiligen Abteilungen zu.",
+    "answer": 1,
+    "explanation": "Nur Aussage II ist korrekt! Aussage I vermischt Kostenträger- und Kostenstellenrechnung: Die Verteilung der Gemeinkosten per BAB auf Abteilungen ist Aufgabe der KostenSTELLENrechnung, nicht der Kostenträgerstückrechnung."
+  },
+  {
+    "id": "M1-07",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Aufgaben des ReWe (AB 2a)",
+    "prompt": "Welche der folgenden Aussagen zählt <strong style='color:var(--danger)'>NICHT</strong> zu den gesetzlich vorgeschriebenen <em>externen Aufgaben (Pflicht)</em> des betrieblichen Rechnungswesens?",
+    "options": [
+      "Nachweis der Besteuerungsgrundlagen gegenüber dem Finanzamt auf Basis von Bilanz und GuV.",
+      "Gläubigerschutz gegenüber Kreditinstituten (Banken) und Lieferanten durch ordnungsmäßige Buchführung.",
+      "Bereitstellung verdichteter Abweichungsberichte und Kostenträgerkalkulationen für die interne Unternehmenssteuerung.",
+      "Rechenschaftslegung gegenüber sonstigen Kapitalgebern (z. B. Aktionären oder stillen Gesellschaftern)."
+    ],
+    "answer": 2,
+    "explanation": "Die Bereitstellung von Informationen für die professionelle Unternehmensführung, Steuerung und Kalkulation ist die INTERNE Aufgabe („Kür“ / Controlling / KLR) – nicht eine gesetzliche externe Pflichtaufgabe."
+  },
+  {
+    "id": "M1-08",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Abweichungsanalyse",
+    "prompt": "Welche Aussage zu den drei klassischen Abweichungsarten im Controlling-Kreislauf ist <strong style='color:var(--danger)'>FALSCH</strong>?",
+    "options": [
+      "Preisabweichungen entstehen, wenn sich Einkaufspreise für Rohwaren, Energie oder Tariflöhne gegenüber dem Budget verändern.",
+      "Verbrauchs- bzw. Mengenabweichungen deuten häufig auf intern beeinflussbare Ursachen wie Schwund, Ausschuss oder ineffiziente Portionierung hin.",
+      "Beschäftigungsabweichungen entstehen durch veränderte Absatz- oder Produktionsmengen und betreffen die Fixkostenverteilung (Leerkosten vs. Nutzkosten).",
+      "Negative Abweichungen haben im internen Rechnungswesen primär den Zweck der arbeitsrechtlichen Schuldzuweisung an einzelne Mitarbeiter."
+    ],
+    "answer": 3,
+    "explanation": "Falsch! Im Controlling-Kreislauf dienen Abweichungen ausdrücklich NICHT der bloßen Schuldzuweisung, sondern als Frühwarnsystem (Signalwirkung) zur rechtzeitigen Ursachenanalyse und Gegensteuerung."
+  },
+  {
+    "id": "M1-09",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "4 Wertebenen (AB 2)",
+    "prompt": "Bei welchem der folgenden Geschäftsvorfälle aus AB 2 handelt es sich <strong style='color:var(--danger)'>NICHT</strong> um eine Auszahlung?",
+    "options": [
+      "Überweisung der laufenden Geschäftsmiete in Höhe von 2.500,00 € vom Bankkonto.",
+      "Barzahlung eines Lohnvorschusses von 500,00 € an einen Angestellten aus der Geschäftskasse.",
+      "Eingang einer noch unbezahlten Lieferantenrechnung für eine Werbeanzeige über netto 320,00 €.",
+      "Überweisung der privaten Einkommensteuer des Einzelunternehmers über 1.290,00 € vom Geschäftskonto."
+    ],
+    "answer": 2,
+    "explanation": "Beim bloßen Rechnungseingang für eine Werbeanzeige fließt noch kein Geld über Bank oder Kasse → es entsteht eine Ausgabe (Verbindlichkeitszugang) sowie Aufwand/Kosten, aber KEINE Auszahlung!"
+  },
+  {
+    "id": "M1-10",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Controlling-Maßnahmen",
+    "prompt": "Welche Maßnahme gehört <strong style='color:var(--danger)'>NICHT</strong> zu den <em>kurzfristigen (operativen)</em> Steuerungsmaßnahmen in Phase 5 des Controlling-Kreislaufs?",
+    "options": [
+      "Kurzfristige Anpassung der Dienst- und Personaleinsatzplanung an eine rückläufige Auslastung.",
+      "Strengere Portionierungs- und Verbrauchskontrollen in der Küche zur Senkung des Warenschwunds.",
+      "Dauerhafte Auslagerung (Outsourcing) einer chronisch unrentablen Abteilung und Investition in neue Großküchentechnik.",
+      "Nachverhandlung mit Lieferanten oder gezielte Verkaufsförderungsaktionen im laufenden Quartal."
+    ],
+    "answer": 2,
+    "explanation": "Outsourcing ganzer Abteilungen sowie grundlegende Technologie- und Kapazitätsinvestitionen sind langfristige (strategische) Weichenstellungen, keine kurzfristigen operativen Korrekturen."
+  },
+  {
+    "id": "M1-11",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "4 Wertebenen (AB 2)",
+    "prompt": "Welche Aussage zum Geschäftsvorfall „Überweisung der privaten Einkommensteuer des Inhabers vom Geschäftskonto (1.290,00 €)“ (AB 2, Nr. 16) ist <strong style='color:var(--danger)'>UNZUTREFFEND</strong>?",
+    "options": [
+      "Es liegt eine Auszahlung vor, da der Zahlungsmittelbestand auf dem Geschäftsbankkonto sinkt.",
+      "Es handelt sich buchhalterisch um eine Privatentnahme, die das Eigenkapital mindert.",
+      "Die 1.290,00 € mindern als neutraler Aufwand das Gesamtergebnis (GE), lassen aber das Betriebsergebnis (BE) unberührt.",
+      "Weder das Gesamtergebnis (GE) noch das Betriebsergebnis (BE) werden durch diese Überweisung verändert."
+    ],
+    "answer": 2,
+    "explanation": "Falle! Die private Einkommensteuer ist eine erfolgsneutrale Privatentnahme (`Privat an Bank`). Sie ist KEIN Aufwand (auch kein neutraler Aufwand!) und berührt weder GE noch BE!"
+  },
+  {
+    "id": "M1-12",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "ReWe-Kreislauf",
+    "prompt": "Welche Aussage zur Verbindung zwischen Finanzbuchhaltung, KLR und Planungsrechnung ist <strong style='color:var(--danger)'>FALSCH</strong>?",
+    "options": [
+      "Die Finanzbuchhaltung folgt dem Belegprinzip („Keine Buchung ohne Beleg“) und erfasst Geschäftsvorfälle chronologisch im Grundbuch und sachlich im Hauptbuch.",
+      "Die Planungsrechnung kombiniert interne KLR-Erfahrungswerte (Kostenstruktur, Deckungsbeiträge) mit externen Zukunftsprognosen (z. B. Tariflöhne, Rohstoffpreise).",
+      "Die GuV zeigt zwar das Unternehmensergebnis, verrät aber nicht isoliert, an welchem einzelnen Menü oder in welcher Abteilung Geld verdient oder verloren wurde.",
+      "Weil die Planungsrechnung rein zukunftsorientiert ist, benötigt sie keine Rückkopplung aus dem Soll-Ist-Vergleich der Vorperiode."
+    ],
+    "answer": 3,
+    "explanation": "Falsch! Gerade durch die Rückkopplung aus Soll-Ist-Vergleich, Abweichungsanalyse und Maßnahmen in die nächste Budgetierung wird der Rechnungswesen-Kreislauf erst zu einem geschlossenen, selbstlernenden Regelkreis."
+  },
+  {
+    "id": "M1-13",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "Wertebenen & Geldvermögen",
+    "prompt": "Welche der folgenden Aussagen mit absoluten Formulierungen („immer“, „ausnahmslos“, „stets“) ist tatsächlich <strong style='color:var(--success)'>UNEINGESCHRÄNKT RICHTIG</strong>?",
+    "options": [
+      "Jede Erhöhung des Zahlungsmittelbestands (Bank/Kasse) stellt ausnahmslos eine Einzahlung und zugleich zwingend eine erfolgsrelevante Einnahme dar.",
+      "Jede Erhöhung des Geldvermögens durch Zielverkauf stellt stets eine Einnahme und zugleich ausnahmslos eine sofortige Einzahlung auf dem Bankkonto dar.",
+      "Jede Erhöhung des Zahlungsmittelbestands (Bank/Kasse) stellt per Definition ausnahmslos eine Einzahlung dar – unabhängig davon, ob sich das Geldvermögen ändert.",
+      "Jede Erhöhung des Gesamtvermögens durch einen Ertrag in der GuV stellt ausnahmslos zugleich eine betriebliche Leistung in der Kosten- und Leistungsrechnung dar."
+    ],
+    "answer": 2,
+    "explanation": "Nur diese Aussage ist uneingeschränkt wahr! Klon-Fallen: Einzahlung ≠ immer Einnahme (z. B. Tilgung Kundenforderung); Einnahme ≠ immer Einzahlung (Zielverkauf); Ertrag ≠ immer Leistung (neutrale Erträge)."
+  },
+  {
+    "id": "M1-14",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "AB 2: Deposit & Anzahlungen",
+    "prompt": "Ein Gast überweist im laufenden Monat ein Deposit von 2.000,00 € für eine Bankettveranstaltung im Folgemonat (AB 2, Nr. 5). Welche Aussage trifft <strong style='color:var(--success)'>EXAKT</strong> zu?",
+    "options": [
+      "Es liegt eine Einzahlung und eine Einnahme vor, jedoch noch kein Ertrag und noch keine betriebliche Leistung, weil der Zahlungsmittelbestand und das Geldvermögen um 2.000,00 € steigen.",
+      "Es liegt eine Einzahlung vor, jedoch weder eine Einnahme (da gleichzeitig eine Verbindlichkeit aus erhaltenen Anzahlungen entsteht) noch ein Ertrag oder eine Leistung in diesem Monat.",
+      "Es liegt eine Einnahme ohne Einzahlung vor, weil durch das Deposit zwar eine Verbindlichkeit gegenüber dem Gast entsteht, der Umsatzerlös aber erst im Folgemonat gebucht wird.",
+      "Es liegt eine Einzahlung, eine Einnahme und ein periodenfremder neutraler Ertrag vor, der sofort das Gesamtergebnis (GE) erhöht, das Betriebsergebnis (BE) jedoch unberührt lässt."
+    ],
+    "answer": 1,
+    "explanation": "Präzise Klon-Abgrenzung: Bank (+2.000 €) steigt, gleichzeitig steigt die Verbindlichkeit „Erhaltene Anzahlungen“ (+2.000 €) → Geldvermögen unverändert = Einzahlung OHNE Einnahme! Und erfolgsneutral (0 € Ertrag, 0 € Leistung)."
+  },
+  {
+    "id": "M1-15",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "Bezugsgrößen der 4 Ebenen",
+    "prompt": "Entlarve die All-Quantoren: Welche Aussage über die vier Bezugsgrößen des Rechnungswesens stimmt <strong style='color:var(--success)'>AUSNAHMSLOS</strong>?",
+    "options": [
+      "Ein-/Auszahlungen (Zahlungsmittel), Einnahmen/Ausgaben (Geldvermögen) und Erträge/Aufwendungen (Gesamtvermögen) gehören zum externen ReWe; Kosten/Leistungen ausschließlich zur internen KLR.",
+      "Ein-/Auszahlungen (Geldvermögen), Einnahmen/Ausgaben (Zahlungsmittel) und Erträge/Aufwendungen (Gesamtvermögen) gehören zum externen ReWe; Kosten/Leistungen ausschließlich zur internen KLR.",
+      "Ein-/Auszahlungen (Zahlungsmittel) und Einnahmen/Ausgaben (Geldvermögen) gehören zum externen ReWe; Erträge/Aufwendungen (Gesamtvermögen) und Kosten/Leistungen hingegen zur internen KLR.",
+      "Ein-/Auszahlungen (Zahlungsmittel), Einnahmen/Ausgaben (Geldvermögen) und Erträge/Aufwendungen (betriebsnotwendiges Vermögen) gehören zum externen ReWe; Kosten/Leistungen zur internen KLR."
+    ],
+    "answer": 0,
+    "explanation": "Brutale Klon-Falle! Achte auf jedes einzelne Klammerwort: Zahlungsmittel → Geldvermögen → Gesamtvermögen = alles EXTERN (FiBu); betriebsnotwendiges Vermögen = Kosten/Leistungen = INTERN (KLR)!"
+  },
+  {
+    "id": "M1-16",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "KLR-Grundprinzipien",
+    "prompt": "Welche Aussage über die KLR und den Betriebsabrechnungsbogen (BAB) enthält <strong style='color:var(--success)'>KEINE</strong> unzulässige Verallgemeinerung?",
+    "options": [
+      "Die KLR dient ausschließlich externen Zwecken (Gläubigerschutz und Besteuerung) und unterliegt den zwingenden Bewertungsvorschriften des Handelsgesetzbuchs (HGB).",
+      "Die KLR dient ausschließlich internen Zwecken (Planung, Steuerung, Kontrolle, Kalkulation) und unterliegt keinen handelsrechtlichen Form- oder Gliederungsvorschriften.",
+      "Die KLR dient primär internen Steuerungszwecken, muss jedoch alle Aufwendungen der Finanzbuchhaltung ausnahmslos unverändert und in identischer Höhe als Kosten übernehmen.",
+      "Die KLR dient ausschließlich internen Zwecken, verteilt jedoch sämtliche Einzelkosten mithilfe geschätzter Verteilungsschlüssel über den Betriebsabrechnungsbogen (BAB)."
+    ],
+    "answer": 1,
+    "explanation": "Alle 4 Klon-Sätze klingen seriös, aber nur B stimmt komplett: KLR = rein intern & frei von HGB-Zwang. Gegenbeispiele: Neutrale Aufw./Anderskosten werden nicht 1:1 übernommen; im BAB werden GEMEINkosten verteilt, nicht Einzelkosten!"
+  },
+  {
+    "id": "M1-17",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "AB 2: Lohnvorschuss",
+    "prompt": "Ein Angestellter erhält einen Lohnvorschuss von 500,00 € bar (AB 2, Nr. 6). Welche Aussage mit Absolutheitsanspruch ist <strong style='color:var(--success)'>RICHTIG</strong>?",
+    "options": [
+      "Da der Kassenbestand sinkt (-500 €) und eine Forderung gegen den Mitarbeiter entsteht (+500 €), sinkt das Geldvermögen um 500 € – es liegen Auszahlung und Ausgabe vor, aber kein Aufwand.",
+      "Da der Kassenbestand sinkt (-500 €) und eine Forderung gegen den Mitarbeiter entsteht (+500 €), bleibt das Geldvermögen unverändert – es liegt nur eine Auszahlung vor (keine Ausgabe, kein Aufwand).",
+      "Da der Kassenbestand sinkt (-500 €) und zugleich eine Verbindlichkeit gegenüber dem Mitarbeiter entsteht (+500 €), liegen eine Auszahlung, eine Ausgabe und betrieblicher Personalaufwand vor.",
+      "Da der Kassenbestand sinkt (-500 €) und der Vorgang außerhalb des regulären Monatslaufs erfolgt, entsteht eine Auszahlung sowie ein periodenfremder neutraler Aufwand im Gesamtergebnis."
+    ],
+    "answer": 1,
+    "explanation": "Reiner Aktivtausch (`Forderungen ggü. Mitarbeitern 500 € an Kasse 500 €`): Zahlungsmittel –500 €, Forderung +500 € → Geldvermögen = ±0 €! Also NUR Auszahlung, weder Ausgabe noch Aufwand noch Kosten!"
+  },
+  {
+    "id": "M1-18",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "Berichtswesen & Kontrolle",
+    "prompt": "Welche Aussage zum internen Berichtswesen (Reporting) in Phase 4 des Controlling-Kreislaufs ist <strong style='color:var(--success)'>KORREKT</strong>?",
+    "options": [
+      "Das interne Berichtswesen verdichtet die Ergebnisse aus Soll-Ist-Vergleich und Abweichungsanalyse empfängerorientiert für das Finanzamt und externe Kreditinstitute als gesetzliche Pflicht.",
+      "Das interne Berichtswesen verdichtet die Ergebnisse aus dem reinen Ist-Ist-Vergleich, macht dadurch die anschließende Abweichungsanalyse überflüssig und dient der direkten Mitarbeiter-Abmahnung.",
+      "Das interne Berichtswesen verdichtet die Ergebnisse aus Soll-Ist-Vergleich und Abweichungsanalyse empfängerorientiert als unmittelbare Entscheidungsgrundlage für Geschäftsführung und Abteilungsleiter.",
+      "Das interne Berichtswesen verdichtet ausschließlich negative Budgetabweichungen für die Geschäftsführung, während positive Abweichungen im internen Controlling grundsätzlich unberücksichtigt bleiben."
+    ],
+    "answer": 2,
+    "explanation": "Vier fast identisch formulierte Sätze! Nur C trifft exakt das interne Reporting: empfängerorientiert für Geschäftsführung/Abteilungsleiter, auf Basis von Soll-Ist-Vergleich + Abweichungsanalyse, inklusive positiver und negativer Abweichungen."
+  },
+  {
+    "id": "M1-19",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "ReWe-Kreislauf & GuV",
+    "prompt": "Prüfe Behauptung, Begründung und logische Kausalität:",
+    "statement1": "Die Gewinn- und Verlustrechnung (GuV) allein reicht für die interne Preiskalkulation eines Gastronomiebetriebs nicht aus,",
+    "statement2": "die GuV nur das Gesamtergebnis des Gesamtunternehmens inklusive neutraler Effekte ausweist und keine Selbstkosten pro einzelner Speise oder Abteilung liefert.",
+    "answer": 0,
+    "explanation": "Beide Aussagen sind richtig UND die „weil“-Verknüpfung ist zwingend logisch: Genau wegen der fehlenden Produkt-/Abteilungssicht und der Vermischung mit neutralen Effekten braucht man die KLR."
+  },
+  {
+    "id": "M1-20",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "4 Wertebenen (AB 2)",
+    "prompt": "Prüfe Behauptung, Begründung und logische Kausalität zu AB 2, Nr. 2:",
+    "statement1": "Wenn einem Gast eine Bankett-Rechnung über 4.500,00 € (nur Speisen) auf Ziel ausgestellt wird, entstehen im selben Moment Einnahme, Ertrag und betriebliche Leistung – aber noch keine Einzahlung,",
+    "statement2": "die Kostenstellenrechnung im 3-Stufen-System der KLR sämtliche Gemeinkosten über den Betriebsabrechnungsbogen (BAB) auf die Abteilungen Küche und Service verteilt.",
+    "answer": 1,
+    "explanation": "Beide Aussagen sind für sich gesehen 100 % RICHTIG — aber die „weil“-Verknüpfung ist kompletter Unfug! Die BAB-Verteilung erklärt nicht, warum ein Zielverkauf noch keine Einzahlung auslöst."
+  },
+  {
+    "id": "M1-21",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "4 Wertebenen (AB 2)",
+    "prompt": "Prüfe Behauptung, Begründung und logische Kausalität zu AB 2, Nr. 17:",
+    "statement1": "Eine Barspende an das Rote Kreuz in Höhe von 100,00 € ist zugleich Auszahlung, Ausgabe und neutraler Aufwand,",
+    "statement2": "Spenden aus der Geschäftskasse den Zahlungsmittelbestand mindern und als betriebsbedingter Werteverzehr zwingend die Selbstkosten im Betriebsergebnis erhöhen.",
+    "answer": 2,
+    "explanation": "Teil 1 ist richtig (Kasse sinkt → Auszahlung & Ausgabe; erfolgswirksam betriebsfremd → neutraler Aufwand). Teil 2 ist FALSCH: Spenden sind betriebsfremd (NICHT betriebsbedingt) und erhöhen niemals die Selbstkosten im Betriebsergebnis!"
+  },
+  {
+    "id": "M1-22",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Controlling-Kreislauf",
+    "prompt": "Prüfe Behauptung, Begründung und logische Kausalität:",
+    "statement1": "Die Budgetierung (Planungsrechnung) steht am Beginn des Controlling-Kreislaufs,",
+    "statement2": "das Handelsgesetzbuch (HGB) jeden Gastronomiebetrieb gesetzlich verpflichtet, zu Jahresbeginn detaillierte Monatsbudgets beim Finanzamt einzureichen.",
+    "answer": 2,
+    "explanation": "Teil 1 ist richtig (ohne vorab definiertes Soll ist später kein Soll-Ist-Vergleich möglich). Teil 2 ist FALSCH: Budgetierung ist eine rein interne, freiwillige Steuerungsaufgabe ohne HGB-Einreichungspflicht."
+  },
+  {
+    "id": "M1-23",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "4 Wertebenen (AB 2)",
+    "prompt": "Prüfe Behauptung, Begründung und logische Kausalität zu AB 2, Nr. 7:",
+    "statement1": "Der Barverkauf einer bereits vollständig abgeschriebenen Küchenmaschine für 200,00 € erhöht neben dem Gesamtergebnis (GE) auch das operative Betriebsergebnis (BE) um 200,00 €,",
+    "statement2": "der Verkauf gebrauchter Anlagegüter nicht zum regulären Betriebszweck (Kerngeschäft) eines Gastronomiebetriebs gehört und daher sachlich im Neutralen Ergebnis abgegrenzt wird.",
+    "answer": 3,
+    "explanation": "Aussage 1 ist FALSCH (kein Einfluss aufs BE, da neutraler Ertrag!), Aussage 2 ist RICHTIG (und widerlegt Aussage 1 direkt!)."
+  },
+  {
+    "id": "M1-24",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "4 Wertebenen (AB 2)",
+    "prompt": "Prüfe Behauptung, Begründung und logische Kausalität zu AB 2, Nr. 14:",
+    "statement1": "Die Zinsgutschrift der Bank über 210,00 € erhöht das Gesamtergebnis (GE) und das Neutrale Ergebnis (NE),",
+    "statement2": "die KLR grundsätzlich auf Basis der Kostenträgerrechnung die Selbstkosten einzelner Produkte ermittelt.",
+    "answer": 1,
+    "explanation": "Klassische „Beide wahr, aber Kausalität FALSCH“-Falle! Aussage 1 ist richtig (Zinserträge sind im Hotel/Gastro betriebsfremd → GE & NE), Aussage 2 ist für sich genommen ebenfalls richtig – aber Aussage 2 erklärt überhaupt nicht, warum Bankzinsen ins NE gehören!"
+  },
+  {
+    "id": "M1-25",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Die 4 Bestandsgrößen",
+    "prompt": "Ordne jede der vier Stromgrößen-Ebenen exakt ihrer zugehörigen Bestandsgröße zu:",
+    "cols": [
+      "Zahlungsmittelbestand",
+      "Geldvermögen",
+      "Gesamtvermögen",
+      "Betriebsnotw. Vermögen"
+    ],
+    "rows": [
+      "Einzahlung / Auszahlung (reiner Fluss über Bank & Kasse)",
+      "Einnahme / Ausgabe (inkl. Forderungs- & Schuldenzugängen)",
+      "Ertrag / Aufwand (GuV-wirksamer Wertezuwachs/-verzehr)",
+      "Leistung / Kosten (betriebsbedingt, ordentlich, periodengerecht)"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "1 → Zahlungsmittelbestand (Kasse + Bank); 2 → Geldvermögen (Zahlungsmittel + Ford. – Verb.); 3 → Gesamtvermögen (Geld- + Sachvermögen); 4 → Betriebsnotwendiges Vermögen (KLR)."
+  },
+  {
+    "id": "M1-26",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 2: Geschäftsvorfälle einordnen",
+    "prompt": "Ordne diese vier Geschäftsvorfälle aus AB 2 ihrer korrekten Erfolgs-Einordnung zu:",
+    "cols": [
+      "Erfolgsneutral (weder GE noch BE)",
+      "Neutraler Aufwand (GE & NE)",
+      "Neutraler Ertrag (GE & NE)",
+      "Betriebl. Aufwand & Kosten (GE & BE)"
+    ],
+    "rows": [
+      "Nr. 1: Die Miete für den laufenden Monat (2.500,00 €) wird überwiesen.",
+      "Nr. 6: Ein Angestellter erhält einen Lohnvorschuss von 500,00 € bar.",
+      "Nr. 14: Zinsgutschrift der Bank in Höhe von 210,00 €.",
+      "Nr. 17: Barspende an das Rote Kreuz über 100,00 €."
+    ],
+    "answer": [
+      3,
+      0,
+      2,
+      1
+    ],
+    "explanation": "Miete laufender Monat = betrieblicher Aufwand/Grundkosten (GE & BE); Lohnvorschuss = Aktivtausch, erfolgsneutral; Bankzinsgutschrift = betriebsfremder neutraler Ertrag (GE & NE); Spende = betriebsfremder neutraler Aufwand (GE & NE)."
+  },
+  {
+    "id": "M1-27",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 2: Zahlung vs. Erfolg",
+    "prompt": "Ordne vier besonders tückische Fälle aus AB 2 der exakt zutreffenden Kombination zu:",
+    "cols": [
+      "Nur Auszahlung (keine Ausgabe, kein Aufw.)",
+      "Nur Einzahlung (keine Einnahme, kein Ertr.)",
+      "Ausgabe + Aufw. + Kosten (keine Auszahlung)",
+      "Nur Aufw. + Kosten (keine Auszahlung/Ausgabe)"
+    ],
+    "rows": [
+      "Nr. 5: Gast überweist 2.000,00 € Deposit für eine Veranstaltung im Folgemonat.",
+      "Nr. 9: Vom Bankkonto werden 780,00 € zur Tilgung einer offenen Lieferantenrechnung überwiesen.",
+      "Nr. 10: Verarbeitung von Rohstoffen (320,00 €), die in der Vorperiode angeschafft wurden.",
+      "Nr. 13: Rechnungseingang für eine Werbeanzeige über netto 320,00 € (noch unbezahlt)."
+    ],
+    "answer": [
+      1,
+      0,
+      3,
+      2
+    ],
+    "explanation": "Deposit = Bank +2.000 / erhaltene Anzahlung +2.000 → nur Einzahlung; Lieferantentilgung = Bank -780 / Verb. -780 → nur Auszahlung; Rohstoffverbrauch aus Altbestand = nur Aufwand & Kosten; unbezahlte Werberechnung = Verbindlichkeit steigt (Ausgabe) + Aufwand/Kosten, aber noch keine Auszahlung."
+  },
+  {
+    "id": "M1-28",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "3-Stufen-System der KLR",
+    "prompt": "Ordne jede Aufgabe exakt der richtigen Stufe der KLR (bzw. ihrer Vorstufe) zu:",
+    "cols": [
+      "Abgrenzungsrechnung (Vorstufe)",
+      "Kostenartenrechnung",
+      "Kostenstellenrechnung",
+      "Kostenträgerrechnung"
+    ],
+    "rows": [
+      "Streichung betriebsfremder Spenden und Einbau kalkulatorischer Zusatzkosten.",
+      "Systematische Trennung der Periodenkosten in Einzelkosten und Gemeinkosten („Welche Kosten?“).",
+      "Verteilung der Gemeinkosten per BAB auf Einkauf, Küche, Service und Verwaltung („Wo?“).",
+      "Kalkulation der Selbstkosten pro Menü sowie Ermittlung der Preisuntergrenze („Wofür?“)."
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Vorstufe = Abgrenzungsrechnung (Ergebnistabelle); Stufe 1 = Kostenarten (Welche?); Stufe 2 = Kostenstellen/BAB (Wo?); Stufe 3 = Kostenträger (Wofür?)."
+  },
+  {
+    "id": "M1-29",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Abweichungsanalyse im Controlling",
+    "prompt": "Ein Restaurant überschreitet im Juli sein geplantes Wareneinsatz- und Personalbudget. Ordne jede Ursache der korrekten Abweichungsart zu:",
+    "cols": [
+      "Preisabweichung",
+      "Verbrauchs-/Mengenabweichung",
+      "Beschäftigungsabweichung",
+      "Keine Abweichung (Planziel erfüllt)"
+    ],
+    "rows": [
+      "Der Großhändler hat den Einkaufspreis für Rinderfilet unerwartet um 18 % angehoben.",
+      "Durch fehlende Portionierhilfen und hohen Verderb wurden 14 % mehr Rohwaren je Gericht verbraucht.",
+      "Statt geplanter 3.000 Gäste kamen nur 2.100 Gäste; die Fixkosten pro Gast stiegen massiv (Leerkosten).",
+      "Einkaufspreis, Portionsgewicht und Gästezahl entsprachen exakt dem Soll-Budget."
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Lieferantenpreisanstieg = Preisabweichung; Schwund/Überportionierung = Verbrauchs-/Mengenabweichung; geringere Auslastung/Fixkostendegression = Beschäftigungsabweichung; Ist = Soll = keine Abweichung."
+  },
+  {
+    "id": "M1-30",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 2: Spezialfälle Steuern & Kasse",
+    "prompt": "Ordne diese vier Spezialfälle aus AB 2 exakt ihrer Ergebniswirkung zu:",
+    "cols": [
+      "Erfolgsneutral (0 auf GE & BE)",
+      "Nur GE & NE (neutraler Ertrag)",
+      "GE & BE (Grundkosten)",
+      "Nur GE & NE (neutraler Aufwand)"
+    ],
+    "rows": [
+      "Nr. 12a: Bankgutschrift einer Umsatzsteuer-Erstattung aus dem Vorjahr (445,00 €).",
+      "Nr. 12b: Bankgutschrift einer Gewerbesteuer-Erstattung aus dem Vorjahr (120,00 €).",
+      "Nr. 3: Banküberweisung der laufenden vierteljährlichen Gewerbesteuer-Vorauszahlung (450,00 €).",
+      "Nr. 15: Kassenfehlbetrag in Höhe von 22,00 € (außerordentliche Differenz, falls nicht betriebstypisch)."
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "USt-Erstattung VJ = durchlaufendes Bestandskonto (erfolgsneutral); GewSt-Erstattung VJ = periodenfremder neutraler Ertrag (GE & NE); laufende GewSt-Vorauszahlung = betriebliche Steuer (Grundkosten: GE & BE); Kassenfehlbetrag = außerordentlicher neutraler Aufwand (GE & NE; bei regelmäßiger Kleindifferenz ggf. diskutabel, im Unterricht als a.o. NA abgegrenzt)."
+  },
+  {
+    "id": "M1-31",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Der Controlling-Kreislauf (AB 2a)",
+    "prompt": "Bringe die 5 Phasen des Controlling-Kreislaufs in die exakt richtige logische Reihenfolge (Startpunkt = 1):",
+    "steps": [
+      "Budgetierung: Definition strategischer und operativer Ziele als verbindliche Soll-Werte",
+      "Erfassung der Geschäftsvorfälle: Laufende Aufzeichnung realer Ist-Werte in Buchführung und KLR",
+      "Kontrolle: Durchführung des Soll-Ist-Vergleichs zur Aufdeckung positiver wie negativer Abweichungen",
+      "Analyse der Abweichungen: Ursachenforschung (Preis-, Mengen-, Beschäftigungsabweichung) und internes Berichtswesen",
+      "Maßnahmen: Kurzfristig operatives und langfristig strategisches Gegensteuern mit Rückkopplung in die Neuplanung"
+    ],
+    "explanation": "Der geschlossene Controlling-Kreislauf läuft exakt: Budgetierung → Erfassung der Geschäftsvorfälle → Kontrolle (Soll-Ist-Vergleich) → Abweichungsanalyse & Berichtswesen → Maßnahmen (mit Rückkopplung in die neue Budgetierung)."
+  },
+  {
+    "id": "M1-32",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Rechnungswesen-Kreislauf",
+    "prompt": "Bringe die vier großen Stufen vom einzelnen Beleg bis zur Zukunftssteuerung in die korrekte Reihenfolge:",
+    "steps": [
+      "Finanzbuchhaltung (Belegerfassung in Grund-/Hauptbuch → Bilanz & GuV als Ist-Werte)",
+      "Abgrenzungsrechnung (Ergebnistabelle: Neutrale Posten raus, kalkulatorische Kosten rein)",
+      "Kosten- und Leistungsrechnung (Kostenarten → Kostenstellen/BAB → Kostenträgerkalkulation)",
+      "Planungsrechnung & Controlling (Verbindung von KLR-Daten & Prognosen zu Soll-Budgets + Soll-Ist-Kontrolle)"
+    ],
+    "explanation": "Ohne FiBu-Belege keine Abgrenzung, ohne Abgrenzung keine bereinigte KLR, und ohne KLR-Kostenstruktur keine realistische Planungsrechnung und Soll-Ist-Kontrolle."
+  },
+  {
+    "id": "M1-33",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Die 4 Wertebenen (von liquide zu intern)",
+    "prompt": "Ordne die vier Wertebenen des Rechnungswesens exakt von der engsten Liquiditätsebene bis zur internen Betriebsebene (1 = engste Ebene):",
+    "steps": [
+      "Einzahlungen / Auszahlungen (Bezugsgröße: Zahlungsmittelbestand = Kasse + Bank)",
+      "Einnahmen / Ausgaben (Bezugsgröße: Geldvermögen = Zahlungsmittel + Ford. – Verb.)",
+      "Erträge / Aufwendungen (Bezugsgröße: Gesamtvermögen = Geld- + Sachvermögen / GuV)",
+      "Leistungen / Kosten (Bezugsgröße: Betriebsnotwendiges Vermögen / KLR)"
+    ],
+    "explanation": "Die Treppe aus dem Unterrichtsschema (AB 2) geht exakt: Zahlungsmittelbestand → Geldvermögen → Gesamtvermögen (Erfolgsrechnung/GE) → Betriebsnotwendiges Vermögen (KLR/BE)."
+  },
+  {
+    "id": "M1-34",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "3-Stufen-System der KLR",
+    "prompt": "Bringe die Schritte von den rohen GuV-Aufwendungen bis zum fertigen Menüpreis in die richtige Reihenfolge:",
+    "steps": [
+      "Sachliche Abgrenzung (Herausfiltern neutraler Posten und Einbau kalkulatorischer Kosten in der Ergebnistabelle)",
+      "Kostenartenrechnung (Erfassung aller Periodenkosten und Trennung in Einzel- sowie Gemeinkosten)",
+      "Kostenstellenrechnung (Verursachungsgerechte Verteilung der Gemeinkosten per BAB auf Abteilungen)",
+      "Kostenträgerstückrechnung (Zurechnung von Einzel- und Gemeinkosten auf das Produkt zur Ermittlung der Selbstkosten)"
+    ],
+    "explanation": "Exakter Ablauf des 3-Stufen-Systems der KLR: Abgrenzung → Welche Kosten? (Arten) → Wo? (Stellen/BAB) → Wofür? (Träger/Kalkulation)."
+  },
+  {
+    "id": "M1-35",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Vom Barkauf über Lager zum Verkauf",
+    "prompt": "Ein Restaurant kauft heute trockene Pasta auf Ziel ein, bezahlt 14 Tage später die Rechnung, verkocht die Pasta im Folgemonat und serviert das Gericht gegen Barzahlung. Ordne die 4 Buchungsereignisse chronologisch nach ihren Wertebenen:",
+    "steps": [
+      "Zielkauf der Pasta aufs Lager → Ausgabe (Verbindlichkeit steigt), noch keine Auszahlung und noch kein Aufwand",
+      "Überweisung an den Lieferanten nach 14 Tagen → reine Auszahlung (Bank & Verbindlichkeit sinken)",
+      "Verarbeitung der Pasta in der Küche im Folgemonat → Aufwand (Wareneinsatz) & betriebliche Kosten",
+      "Sofortiger Barverkauf des fertigen Pasta-Gerichts → Einzahlung, Einnahme, Ertrag und betriebliche Leistung zugleich"
+    ],
+    "explanation": "Dieser 4-Schritt zeigt perfekt, wie Ausgabe (Zielkauf), Auszahlung (Überweisung) und Aufwand/Kosten (Verbrauch) zeitlich auseinanderfallen – und beim Barverkauf alle vier positiven Ebenen gleichzeitig zusammenfallen."
+  },
+  {
+    "id": "M1-36",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "AB 2: Barkauf Lebensmittel (753 €)",
+    "prompt": "Fall Nr. 4 aus AB 2: „Barkauf von Lebensmitteln (sofortiger Verbrauch im Tagesgeschäft unterstellt), Warenwert 753,00 €.“ Welche Aussagen treffen <strong style='color:var(--accent)'>ALLE</strong> zu?",
+    "options": [
+      "Es liegt eine Auszahlung vor, weil der Kassenbestand unmittelbar um 753,00 € sinkt.",
+      "Es liegt eine Ausgabe ohne Auszahlung vor, weil Lebensmittel stets auf Ziel gegen Verbindlichkeiten eingekauft werden.",
+      "Bei sofortigem Verbrauch in der Küche entstehen erfolgswirksamer Aufwand (GE) und betriebliche Kosten (BE).",
+      "Da die Lebensmittel bar bezahlt wurden, stellen sie zwingend einen betriebsfremden neutralen Aufwand im NE dar.",
+      "Wird die Ware zunächst auf dem Bestandskonto „Warenbestand“ aktiviert (Lager), entsteht im Moment des Einkaufs noch kein Aufwand."
+    ],
+    "answers": [
+      0,
+      2,
+      4
+    ],
+    "explanation": "Exakt 3 Aussagen stimmen (A, C, E)! B ist falsch (Barkauf = sofortige Auszahlung + Ausgabe), D ist falsch (Lebensmittel sind Kerngeschäft, kein neutraler Aufwand)."
+  },
+  {
+    "id": "M1-37",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "Übersicht Betriebliches ReWe",
+    "prompt": "Welche Aussagen zur Gesamtarchitektur des betrieblichen Rechnungswesens (Übersichtsblatt) sind <strong style='color:var(--accent)'>KORREKT</strong>?",
+    "options": [
+      "Die Buchführung mündet im Jahresabschluss (Bilanz + GuV) und ermittelt das jährliche Gesamtergebnis aufgrund gesetzlicher Vorschriften.",
+      "Die KLR ermittelt ein kurzfristiges (z. B. monatliches) Betriebsergebnis auf freiwilliger Basis und erfüllt ausschließlich interne Funktionen.",
+      "Statistik (Vergleichsrechnung) und Planungsrechnung bauen auf den Daten von Buchführung und KLR auf und münden im Controlling.",
+      "Die Bilanz zeigt auf der Aktivseite das Kapital (Mittelherkunft) und auf der Passivseite das Vermögen (Mittelverwendung).",
+      "Die Buchführung erfüllt auch externe Funktionen (Finanzamt, Banken, Gläubiger)."
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "A, B, C und E sind absolut richtig. D ist die klassische Verwechslungsfalle: Aktivseite = Vermögen (Mittelverwendung), Passivseite = Kapital (Mittelherkunft)!"
+  },
+  {
+    "id": "M1-38",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "Einnahmen vs. Einzahlungen",
+    "prompt": "Bei welchen Geschäftsvorfällen liegt eine <strong style='color:var(--accent)'>Einzahlung OHNE Einnahme</strong> (Geldvermögen unverändert) vor?",
+    "options": [
+      "Ein Kunde bezahlt eine bereits im Vormonat verbuchte offene Rechnung per Banküberweisung.",
+      "Ein Gast überweist ein Deposit (Anzahlung) von 2.000,00 € für eine Feier im nächsten Monat.",
+      "Das Unternehmen nimmt ein neues Bankdarlehen über 50.000,00 € auf (Gutschrift auf Bankkonto).",
+      "Ein Restaurant verkauft ein Tagesmenü für 28,00 € direkt gegen Barzahlung.",
+      "Die Bank schreibt Zinserträge über 210,00 € auf dem Geschäftskonto gut."
+    ],
+    "answers": [
+      0,
+      1,
+      2
+    ],
+    "explanation": "A, B und C sind reine Einzahlungen ohne Einnahme! In allen drei Fällen steigt Bank (+), während entweder eine Forderung sinkt (A) oder eine Verbindlichkeit steigt (B: erhaltene Anzahlung; C: Bankdarlehen) → Netto-Geldvermögen = 0 €. D und E erhöhen das Geldvermögen → Einzahlung UND Einnahme."
+  },
+  {
+    "id": "M1-39",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "Abweichungsanalyse & Steuerung",
+    "prompt": "Welche Aussagen zu den Phasen 3, 4 und 5 des Controlling-Kreislaufs sind <strong style='color:var(--accent)'>ZUTREFFEND</strong>?",
+    "options": [
+      "Eine Kostenunterschreitung bei unveränderter betrieblicher Leistung stellt im Controlling eine positive Abweichung dar.",
+      "Verbrauchsabweichungen sind im Gegensatz zu externen Preisabweichungen meist intern beeinflussbar (z. B. Schwund, Portionierung).",
+      "Eine Beschäftigungsabweichung entsteht ausschließlich dann, wenn Mitarbeiter kündigen oder krankheitsbedingt ausfallen.",
+      "Abweichungen dienen im internen Rechnungswesen primär der arbeitsrechtlichen Beweissicherung für Abmahnungen.",
+      "Kurzfristige operative Maßnahmen setzen das bestehende Jahresbudget sofort außer Kraft und ersetzen die strategische 5-Jahres-Planung."
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "explanation": "Nur 2 Aussagen (A & B) sind korrekt! Beschäftigungsabweichung = Absatz-/Auslastungsmenge (Fixkosten/Leerkosten), nicht Kündigungen; Abweichungen = Frühwarnsystem, nicht Abmahnung; operative Maßnahmen dienen dazu, das laufende Jahresbudget noch zu ERREICHEN!"
+  },
+  {
+    "id": "M1-40",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "Statistik, Planung & Vergleiche",
+    "prompt": "Welche Aussagen zum Ist-Vergleich und zur Planungsrechnung stimmen <strong style='color:var(--accent)'>ALLE</strong>?",
+    "options": [
+      "Der zwischenbetriebliche Vergleich (Benchmarking) vergleicht die eigenen Ist-Kennzahlen mit Branchendurchschnitten oder Wettbewerbern.",
+      "Der innerbetriebliche Zeitvergleich vergleicht aktuelle Ist-Zahlen mit Ist-Zahlen früherer Perioden desselben Betriebs.",
+      "Aus der Planungsrechnung entstehen verbindliche Soll-Zahlen wie Umsatz-, Kosten-, Investitions- und Liquiditätspläne.",
+      "Die Planungsrechnung blickt ausschließlich in die Vergangenheit und ersetzt die gesetzliche Bilanz.",
+      "Im Soll-Ist-Vergleich werden die geplanten Budgets den tatsächlichen Ist-Kosten der KLR gegenübergestellt."
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "explanation": "A, B, C und E sind korrekt. D ist falsch: Die Planungsrechnung ist streng zukunftsorientiert (Vorschaurechnung) und ersetzt niemals die gesetzliche Bilanz."
+  },
+  {
+    "id": "M1-41",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: Bilanz & KLR",
+    "prompt": "Finde das <strong style='color:var(--danger)'>EINE fachlich falsche Segment [A–D]</strong> im folgenden Prüfungsabsatz:",
+    "segments": [
+      {
+        "text": "Das betriebliche Rechnungswesen gliedert sich in das externe und interne Rechnungswesen. Während die Finanzbuchhaltung ",
+        "key": null
+      },
+      {
+        "text": "aufgrund gesetzlicher Vorschriften (HGB/Steuerrecht) Bilanz und GuV erstellt",
+        "key": 0
+      },
+      {
+        "text": ", weist die Bilanz auf der Aktivseite ",
+        "key": null
+      },
+      {
+        "text": "das Kapital als Mittelherkunft",
+        "key": 1
+      },
+      {
+        "text": " aus. Demgegenüber arbeitet die Kosten- und Leistungsrechnung (KLR) ",
+        "key": null
+      },
+      {
+        "text": "freiwillig und ohne gesetzliche Formvorschriften",
+        "key": 2
+      },
+      {
+        "text": ", um ein realistisches ",
+        "key": null
+      },
+      {
+        "text": "monatliches Betriebsergebnis für interne Steuerungszwecke",
+        "key": 3
+      },
+      {
+        "text": " zu ermitteln.",
+        "key": null
+      }
+    ],
+    "answer": 1,
+    "explanation": "Fehler in [B]! Auf der Aktivseite der Bilanz steht das VERMÖGEN (Mittelverwendung), NICHT das Kapital (Mittelherkunft – das steht auf der Passivseite)."
+  },
+  {
+    "id": "M1-42",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: Controlling-Kreislauf",
+    "prompt": "Entschärfe das Text-Minenfeld! Welches Segment [A–D] enthält einen gravierenden Fachfehler?",
+    "segments": [
+      {
+        "text": "Im Controlling-Kreislauf beginnt die Steuerung mit der Budgetierung, bei der ",
+        "key": null
+      },
+      {
+        "text": "langfristig strategische Ziele (3–5+ Jahre) und kurzfristig operative Soll-Budgets (bis 1 Jahr)",
+        "key": 0
+      },
+      {
+        "text": " festgelegt werden. Im zweiten Schritt erfasst die Betriebsbuchhaltung ",
+        "key": null
+      },
+      {
+        "text": "die realen Ist-Werte und bereinigt sie über die Abgrenzungsrechnung",
+        "key": 1
+      },
+      {
+        "text": ". Daraufhin vergleicht die Kontrolle im ",
+        "key": null
+      },
+      {
+        "text": "Soll-Ist-Vergleich die Budgets mit den realen Ist-Kosten",
+        "key": 2
+      },
+      {
+        "text": ", bevor die Abweichungsanalyse ",
+        "key": null
+      },
+      {
+        "text": "ausschließlich juristische Schuldzuweisungen gegenüber dem Personal dokumentiert",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 3,
+    "explanation": "Fehler in [D]! Die Abweichungsanalyse dient NICHT der Schuldzuweisung, sondern der sachlichen Ursachenforschung (Preis-, Verbrauchs-, Beschäftigungsabweichung) und dem internen Berichtswesen als Entscheidungsgrundlage."
+  },
+  {
+    "id": "M1-43",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: 4 Wertebenen",
+    "prompt": "Welches der vier markierten Segmente [A–D] zur Systematik der Stromgrößen ist sachlich FALSCH?",
+    "segments": [
+      {
+        "text": "Zur trennscharfen Abgrenzung im Rechnungswesen gilt: Ein- und Auszahlungen verändern ",
+        "key": null
+      },
+      {
+        "text": "den Zahlungsmittelbestand (Kasse und Bankguthaben)",
+        "key": 0
+      },
+      {
+        "text": ". Einnahmen und Ausgaben beziehen sich auf das Geldvermögen, also ",
+        "key": null
+      },
+      {
+        "text": "Zahlungsmittelbestand plus Forderungen minus Verbindlichkeiten",
+        "key": 1
+      },
+      {
+        "text": ". Erträge und Aufwendungen erfassen den erfolgswirksamen Wertezuwachs bzw. -verzehr in der GuV, sodass ",
+        "key": null
+      },
+      {
+        "text": "auch die bilanzielle Abschreibung eine sofortige Auszahlung auslöst",
+        "key": 2
+      },
+      {
+        "text": ". Kosten und Leistungen schließlich bilden ausschließlich ",
+        "key": null
+      },
+      {
+        "text": "den betriebsbedingten, ordentlichen und periodengerechten Wertefluss",
+        "key": 3
+      },
+      {
+        "text": " im Kerngeschäft ab.",
+        "key": null
+      }
+    ],
+    "answer": 2,
+    "explanation": "Fehler in [C]! Die bilanzielle Abschreibung ist ein klassisches Beispiel für Aufwand OHNE Auszahlung (rein zahlungsunwirksam)."
+  },
+  {
+    "id": "M1-44",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: 3-Stufen-KLR",
+    "prompt": "Finde die eingebaute KLR-Falle in diesem Text [A–D]:",
+    "segments": [
+      {
+        "text": "Nach der sachlichen Abgrenzung durchlaufen die bereinigten Werte das 3-Stufen-System der KLR. Zunächst fragt die Kostenartenrechnung ",
+        "key": null
+      },
+      {
+        "text": "„Welche Kosten sind angefallen?“ und trennt Einzel- von Gemeinkosten",
+        "key": 0
+      },
+      {
+        "text": ". Anschließend verteilt die Kostenstellenrechnung ",
+        "key": null
+      },
+      {
+        "text": "sämtliche Einzelkosten mithilfe des Betriebsabrechnungsbogens (BAB) nach Schlüsseln",
+        "key": 1
+      },
+      {
+        "text": " auf Abteilungen wie Küche, Service und Verwaltung. Abschließend ermittelt die Kostenträgerrechnung ",
+        "key": null
+      },
+      {
+        "text": "die Selbstkosten und Preisuntergrenzen pro Produkt (Stückrechnung)",
+        "key": 2
+      },
+      {
+        "text": " sowie das ",
+        "key": null
+      },
+      {
+        "text": "echte operative Betriebsergebnis der Periode (Zeitrechnung)",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 1,
+    "explanation": "Fehler in [B]! Über den Betriebsabrechnungsbogen (BAB) werden die GEMEINKOSTEN verteilt – Einzelkosten sind dem Produkt (Kostenträger) direkt zuordenbar und laufen nicht über BAB-Schlüssel."
+  },
+  {
+    "id": "M1-45",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: AB 2 Praxisfälle",
+    "prompt": "Welcher der vier Fälle aus AB 2 wurde im folgenden Text [A–D] FALSCH bewertet?",
+    "segments": [
+      {
+        "text": "Bei der Prüfung typischer Hotel-Geschäftsvorfälle zeigt sich: Die Überweisung der laufenden Miete über 2.500 € ist ",
+        "key": null
+      },
+      {
+        "text": "Auszahlung, Ausgabe, Aufwand und betriebliche Kosten zugleich",
+        "key": 0
+      },
+      {
+        "text": ". Die Bankgutschrift der Umsatzsteuer-Erstattung aus dem Vorjahr (445 €) ist ",
+        "key": null
+      },
+      {
+        "text": "erfolgsneutral für GE und BE, da Umsatzsteuer ein durchlaufendes Bestandskonto ist",
+        "key": 1
+      },
+      {
+        "text": ". Die Überweisung der privaten Einkommensteuer des Inhabers vom Geschäftskonto (1.290 €) ",
+        "key": null
+      },
+      {
+        "text": "mindert als periodenfremder neutraler Aufwand das Gesamtergebnis (GE)",
+        "key": 2
+      },
+      {
+        "text": ". Und der Barverkauf einer voll abgeschriebenen Küchenmaschine für 200 € stellt ",
+        "key": null
+      },
+      {
+        "text": "eine Einzahlung, Einnahme und einen neutralen Ertrag",
+        "key": 3
+      },
+      {
+        "text": " dar.",
+        "key": null
+      }
+    ],
+    "answer": 2,
+    "explanation": "Fehler in [C]! Die Einkommensteuer des Einzelunternehmers ist eine rein erfolgsneutrale Privatentnahme (`Privat an Bank`) – sie mindert weder das GE noch das NE!"
+  },
+  {
+    "id": "M1-46",
+    "type": "twin_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "Grundbuch, Hauptbuch & Benchmarking",
+    "prompt": "Beurteile diese beiden Aussagen zur Erfassung in der Finanzbuchhaltung und zum zwischenbetrieblichen Vergleich:",
+    "statement1": "Nach dem Belegprinzip werden Geschäftsvorfälle zunächst sachlich nach Konten im Grundbuch (Journal) und anschließend streng chronologisch im Hauptbuch erfasst.",
+    "statement2": "Beim innerbetrieblichen Zeitvergleich (Ist-Ist-Vergleich) werden die eigenen Ist-Kennzahlen ausschließlich mit Durchschnittswerten direkter Wettbewerber der Branche verglichen.",
+    "answer": 3,
+    "explanation": "KEINE der beiden Aussagen ist korrekt! Falle I: Grundbuch (Journal) = CHRONOLOGISCH, Hauptbuch = SACHLICH nach Konten. Falle II: Vergleich mit Wettbewerbern/Branche ist der ZWISCHENbetriebliche Betriebsvergleich (Benchmarking), nicht der innerbetriebliche Zeitvergleich!"
+  },
+  {
+    "id": "M1-47",
+    "type": "negative_trap",
+    "difficulty": "HARDCORE",
+    "topic": "4 Wertebenen: Privateinlage in bar",
+    "prompt": "Ein Einzelunternehmer legt 5.000,00 € Privatgeld bar in die Geschäftskasse ein (Privateinlage). Welche Aussage hierzu ist <strong style='color:var(--danger)'>FALSCH</strong>?",
+    "options": [
+      "Es liegt eine Einzahlung vor, weil der Zahlungsmittelbestand (Kasse) um 5.000,00 € steigt.",
+      "Es liegt eine Einnahme vor, weil das Geldvermögen des Unternehmens zunimmt (Kasse steigt, ohne dass eine Verbindlichkeit entsteht).",
+      "Es entsteht ein außerordentlicher Ertrag in der GuV, der sofort das Gesamtergebnis (GE) um 5.000,00 € erhöht.",
+      "Der Vorgang ist vollständig erfolgsneutral (`Kasse an Eigenkapital/Privat`) und berührt weder GE noch BE."
+    ],
+    "answer": 2,
+    "explanation": "Falsch in C! Privateinlagen (und Privatentnahmen) sind streng erfolgsneutral – sie verändern ausschließlich Bilanzkonten (Kasse/Bank und Eigenkapital), erzeugen aber NIEMALS einen Ertrag oder Aufwand in der GuV!"
+  },
+  {
+    "id": "M1-48",
+    "type": "all_quantor",
+    "difficulty": "HARDCORE",
+    "topic": "Kostenträgerstück- vs. Kostenträgerzeitrechnung",
+    "prompt": "Welche Aussage über die dritte Stufe der KLR (Kostenträgerrechnung) ist <strong style='color:var(--success)'>UNEINGESCHRÄNKT RICHTIG</strong>?",
+    "options": [
+      "Die Kostenträgerstückrechnung (Kalkulation) ermittelt Selbstkosten und Preisuntergrenzen pro Produkt, während die Kostenträgerzeitrechnung das echte Betriebsergebnis der Periode ermittelt.",
+      "Die Kostenträgerzeitrechnung (Kalkulation) ermittelt Selbstkosten und Preisuntergrenzen pro Produkt, während die Kostenträgerstückrechnung das echte Betriebsergebnis der Periode ermittelt.",
+      "Die Kostenträgerstückrechnung ermittelt die Gemeinkosten je Kostenstelle mittels Betriebsabrechnungsbogen (BAB), während die Kostenträgerzeitrechnung das steuerliche Gesamtergebnis der GuV ermittelt.",
+      "Die Kostenträgerstückrechnung ermittelt Selbstkosten pro Produkt ausschließlich aus Einzelkosten ohne BAB-Zuschläge, während die Kostenträgerzeitrechnung das Betriebsergebnis ohne kalkulatorische Kosten ermittelt."
+    ],
+    "answer": 0,
+    "explanation": "Achte auf Stück vs. Zeit! Stückrechnung = pro Produkt/Einheit (Selbstkosten & Preisuntergrenze inkl. BAB-Gemeinkostenzuschlägen); Zeitrechnung = Perioden-Betriebsergebnis!"
+  },
+  {
+    "id": "M1-49",
+    "type": "weil_trap",
+    "difficulty": "HARDCORE",
+    "topic": "Betriebsbuchhaltung im Controlling-Kreislauf",
+    "prompt": "Prüfe Behauptung, Begründung und Kausalität zur Phase 2 des Controlling-Kreislaufs:",
+    "statement1": "Die laufende Ist-Erfassung in der KLR darf bewusst eine völlig andere Konten- und Kostenstellenstruktur verwenden als die vorab aufgestellten Soll-Budgets,",
+    "statement2": "ein wirksamer Soll-Ist-Vergleich im Controlling keine Vergleichbarkeit zwischen Plan- und Ist-Werten derselben Abteilungen voraussetzt.",
+    "answer": 4,
+    "explanation": "BEIDE Aussagen sind FALSCH! Für einen aussagekräftigen Soll-Ist-Vergleich müssen Soll-Budgets und Ist-KLR zwingend strukturgleich (dieselben Kostenarten und Kostenstellen) aufgebaut sein!"
+  },
+  {
+    "id": "M1-50",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "AB 2: Tiefenprüfung (Einnahme/Ausgabe vs. Erfolg)",
+    "prompt": "Ordne diese vier Geschäftsvorfälle aus AB 2 ihrer exakt zutreffenden stromgrößenmäßigen Kombination zu:",
+    "cols": [
+      "Einnahme + Ertrag + Leistung (keine Einz.)",
+      "Auszahlung + Ausgabe + Aufw. + Kosten",
+      "Einzahlung + Einnahme + neutraler Ertrag",
+      "Auszahlung + Ausgabe + neutraler Aufw."
+    ],
+    "rows": [
+      "Nr. 2: Bankett-Rechnung an Gast über 4.500,00 € (nur Speisen) auf Ziel ausgestellt.",
+      "Nr. 3: Banküberweisung der laufenden vierteljährlichen Gewerbesteuer-Vorauszahlung (450,00 €).",
+      "Nr. 7: Barverkauf einer bereits voll abgeschriebenen Küchenmaschine für 200,00 €.",
+      "Nr. 15: Kassenfehlbetrag von 22,00 € (unplanmäßige Differenz aus der Geschäftskasse)."
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Nr. 2 = Zielverkauf Kerngeschäft → Einnahme + Ertrag + Leistung (noch keine Einzahlung); Nr. 3 = laufende betriebl. Steuer überwiesen → alle 4 negativen Ebenen; Nr. 7 = Barverkauf AV über BW → Einzahlung + Einnahme + neutraler Ertrag; Nr. 15 = Kassenfehlbetrag → Auszahlung + Ausgabe + neutraler Aufwand."
+  },
+  {
+    "id": "M1-51",
+    "type": "grid_matrix",
+    "difficulty": "HARDCORE",
+    "topic": "ReWe-Kreislauf: Die 4 Phasen & ihr Zeitbezug",
+    "prompt": "Ordne jede Phase des geschlossenen Rechnungswesen-Kreislaufs ihrem exakten Zeitbezug und Fokus zu:",
+    "cols": [
+      "Vergangenheit (Gesamtunternehmen)",
+      "Vergangenheit/Gegenwart (Kerngeschäft)",
+      "Zukunft (Vorschau & Budgetierung)",
+      "Abgleich (Plan vs. Realität)"
+    ],
+    "rows": [
+      "Phase 1: Dokumentation — Finanzbuchhaltung (Bilanz, GuV, Ist-Vergleich)",
+      "Phase 2: Analyse & Kalkulation — Kosten- und Leistungsrechnung (BE, Selbstkosten)",
+      "Phase 3: Zielsetzung — Planungsrechnung (Absatz-, Kosten-, Finanzplan)",
+      "Phase 4: Kontrolle & Steuerung — Controlling (Soll-Ist-Vergleich & Abweichungsanalyse)"
+    ],
+    "answer": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "Exakt so greift der 4-Phasen-Regelkreis ineinander: FiBu (Vergangenheit/Gesamt) → KLR (Vergangenheit & Gegenwart/Kerngeschäft) → Planungsrechnung (Zukunft/Soll) → Controlling (Abgleich Soll vs. Ist)."
+  },
+  {
+    "id": "M1-52",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Vom Bankett-Auftrag bis ins interne Reporting",
+    "prompt": "Ein Hotel führt ein Bankett auf Ziel durch, erhält später das Geld und wertet den Monat aus. Ordne die 4 Stationen chronologisch nach ihrer ReWe-Wirkung:",
+    "steps": [
+      "Rechnungsstellung an den Bankettgast (4.500 €) → Einnahme, Ertrag und betriebliche Leistung (noch keine Einzahlung)",
+      "Zahlungseingang des Gastes auf dem Bankkonto → reine Einzahlung (Bank steigt, Forderung sinkt → Geldvermögen konstant)",
+      "Abgleich der realen Bankett-Ist-Erlöse und Ist-Kosten gegen das vorab geplante Monatsbudget (Soll-Ist-Vergleich)",
+      "Verdichtung der festgestellten Abweichungsursachen im internen Monatsbericht (Reporting) für die Hotelleitung"
+    ],
+    "explanation": "Diese Kette verbindet die Wertebenen aus AB 2 direkt mit dem Controlling-Kreislauf aus AB 2a!"
+  },
+  {
+    "id": "M1-53",
+    "type": "order_chain",
+    "difficulty": "HARDCORE",
+    "topic": "Phase 1 Controlling: Vom Ziel zum Teilbudget",
+    "prompt": "Bringe die vier Teilschritte der Budgetierung (Phase 1 des Controlling-Kreislaufs) in die logische Top-Down-Reihenfolge:",
+    "steps": [
+      "Qualitative Unternehmensziele festlegen (z. B. Qualitätsführung, nachhaltige Gewinnmarge)",
+      "Ziele quantifizieren (in messbare Kennzahlen und Euro-Zielgrößen übersetzen)",
+      "Strategische Rahmen-, Investitions- und Kapazitätspläne (3–5+ Jahre) abstimmen",
+      "Verbindliche operative Teilbudgets (Absatz-, Wareneinsatz-, Personal- und Liquiditätspläne je Kostenstelle) ableiten"
+    ],
+    "explanation": "Genau so übersetzt das interne Rechnungswesen allgemeine Absichten schrittweise in messbare, verbindliche Abteilungsbudgets."
+  },
+  {
+    "id": "M1-54",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "Ausgabe OHNE Auszahlung vs. Auszahlung OHNE Ausgabe",
+    "prompt": "Bei welchen Geschäftsvorfällen fallen <strong style='color:var(--accent)'>Ausgabe und Auszahlung zeitlich auseinander</strong> (entweder nur Ausgabe ODER nur Auszahlung)?",
+    "options": [
+      "Zielkauf von Rohstoffen gegen offene Lieferantenrechnung (Ausgabe ohne sofortige Auszahlung).",
+      "Spätere Banküberweisung zur Begleichung dieser offenen Lieferantenrechnung (Auszahlung ohne Ausgabe).",
+      "Sofortiger Barkauf von Büromaterial für 200 € aus der Geschäftskasse.",
+      "Sofortige Banküberweisung der laufenden Monatsmiete für den aktuellen Monat (2.500 €).",
+      "Überweisung der privaten Einkommensteuer des Inhabers vom Geschäftskonto (1.290 €)."
+    ],
+    "answers": [
+      0,
+      1
+    ],
+    "explanation": "Knallharte 2-aus-5-Falle! Nur A (Ausgabe ohne Auszahlung) und B (Auszahlung ohne Ausgabe) fallen zeitlich auseinander. Bei C, D und E fallen Auszahlung UND Ausgabe (Abfluss Geldvermögen) im exakt selben Moment zusammen!"
+  },
+  {
+    "id": "M1-55",
+    "type": "multi_select",
+    "difficulty": "HARDCORE",
+    "topic": "Strategische vs. Operative Maßnahmen (Phase 5)",
+    "prompt": "Welche Maßnahmen aus Phase 5 des Controlling-Kreislaufs zählen eindeutig zu den <strong style='color:var(--accent)'>langfristigen (strategischen)</strong> Weichenstellungen?",
+    "options": [
+      "Investition in moderne, energie- oder arbeitssparende Küchentechnologien.",
+      "Grundlegende Reorganisation von Betriebsabläufen oder Outsourcing dauerhaft unrentabler Abteilungen.",
+      "Strategische Sortimentsbereinigung (Streichung chronisch verlustbringender Kostenträger, Entwicklung neuer Angebote).",
+      "Anpassung der langfristigen Unternehmensziele für künftige Geschäftsjahre.",
+      "Kurzfristige Reduzierung der Aushilfsstunden im Dienstplan für das kommende Wochenende."
+    ],
+    "answers": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "explanation": "A, B, C und D sind strukturelle, langfristige (strategische) Maßnahmen. E (Dienstplan fürs Wochenende) ist eine klassische kurzfristige (operative) Gegensteuerung."
+  },
+  {
+    "id": "M1-56",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: Begriffe der Buchhaltung",
+    "prompt": "Finde das <strong style='color:var(--danger)'>EINE fachlich falsche Segment [A–D]</strong> aus dem Lernzettel „Begriffe der Buchhaltung“:",
+    "segments": [
+      {
+        "text": "Auf Ebene der Liquidität erfassen Ein- und Auszahlungen ",
+        "key": null
+      },
+      {
+        "text": "jede Veränderung von Bankguthaben und Kassenbestand",
+        "key": 0
+      },
+      {
+        "text": ". Auf Ebene des Geldvermögens zählen zu den Ausgaben ",
+        "key": null
+      },
+      {
+        "text": "Auszahlungen sowie Schuldenzugänge durch erhaltene, noch offene Rechnungen",
+        "key": 1
+      },
+      {
+        "text": ". Rechts- und Steuerberatungsaufwand stellt auf der dritten Ebene ",
+        "key": null
+      },
+      {
+        "text": "einen erfolgswirksamen Aufwand in der GuV",
+        "key": 2
+      },
+      {
+        "text": " dar, und eine Privateinlage in bar führt ",
+        "key": null
+      },
+      {
+        "text": "zwingend zu einem betrieblichen Ertrag und einer Leistung in der KLR",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 3,
+    "explanation": "Fehler in [D]! Eine Privateinlage in bar ist zwar eine Einzahlung und Einnahme, aber streng erfolgsneutral – sie erzeugt weder Ertrag noch Leistung!"
+  },
+  {
+    "id": "M1-57",
+    "type": "text_minefield",
+    "difficulty": "HARDCORE",
+    "topic": "Text-Minenfeld: Management-Control-Loop",
+    "prompt": "Entlarve die eingebaute Fehlaussage [A–D] im geschlossenen Rechnungswesen-Kreislauf:",
+    "segments": [
+      {
+        "text": "Im geschlossenen Management-Control-Loop gibt die Planungsrechnung zu Jahresbeginn ",
+        "key": null
+      },
+      {
+        "text": "verbindliche Soll-Budgets für Umsatz, Kosten und Liquidität",
+        "key": 0
+      },
+      {
+        "text": " vor. Im laufenden Jahr dokumentiert die FiBu alle Belege als Ist-Aufwand, und die KLR ",
+        "key": null
+      },
+      {
+        "text": "rechnet die bereinigten Werte auf Kostenstellen und Kostenträger um",
+        "key": 1
+      },
+      {
+        "text": ". Am Periodenende deckt das Controlling im Soll-Ist-Vergleich Abweichungen auf und prüft, ",
+        "key": null
+      },
+      {
+        "text": "ob externe Preisanstiege oder interner Materialschwund die Ursache sind",
+        "key": 2
+      },
+      {
+        "text": ". Da die Planungsrechnung starr für fünf Jahre festgeschrieben ist, ",
+        "key": null
+      },
+      {
+        "text": "dürfen diese Erkenntnisse niemals in die nächste Budgetierung zurückfließen",
+        "key": 3
+      },
+      {
+        "text": ".",
+        "key": null
+      }
+    ],
+    "answer": 3,
+    "explanation": "Fehler in [D]! Genau diese Rückkopplung in die nächste Budgetierung macht den Kreislauf erst zu einem lernenden Steuerungsprozess!"
+  }
+];
+  </script>
   <script>
     window.ReWeQuizEngine.mountModule({
       moduleId: "teil1",

@@ -3,17 +3,591 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ReWe Master-Quiz · 8-Formate-Chaos-Engine</title>
-  <link rel="stylesheet" href="./style.css" />
+  <title>ReWe Master-Quiz · 8-Formate-Chaos-Engine &amp; Praxis-Trainer</title>
+  <style>
+/* ReWe Master-Quiz — 8-Formate-Chaos-Engine Stylesheet */
+:root {
+  --bg: #0b0f17;
+  --surface: #121826;
+  --surface-2: #1a2234;
+  --border: #263248;
+  --text: #eef2ff;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dim: rgba(56, 189, 248, 0.14);
+  --danger: #f43f5e;
+  --danger-dim: rgba(244, 63, 94, 0.15);
+  --success: #10b981;
+  --success-dim: rgba(16, 185, 129, 0.15);
+  --warn: #f59e0b;
+  --warn-dim: rgba(245, 158, 11, 0.16);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167, 139, 250, 0.16);
+  --radius: 14px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --border: #d5deec;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #0284c7;
+  --accent-dim: rgba(2, 132, 199, 0.12);
+  --danger: #e11d48;
+  --danger-dim: rgba(225, 29, 72, 0.12);
+  --success: #059669;
+  --success-dim: rgba(5, 150, 105, 0.12);
+  --warn: #d97706;
+  --warn-dim: rgba(217, 119, 6, 0.12);
+  --purple: #7c3aed;
+  --purple-dim: rgba(124, 58, 237, 0.12);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 16px 64px;
+}
+
+/* Header & Navigation */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+  user-select: none;
+  min-height: 42px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #06101c;
+  border-color: transparent;
+  font-weight: 700;
+}
+.btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
+
+.btn-danger {
+  background: var(--danger-dim);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn-ghost {
+  background: transparent;
+}
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.stat-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.stat-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.module-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.module-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.module-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.module-card h3 { margin: 0 0 6px; font-size: 1.06rem; }
+.module-card p { margin: 0 0 12px; font-size: 0.88rem; color: var(--text-muted); }
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+/* Format Badges */
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.badge {
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.badge-type { background: var(--purple-dim); color: var(--purple); border-color: rgba(167,139,250,0.35); }
+.badge-hardcore { background: var(--danger-dim); color: var(--danger); border-color: rgba(244,63,94,0.35); }
+.badge-topic { background: var(--accent-dim); color: var(--accent); border-color: rgba(56,189,248,0.3); }
+.badge-meta { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+
+/* Timer Bar */
+.timer-wrap {
+  margin-bottom: 14px;
+  display: none;
+}
+.timer-wrap.active { display: block; }
+.timer-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.timer-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--success);
+  transition: width 0.2s linear, background 0.2s ease;
+}
+.timer-bar.warn { background: var(--warn); }
+.timer-bar.danger { background: var(--danger); animation: pulse 0.7s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* Question Presentation */
+.q-prompt {
+  font-size: 1.07rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+.q-context {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 0.93rem;
+}
+
+/* Twin Matrix & Weil Cards */
+.dual-box {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.statement-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.statement-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.weil-connector {
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  color: var(--warn);
+  background: var(--warn-dim);
+  border: 1px dashed var(--warn);
+  border-radius: 8px;
+  padding: 5px;
+}
+
+/* Choice Buttons */
+.options-list {
+  display: grid;
+  gap: 10px;
+}
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 15px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--accent); }
+.option-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.option-btn.correct {
+  border-color: var(--success) !important;
+  background: var(--success-dim) !important;
+}
+.option-btn.wrong {
+  border-color: var(--danger) !important;
+  background: var(--danger-dim) !important;
+}
+.opt-key {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+.option-btn.selected .opt-key { background: var(--accent); color: #06101c; border-color: transparent; }
+.option-btn.correct .opt-key { background: var(--success); color: #04150e; border-color: transparent; }
+.option-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: transparent; }
+
+/* Grid Matrix (Antwort-Raster) */
+.matrix-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+.matrix-row {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.matrix-row.row-correct { border-color: var(--success); background: var(--success-dim); }
+.matrix-row.row-wrong { border-color: var(--danger); background: var(--danger-dim); }
+.matrix-item-text {
+  font-weight: 600;
+  font-size: 0.94rem;
+  margin-bottom: 9px;
+}
+.matrix-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.chip-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+.chip-btn.selected { border-color: var(--accent); background: var(--accent); color: #06101c; }
+.chip-btn.correct-hint { border-color: var(--success); color: var(--success); }
+
+/* Order Chain (Reihenfolge) */
+.order-list {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+.order-item.correct { border-color: var(--success); background: var(--success-dim); }
+.order-item.wrong { border-color: var(--danger); background: var(--danger-dim); }
+.order-pos {
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-text { flex: 1; font-size: 0.93rem; font-weight: 600; }
+.order-controls { display: flex; gap: 5px; }
+.order-controls button {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+.order-controls button:hover:not(:disabled) { border-color: var(--accent); }
+
+/* Text Minefield */
+.minefield-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+.mine-span {
+  display: inline;
+  padding: 2px 7px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: var(--accent-dim);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.mine-span:hover { border-color: var(--accent); }
+.mine-span.selected { background: var(--accent); color: #06101c; border-color: var(--accent); }
+.mine-span.correct { background: var(--success); color: #04150e; border-color: var(--success); }
+.mine-span.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+.mine-tag {
+  font-size: 0.76rem;
+  font-weight: 900;
+  opacity: 0.9;
+  margin-right: 4px;
+}
+
+/* Feedback Panel */
+.feedback-box {
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  display: none;
+}
+.feedback-box.show { display: block; }
+.feedback-box.is-correct { border-color: var(--success); background: var(--success-dim); }
+.feedback-box.is-wrong { border-color: var(--danger); background: var(--danger-dim); }
+.feedback-title { font-weight: 800; font-size: 1rem; margin: 0 0 6px; }
+.feedback-body { font-size: 0.92rem; margin: 0; }
+.feedback-formula {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  border: 1px solid var(--border);
+}
+
+/* Setup Panel */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.setup-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.setup-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.format-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.legend-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+.legend-item strong { color: var(--accent); display: block; margin-bottom: 2px; }
+
+.small-muted { font-size: 0.83rem; color: var(--text-muted); }
+.hidden { display: none !important; }
+
+    .praxis-banner {
+      border: 1.5px solid var(--accent);
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+      position: relative;
+    }
+    .praxis-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+  </style>
 </head>
 <body>
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-kicker">HOFA Rechnungswesen / Controlling · Klausur-Hardcore</span>
-        <h1 class="brand-title">ReWe Master-Quiz (228 Fragen · 8 Formate)</h1>
+        <span class="brand-kicker">HOFA Rechnungswesen / Controlling · v5 NIGHTMARE · KLON-EDITION</span>
+        <h1 class="brand-title">ReWe Master-Quiz (228 Fragen + Praxis-Trainer)</h1>
       </div>
       <div class="topbar-actions">
+        <a href="./praxis.html" class="btn btn-primary">✍️ Praxis-Trainer</a>
         <button id="themeToggle" class="btn">☀️ Hell</button>
         <button id="resetProgressBtn" class="btn btn-danger">Fortschritt zurücksetzen</button>
       </div>
@@ -22,15 +596,15 @@
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <h2 style="margin:0 0 4px;font-size:1.15rem;">Gesamtfortschritt über alle 4 Module</h2>
-          <div class="small-muted" id="hubSubtitle">Lokale Speicherung im Browser (GitHub Pages kompatibel)</div>
+          <h2 style="margin:0 0 4px;font-size:1.15rem;">Gesamtfortschritt über alle 4 Quiz-Module</h2>
+          <div class="small-muted" id="hubSubtitle">100 % eigenständige HTML-Dateien · Lokale Speicherung im Browser</div>
         </div>
-        <span class="badge badge-hardcore">8-FORMATE-CHAOS-ENGINE</span>
+        <span class="badge badge-hardcore">v5 NIGHTMARE · KLON-EDITION</span>
       </div>
 
       <div class="hero-stats">
         <div class="stat-box">
-          <div class="stat-label">Fragen gesamt</div>
+          <div class="stat-label">Quiz-Fragen</div>
           <div class="stat-val" id="statTotal">228</div>
         </div>
         <div class="stat-box">
@@ -52,6 +626,24 @@
       </div>
     </section>
 
+    <!-- NEW PRAXIS-TRAINER CARD -->
+    <section class="card praxis-banner">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+        <div style="max-width:620px;">
+          <span class="module-tag" style="background:var(--warn-dim);color:var(--warn);">NEU · INTERAKTIVE KLAUSUR-WERKSTATT</span>
+          <h2 style="margin:4px 0 6px;font-size:1.22rem;">✍️ Praxis-Trainer: Buchungssätze abtippen &amp; Ergebnistabelle</h2>
+          <p class="small-muted" style="margin:0;">
+            Übe direkt mit den Original-Übungsblättern <strong>Aufgabe I</strong> (15 Geschäftsvorfälle + 4 kalk. Kosten) und <strong>Aufgabe II</strong> (14 Kontensalden + 2 kalk. Kosten):
+            Tippe deine Buchungssätze frei ein, vergleiche Kontonamen fair im Selbstcheck und lass deine <strong>Ergebnistabelle (GE / NE / KK / BE)</strong> automatisch mit konkreter <strong>Regelverstoß-Erklärung</strong> berichtigen.
+          </p>
+          <div class="praxis-pills" id="praxisStats"></div>
+        </div>
+        <div style="display:flex;align-items:center;">
+          <a href="./praxis.html" class="btn btn-primary" style="font-size:0.98rem;padding:12px 20px;">Praxis-Trainer öffnen →</a>
+        </div>
+      </div>
+    </section>
+
     <section class="module-grid" id="moduleGrid"></section>
 
     <section class="card" style="margin-top:20px;">
@@ -70,7 +662,669 @@
     </section>
   </div>
 
-  <script src="./engine.js"></script>
+  <script>
+/* ReWe Master-Quiz — 8-Formate-Chaos-Engine (v1.0) */
+(function () {
+  const STORAGE_KEY = "rewe_master_quiz_v1";
+
+  const TYPE_LABELS = {
+    twin_matrix: "Zwillingsmatrix",
+    negative_trap: "Negativ-Falle",
+    all_quantor: "All-Quantor-Falle",
+    weil_trap: "„Weil“-Kausalfalle",
+    grid_matrix: "Antwort-Raster",
+    order_chain: "Prozess-Reihenfolge",
+    multi_select: "Mehrfachauswahl",
+    text_minefield: "Text-Minenfeld"
+  };
+
+  const TWIN_OPTIONS = [
+    "Nur Aussage I ist korrekt (Aussage II ist falsch).",
+    "Nur Aussage II ist korrekt (Aussage I ist falsch).",
+    "Beide Aussagen (I und II) sind korrekt.",
+    "Keine der beiden Aussagen (weder I noch II) ist korrekt."
+  ];
+
+  const WEIL_OPTIONS = [
+    "Beide Aussagen sind richtig UND die „weil“-Verknüpfung stimmt.",
+    "Beide Aussagen sind richtig, ABER die „weil“-Verknüpfung ist FALSCH.",
+    "Aussage 1 ist richtig, Aussage 2 ist FALSCH.",
+    "Aussage 1 ist FALSCH, Aussage 2 ist richtig.",
+    "Beide Aussagen (1 und 2) sind FALSCH."
+  ];
+
+  const LETTERS = ["A", "B", "C", "D", "E", "F"];
+
+  function loadStore() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveStore(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem("rewe_quiz_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", saved);
+    const btn = document.getElementById("themeToggle");
+    if (btn) {
+      btn.textContent = saved === "dark" ? "☀️ Hell" : "🌙 Dunkel";
+      btn.onclick = () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("rewe_quiz_theme", next);
+        btn.textContent = next === "dark" ? "☀️ Hell" : "🌙 Dunkel";
+      };
+    }
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function computeStressSeconds(q, mode) {
+    if (mode === "off") return 0;
+    let chars = (q.prompt || "").length + (q.context || "").length;
+    if (q.statement1) chars += q.statement1.length + (q.statement2 || "").length;
+    if (q.options) chars += q.options.join("").length;
+    if (q.rows) chars += q.rows.join("").length + (q.cols || []).join("").length;
+    if (q.steps) chars += q.steps.join("").length;
+    if (q.segments) chars += q.segments.map(s => s.text).join("").length;
+
+    const typeBonus = {
+      twin_matrix: 14,
+      negative_trap: 12,
+      all_quantor: 12,
+      weil_trap: 16,
+      grid_matrix: 24,
+      order_chain: 22,
+      multi_select: 20,
+      text_minefield: 18
+    }[q.type] || 14;
+
+    const normalSec = Math.round(typeBonus + chars / 22);
+    if (mode === "sanft") return Math.max(25, Math.min(125, Math.round(normalSec * 1.25)));
+    if (mode === "klausur") return Math.max(20, Math.min(95, normalSec));
+    // Hardcore Stress
+    return Math.max(13, Math.min(62, Math.round(normalSec * 0.65)));
+  }
+
+  window.ReWeQuizEngine = {
+    TYPE_LABELS,
+    loadStore,
+    saveStore,
+    initTheme,
+
+    mountModule(config) {
+      initTheme();
+      const { moduleId, moduleTitle, questions } = config;
+      const store = loadStore();
+      if (!store[moduleId]) {
+        store[moduleId] = { answered: {}, wrongIds: [], bestPct: 0 };
+        saveStore(store);
+      }
+
+      const setupView = document.getElementById("setupView");
+      const quizView = document.getElementById("quizView");
+      const resultView = document.getElementById("resultView");
+
+      const filterTypeSel = document.getElementById("filterType");
+      const orderModeSel = document.getElementById("orderMode");
+      const stressModeSel = document.getElementById("stressMode");
+      const subsetModeSel = document.getElementById("subsetMode");
+      const startBtn = document.getElementById("startQuizBtn");
+      const setupMeta = document.getElementById("setupMeta");
+
+      function updateSetupMeta() {
+        const st = loadStore()[moduleId] || { answered: {}, wrongIds: [], bestPct: 0 };
+        const solvedCount = Object.values(st.answered || {}).filter(Boolean).length;
+        const wrongCount = (st.wrongIds || []).length;
+        setupMeta.innerHTML =
+          `<strong>${questions.length}</strong> Hardcore-Fragen verfügbar · ` +
+          `<strong>${solvedCount}</strong> gemeistert · ` +
+          `<strong>${wrongCount}</strong> offene Fehler · ` +
+          `Bestleistung: <strong>${st.bestPct || 0} %</strong>`;
+      }
+      updateSetupMeta();
+
+      let queue = [];
+      let idx = 0;
+      let score = 0;
+      let streak = 0;
+      let maxStreak = 0;
+      let sessionWrong = [];
+      let stressMode = "sanft";
+      let timerHandle = null;
+      let remainingSec = 0;
+      let totalSec = 0;
+      let locked = false;
+
+      // Active question interaction state
+      let selectedSingle = null;
+      let selectedMulti = new Set();
+      let selectedMatrix = [];
+      let currentOrder = [];
+
+      function stopTimer() {
+        if (timerHandle) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+        }
+      }
+
+      function startTimer(q) {
+        stopTimer();
+        const wrap = document.getElementById("timerWrap");
+        const bar = document.getElementById("timerBar");
+        const label = document.getElementById("timerLabel");
+        totalSec = computeStressSeconds(q, stressMode);
+        if (!totalSec) {
+          wrap.classList.remove("active");
+          return;
+        }
+        remainingSec = totalSec;
+        wrap.classList.add("active");
+        const renderBar = () => {
+          const pct = Math.max(0, (remainingSec / totalSec) * 100);
+          bar.style.width = pct + "%";
+          bar.classList.remove("warn", "danger");
+          if (pct <= 25) bar.classList.add("danger");
+          else if (pct <= 50) bar.classList.add("warn");
+          const modeTag = stressMode === "sanft" ? "SANFTES LERN-TEMPO (+25 %)" : (stressMode === "hardcore" ? "HARDCORE-STRESS" : "KLAUSUR-TAKT");
+          label.textContent = `${remainingSec}s verbleibend (${modeTag})`;
+        };
+        renderBar();
+        timerHandle = setInterval(() => {
+          remainingSec -= 1;
+          renderBar();
+          if (remainingSec <= 0) {
+            stopTimer();
+            if (!locked) evaluateCurrent(true);
+          }
+        }, 1000);
+      }
+
+      function renderQuestion() {
+        locked = false;
+        selectedSingle = null;
+        selectedMulti = new Set();
+        const q = queue[idx];
+
+        document.getElementById("qCounter").textContent = `Frage ${idx + 1} / ${queue.length}`;
+        document.getElementById("qScore").textContent = `Treffer: ${score} · Serie: ${streak}`;
+        document.getElementById("progressFill").style.width = `${((idx) / queue.length) * 100}%`;
+
+        const badges = document.getElementById("qBadges");
+        badges.innerHTML =
+          `<span class="badge badge-type">${TYPE_LABELS[q.type] || q.type}</span>` +
+          `<span class="badge badge-hardcore">${q.difficulty || "HARDCORE"}</span>` +
+          `<span class="badge badge-topic">${q.topic}</span>` +
+          `<span class="badge badge-meta">#${q.id}</span>`;
+
+        document.getElementById("qPrompt").innerHTML = q.prompt;
+        const ctxEl = document.getElementById("qContext");
+        if (q.context) {
+          ctxEl.innerHTML = q.context;
+          ctxEl.classList.remove("hidden");
+        } else {
+          ctxEl.classList.add("hidden");
+        }
+
+        const fb = document.getElementById("feedbackBox");
+        fb.classList.remove("show", "is-correct", "is-wrong");
+        const submitBtn = document.getElementById("submitBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        submitBtn.classList.remove("hidden");
+        submitBtn.disabled = false;
+        nextBtn.classList.add("hidden");
+
+        const body = document.getElementById("qInteractive");
+        body.innerHTML = "";
+
+        if (q.type === "twin_matrix") {
+          body.innerHTML = `
+            <div class="dual-box">
+              <div class="statement-card">
+                <div class="statement-label">Aussage I</div>
+                <div>${q.statement1}</div>
+              </div>
+              <div class="statement-card">
+                <div class="statement-label">Aussage II</div>
+                <div>${q.statement2}</div>
+              </div>
+            </div>
+            <div class="options-list" id="optList"></div>`;
+          renderSingleChoice(TWIN_OPTIONS);
+        } else if (q.type === "weil_trap") {
+          body.innerHTML = `
+            <div class="dual-box">
+              <div class="statement-card">
+                <div class="statement-label">Behauptung (Teil 1)</div>
+                <div>${q.statement1}</div>
+              </div>
+              <div class="weil-connector">▼ WEIL ▼</div>
+              <div class="statement-card">
+                <div class="statement-label">Begründung (Teil 2)</div>
+                <div>${q.statement2}</div>
+              </div>
+            </div>
+            <div class="options-list" id="optList"></div>`;
+          renderSingleChoice(WEIL_OPTIONS);
+        } else if (q.type === "negative_trap" || q.type === "all_quantor") {
+          body.innerHTML = `<div class="options-list" id="optList"></div>`;
+          renderSingleChoice(q.options);
+        } else if (q.type === "multi_select") {
+          body.innerHTML =
+            `<div class="small-muted" style="margin-bottom:10px;">⚠️ <strong>Mehrfachauswahl (Hardcore):</strong> Markiere ALLE korrekten Aussagen. Keine Teilpunkte!</div>` +
+            `<div class="options-list" id="optList"></div>`;
+          const list = document.getElementById("optList");
+          q.options.forEach((txt, i) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.idx = i;
+            btn.innerHTML = `<span class="opt-key">${LETTERS[i]}</span><span>${txt}</span>`;
+            btn.onclick = () => {
+              if (locked) return;
+              if (selectedMulti.has(i)) {
+                selectedMulti.delete(i);
+                btn.classList.remove("selected");
+              } else {
+                selectedMulti.add(i);
+                btn.classList.add("selected");
+              }
+            };
+            list.appendChild(btn);
+          });
+        } else if (q.type === "grid_matrix") {
+          selectedMatrix = q.rows.map(() => null);
+          const wrap = document.createElement("div");
+          wrap.className = "matrix-table-wrap";
+          q.rows.forEach((rowTxt, rIdx) => {
+            const row = document.createElement("div");
+            row.className = "matrix-row";
+            row.id = `mRow_${rIdx}`;
+            const title = document.createElement("div");
+            title.className = "matrix-item-text";
+            title.innerHTML = `${rIdx + 1}. ${rowTxt}`;
+            const chips = document.createElement("div");
+            chips.className = "matrix-chips";
+            q.cols.forEach((colTxt, cIdx) => {
+              const chip = document.createElement("button");
+              chip.type = "button";
+              chip.className = "chip-btn";
+              chip.dataset.r = rIdx;
+              chip.dataset.c = cIdx;
+              chip.textContent = colTxt;
+              chip.onclick = () => {
+                if (locked) return;
+                selectedMatrix[rIdx] = cIdx;
+                chips.querySelectorAll(".chip-btn").forEach(b => b.classList.remove("selected"));
+                chip.classList.add("selected");
+              };
+              chips.appendChild(chip);
+            });
+            row.appendChild(title);
+            row.appendChild(chips);
+            wrap.appendChild(row);
+          });
+          body.appendChild(wrap);
+        } else if (q.type === "order_chain") {
+          // Shuffle until not identical to original
+          const indexed = q.steps.map((text, origIdx) => ({ text, origIdx }));
+          let shuffled = shuffle(indexed);
+          let guard = 0;
+          while (shuffled.every((it, p) => it.origIdx === p) && guard < 10) {
+            shuffled = shuffle(indexed);
+            guard++;
+          }
+          currentOrder = shuffled;
+          body.innerHTML =
+            `<div class="small-muted" style="margin-bottom:10px;">🔀 Bringe alle Schritte mit ▲ / ▼ in die exakt richtige logische bzw. chronologische Reihenfolge (1 = Anfang).</div>` +
+            `<div class="order-list" id="orderList"></div>`;
+          renderOrderList();
+        } else if (q.type === "text_minefield") {
+          const mf = document.createElement("div");
+          mf.className = "minefield-box";
+          mf.id = "minefieldBox";
+          q.segments.forEach(seg => {
+            if (seg.key === null || seg.key === undefined) {
+              mf.appendChild(document.createTextNode(seg.text));
+            } else {
+              const sp = document.createElement("span");
+              sp.className = "mine-span";
+              sp.dataset.key = seg.key;
+              sp.innerHTML = `<span class="mine-tag">[${LETTERS[seg.key]}]</span>${seg.text}`;
+              sp.onclick = () => selectMine(seg.key);
+              mf.appendChild(sp);
+            }
+          });
+          body.appendChild(mf);
+          const btnRow = document.createElement("div");
+          btnRow.className = "options-list";
+          btnRow.style.gridTemplateColumns = "repeat(auto-fit, minmax(140px, 1fr))";
+          btnRow.id = "mineBtnRow";
+          [0, 1, 2, 3].forEach(k => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.key = k;
+            btn.innerHTML = `<span class="opt-key">${LETTERS[k]}</span><span>Fehler in [${LETTERS[k]}]</span>`;
+            btn.onclick = () => selectMine(k);
+            btnRow.appendChild(btn);
+          });
+          body.appendChild(btnRow);
+        }
+
+        startTimer(q);
+      }
+
+      function renderSingleChoice(opts) {
+        const list = document.getElementById("optList");
+        opts.forEach((txt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+          btn.dataset.idx = i;
+          btn.innerHTML = `<span class="opt-key">${LETTERS[i]}</span><span>${txt}</span>`;
+          btn.onclick = () => {
+            if (locked) return;
+            selectedSingle = i;
+            list.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+          };
+          list.appendChild(btn);
+        });
+      }
+
+      function selectMine(k) {
+        if (locked) return;
+        selectedSingle = k;
+        document.querySelectorAll(".mine-span").forEach(s => {
+          s.classList.toggle("selected", Number(s.dataset.key) === k);
+        });
+        document.querySelectorAll("#mineBtnRow .option-btn").forEach(b => {
+          b.classList.toggle("selected", Number(b.dataset.key) === k);
+        });
+      }
+
+      function renderOrderList() {
+        const list = document.getElementById("orderList");
+        list.innerHTML = "";
+        currentOrder.forEach((item, pos) => {
+          const el = document.createElement("div");
+          el.className = "order-item";
+          el.id = `ord_${pos}`;
+          el.innerHTML = `
+            <span class="order-pos">${pos + 1}</span>
+            <span class="order-text">${item.text}</span>
+            <div class="order-controls">
+              <button type="button" ${pos === 0 || locked ? "disabled" : ""} data-dir="-1" data-pos="${pos}">▲</button>
+              <button type="button" ${pos === currentOrder.length - 1 || locked ? "disabled" : ""} data-dir="1" data-pos="${pos}">▼</button>
+            </div>`;
+          list.appendChild(el);
+        });
+        list.querySelectorAll(".order-controls button").forEach(b => {
+          b.onclick = () => {
+            if (locked) return;
+            const p = Number(b.dataset.pos);
+            const d = Number(b.dataset.dir);
+            const target = p + d;
+            [currentOrder[p], currentOrder[target]] = [currentOrder[target], currentOrder[p]];
+            renderOrderList();
+          };
+        });
+      }
+
+      function evaluateCurrent(isTimeout = false) {
+        const q = queue[idx];
+        if (!isTimeout) {
+          if (["twin_matrix", "weil_trap", "negative_trap", "all_quantor", "text_minefield"].includes(q.type)) {
+            if (selectedSingle === null) {
+              alert("Bitte wähle erst eine Antwort aus!");
+              return;
+            }
+          } else if (q.type === "multi_select") {
+            if (selectedMulti.size === 0) {
+              alert("Bitte markiere mindestens eine Aussage!");
+              return;
+            }
+          } else if (q.type === "grid_matrix") {
+            if (selectedMatrix.some(v => v === null)) {
+              alert("Bitte ordne jede der 4 Zeilen einer Spalte zu!");
+              return;
+            }
+          }
+        }
+
+        locked = true;
+        stopTimer();
+        let isCorrect = false;
+
+        if (["twin_matrix", "weil_trap", "negative_trap", "all_quantor"].includes(q.type)) {
+          isCorrect = !isTimeout && selectedSingle === q.answer;
+          document.querySelectorAll("#optList .option-btn").forEach((btn, i) => {
+            btn.disabled = true;
+            if (i === q.answer) btn.classList.add("correct");
+            else if (i === selectedSingle && i !== q.answer) btn.classList.add("wrong");
+          });
+        } else if (q.type === "multi_select") {
+          const picked = Array.from(selectedMulti).sort((a, b) => a - b);
+          const expected = q.answers.slice().sort((a, b) => a - b);
+          isCorrect = !isTimeout && picked.length === expected.length && picked.every((v, i) => v === expected[i]);
+          document.querySelectorAll("#optList .option-btn").forEach((btn, i) => {
+            btn.disabled = true;
+            const shouldBe = expected.includes(i);
+            const wasPicked = selectedMulti.has(i);
+            if (shouldBe) btn.classList.add("correct");
+            else if (wasPicked && !shouldBe) btn.classList.add("wrong");
+          });
+        } else if (q.type === "grid_matrix") {
+          isCorrect = !isTimeout && selectedMatrix.every((v, r) => v === q.answer[r]);
+          q.rows.forEach((_, rIdx) => {
+            const rowEl = document.getElementById(`mRow_${rIdx}`);
+            const ok = !isTimeout && selectedMatrix[rIdx] === q.answer[rIdx];
+            rowEl.classList.add(ok ? "row-correct" : "row-wrong");
+            rowEl.querySelectorAll(".chip-btn").forEach(b => {
+              b.disabled = true;
+              if (Number(b.dataset.c) === q.answer[rIdx]) b.classList.add("correct-hint");
+            });
+          });
+        } else if (q.type === "order_chain") {
+          isCorrect = !isTimeout && currentOrder.every((it, p) => it.origIdx === p);
+          renderOrderList();
+          currentOrder.forEach((it, p) => {
+            const el = document.getElementById(`ord_${p}`);
+            el.classList.add(it.origIdx === p ? "correct" : "wrong");
+            if (it.origIdx !== p) {
+              const hint = document.createElement("span");
+              hint.className = "badge badge-meta";
+              hint.textContent = `Soll: #${it.origIdx + 1}`;
+              el.appendChild(hint);
+            }
+          });
+        } else if (q.type === "text_minefield") {
+          isCorrect = !isTimeout && selectedSingle === q.answer;
+          document.querySelectorAll(".mine-span").forEach(s => {
+            const k = Number(s.dataset.key);
+            if (k === q.answer) s.classList.add("correct");
+            else if (k === selectedSingle) s.classList.add("wrong");
+          });
+          document.querySelectorAll("#mineBtnRow .option-btn").forEach(b => {
+            b.disabled = true;
+            const k = Number(b.dataset.key);
+            if (k === q.answer) b.classList.add("correct");
+            else if (k === selectedSingle) b.classList.add("wrong");
+          });
+        }
+
+        // Persist progress
+        const st = loadStore();
+        if (!st[moduleId]) st[moduleId] = { answered: {}, wrongIds: [], bestPct: 0 };
+        st[moduleId].answered[q.id] = isCorrect;
+        const wSet = new Set(st[moduleId].wrongIds || []);
+        if (isCorrect) {
+          score++;
+          streak++;
+          maxStreak = Math.max(maxStreak, streak);
+          wSet.delete(q.id);
+        } else {
+          streak = 0;
+          sessionWrong.push(q);
+          wSet.add(q.id);
+        }
+        st[moduleId].wrongIds = Array.from(wSet);
+        saveStore(st);
+
+        document.getElementById("qScore").textContent = `Treffer: ${score} · Serie: ${streak}`;
+
+        const fb = document.getElementById("feedbackBox");
+        fb.classList.add("show", isCorrect ? "is-correct" : "is-wrong");
+        const title = isTimeout
+          ? "⏱️ Zeit abgelaufen! (Stress-Modus)"
+          : isCorrect
+            ? "✅ Korrekt gelöst!"
+            : "❌ Falle zugeschnappt!";
+        fb.innerHTML =
+          `<div class="feedback-title">${title}</div>` +
+          `<p class="feedback-body">${q.explanation}</p>` +
+          (q.formula ? `<div class="feedback-formula">${q.formula}</div>` : "");
+
+        document.getElementById("submitBtn").classList.add("hidden");
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.classList.remove("hidden");
+        nextBtn.textContent = idx === queue.length - 1 ? "Auswertung anzeigen →" : "Nächste Frage →";
+      }
+
+      function showResult() {
+        stopTimer();
+        quizView.classList.add("hidden");
+        resultView.classList.remove("hidden");
+        const pct = Math.round((score / queue.length) * 100);
+        const st = loadStore();
+        if (pct > (st[moduleId].bestPct || 0)) {
+          st[moduleId].bestPct = pct;
+          saveStore(st);
+        }
+        let grade = "Nachbessern – Fehler-Drill starten!";
+        if (pct >= 92) grade = "Klausur-Boss (Note 1,0-Niveau)";
+        else if (pct >= 81) grade = "Sehr sicher (Note 1,5–2,0)";
+        else if (pct >= 67) grade = "Solide Basis – Fallen nochmal schärfen";
+        else if (pct >= 50) grade = "Wackelig – kritische Stellen wiederholen";
+
+        document.getElementById("resPct").textContent = `${pct} %`;
+        document.getElementById("resRaw").textContent = `${score} / ${queue.length}`;
+        document.getElementById("resStreak").textContent = `${maxStreak}`;
+        document.getElementById("resGrade").textContent = grade;
+
+        const drillBtn = document.getElementById("drillWrongBtn");
+        if (sessionWrong.length > 0) {
+          drillBtn.classList.remove("hidden");
+          drillBtn.textContent = `🔥 Fehler-Drill (${sessionWrong.length} falsche Fragen wiederholen)`;
+          drillBtn.onclick = () => {
+            queue = shuffle(sessionWrong);
+            idx = 0; score = 0; streak = 0; maxStreak = 0; sessionWrong = [];
+            resultView.classList.add("hidden");
+            quizView.classList.remove("hidden");
+            renderQuestion();
+          };
+        } else {
+          drillBtn.classList.add("hidden");
+        }
+        updateSetupMeta();
+      }
+
+      document.getElementById("submitBtn").onclick = () => evaluateCurrent(false);
+      document.getElementById("nextBtn").onclick = () => {
+        if (idx < queue.length - 1) {
+          idx++;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          showResult();
+        }
+      };
+
+      document.getElementById("backToSetupBtn").onclick = () => {
+        stopTimer();
+        quizView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        setupView.classList.remove("hidden");
+        updateSetupMeta();
+      };
+      document.getElementById("restartBtn").onclick = () => {
+        resultView.classList.add("hidden");
+        setupView.classList.remove("hidden");
+        updateSetupMeta();
+      };
+
+      startBtn.onclick = () => {
+        const fType = filterTypeSel.value;
+        const subset = subsetModeSel.value;
+        stressMode = stressModeSel.value;
+        const st = loadStore()[moduleId] || { answered: {}, wrongIds: [] };
+
+        let pool = questions.slice();
+        if (fType !== "all") pool = pool.filter(q => q.type === fType);
+        if (subset === "wrong") {
+          const wSet = new Set(st.wrongIds || []);
+          pool = pool.filter(q => wSet.has(q.id));
+        } else if (subset === "unsolved") {
+          pool = pool.filter(q => !(st.answered && st.answered[q.id]));
+        }
+
+        if (pool.length === 0) {
+          alert("Für diese Filterkombination gibt es aktuell 0 Fragen (z. B. keine offenen Fehler). Wähle 'Alle Fragen'.");
+          return;
+        }
+        if (orderModeSel.value === "shuffle") pool = shuffle(pool);
+
+        queue = pool;
+        idx = 0; score = 0; streak = 0; maxStreak = 0; sessionWrong = [];
+        setupView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        quizView.classList.remove("hidden");
+        renderQuestion();
+      };
+
+      // Keyboard shortcuts for Desktop PC
+      document.addEventListener("keydown", e => {
+        if (quizView.classList.contains("hidden")) return;
+        const q = queue[idx];
+        if (!q) return;
+        if (e.key === "Enter") {
+          if (!locked) evaluateCurrent(false);
+          else document.getElementById("nextBtn").click();
+        } else if (!locked && ["1", "2", "3", "4", "5"].includes(e.key)) {
+          const n = Number(e.key) - 1;
+          if (["twin_matrix", "weil_trap", "negative_trap", "all_quantor"].includes(q.type)) {
+            const btn = document.querySelector(`#optList .option-btn[data-idx="${n}"]`);
+            if (btn) btn.click();
+          } else if (q.type === "multi_select") {
+            const btn = document.querySelector(`#optList .option-btn[data-idx="${n}"]`);
+            if (btn) btn.click();
+          } else if (q.type === "text_minefield" && n < 4) {
+            selectMine(n);
+          }
+        }
+      });
+    }
+  };
+})();
+
+  </script>
   <script>
     const MODULES = [
       {
@@ -151,10 +1405,20 @@
       document.getElementById("statWrong").textContent = totalWrong;
       document.getElementById("statPct").textContent = allPct + " %";
       document.getElementById("hubProgressFill").style.width = allPct + "%";
+
+      // Praxis-Trainer progress pills
+      const pr = store.praxis || {};
+      const bsA1 = Object.values((pr.selfCheck && pr.selfCheck.a1) || {}).filter(v => v === "ok").length;
+      const etA1 = pr.etScore && pr.etScore.a1 ? pr.etScore.a1 : "noch offen";
+      const etA2 = pr.etScore && pr.etScore.a2 ? pr.etScore.a2 : "noch offen";
+      document.getElementById("praxisStats").innerHTML =
+        `<span class="badge badge-topic">Aufgabe I Buchungssätze: ${bsA1}/20 geprüft</span>` +
+        `<span class="badge badge-type">Aufgabe I Tabelle: ${etA1}</span>` +
+        `<span class="badge badge-type">Aufgabe II Tabelle: ${etA2}</span>`;
     }
 
     document.getElementById("resetProgressBtn").onclick = () => {
-      if (confirm("Wirklich den gesamten gespeicherten Fortschritt aller 4 Module löschen?")) {
+      if (confirm("Wirklich den gesamten gespeicherten Fortschritt aller Module & des Praxis-Trainers löschen?")) {
         localStorage.removeItem("rewe_master_quiz_v1");
         renderHub();
       }
