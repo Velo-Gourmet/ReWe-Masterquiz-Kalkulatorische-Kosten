@@ -1,4 +1,4 @@
-# ReWe Master-Quiz v6 — NIGHTMARE / KLON-EDITION (228 Fragen + Praxis-Trainer)
+# ReWe Master-Quiz v7 — NIGHTMARE / KLON-EDITION (228 Fragen + Praxis-Trainer)
 
 100 % eigenständiges GitHub-Pages-Paket (**nur 6 reine HTML-Dateien**, keine `.js`- oder `.css`-Uploads nötig).
 
@@ -21,3 +21,8 @@
 ## Neu in v6 (Pop-up Ergebnistabelle)
 - In `praxis.html` öffnet sich die **Ergebnistabelle (GE / NE / KK / BE)** jetzt direkt als **Pop-up** über jeden einzelnen Buchungssatz (`📊 In Tabelle übertragen`) oder jederzeit über den schwebenden Button unten rechts.
 - Oben im Pop-up werden deine selbst abgetippten **Soll-/Haben-Werte** eingeblendet, die passende Tabellenzeile automatisch hervorgehoben und ein optionaler Fokus-Filter (*Nur diesen Fall zeigen*) sowie *Vorheriger/Nächster Fall* bereitgestellt.
+
+## Neu in v7 (Sofort-Einzelprüfung pro Zeile & letzter Eingabe)
+- In der Pop-up-Ergebnistabelle lässt sich jetzt **jede einzelne Zeile** direkt über ihren eigenen **`🔍 Prüfen`**-Button, über **`🎯 Letzte Eingabe prüfen`** im Footer, über **`🎯 Diesen Fall sofort prüfen`** in der Übertrags-Leiste oder einfach per **`Enter`** sofort überprüfen — ohne den Rest der Tabelle zu spoilern.
+- Die Rückmeldung sagt dir gezielt für die zuletzt ausgefüllte Spalte (z. B. *NE Ertrag* vs. *BE Leistungen*), ob du die richtige Spalte erwischt hast, nennt die verletzte Regel und bietet per 1 Klick die Soll-Korrektur für genau diese Zeile an.
+- Zum Schluss bleibt **`✅ Gesamte Tabelle prüfen`** für die komplette Abschluss-Auswertung erhalten.
