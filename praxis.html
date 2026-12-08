@@ -1,0 +1,4131 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praxis-Trainer: Buchungssätze &amp; Pop-up Ergebnistabelle (mit Einzelprüfung) · ReWe Master-Quiz</title>
+  <style>
+/* ReWe Master-Quiz — 8-Formate-Chaos-Engine Stylesheet */
+:root {
+  --bg: #0b0f17;
+  --surface: #121826;
+  --surface-2: #1a2234;
+  --border: #263248;
+  --text: #eef2ff;
+  --text-muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-dim: rgba(56, 189, 248, 0.14);
+  --danger: #f43f5e;
+  --danger-dim: rgba(244, 63, 94, 0.15);
+  --success: #10b981;
+  --success-dim: rgba(16, 185, 129, 0.15);
+  --warn: #f59e0b;
+  --warn-dim: rgba(245, 158, 11, 0.16);
+  --purple: #a78bfa;
+  --purple-dim: rgba(167, 139, 250, 0.16);
+  --radius: 14px;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="light"] {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f8;
+  --border: #d5deec;
+  --text: #0f172a;
+  --text-muted: #475569;
+  --accent: #0284c7;
+  --accent-dim: rgba(2, 132, 199, 0.12);
+  --danger: #e11d48;
+  --danger-dim: rgba(225, 29, 72, 0.12);
+  --success: #059669;
+  --success-dim: rgba(5, 150, 105, 0.12);
+  --warn: #d97706;
+  --warn-dim: rgba(217, 119, 6, 0.12);
+  --purple: #7c3aed;
+  --purple-dim: rgba(124, 58, 237, 0.12);
+  --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 18px 16px 64px;
+}
+
+/* Header & Navigation */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.brand-kicker {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.brand-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+  user-select: none;
+  min-height: 42px;
+}
+.btn:hover { border-color: var(--accent); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #06101c;
+  border-color: transparent;
+  font-weight: 700;
+}
+.btn-primary:hover { filter: brightness(1.08); border-color: transparent; }
+
+.btn-danger {
+  background: var(--danger-dim);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.btn-ghost {
+  background: transparent;
+}
+
+/* Cards & Grids */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+.stat-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.stat-val {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.module-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease, transform 0.12s ease;
+}
+.module-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.module-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.module-card h3 { margin: 0 0 6px; font-size: 1.06rem; }
+.module-card p { margin: 0 0 12px; font-size: 0.88rem; color: var(--text-muted); }
+
+.progress-track {
+  width: 100%;
+  height: 9px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--purple));
+  width: 0%;
+  transition: width 0.25s ease;
+}
+
+/* Format Badges */
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  align-items: center;
+  margin-bottom: 14px;
+}
+.badge {
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+.badge-type { background: var(--purple-dim); color: var(--purple); border-color: rgba(167,139,250,0.35); }
+.badge-hardcore { background: var(--danger-dim); color: var(--danger); border-color: rgba(244,63,94,0.35); }
+.badge-topic { background: var(--accent-dim); color: var(--accent); border-color: rgba(56,189,248,0.3); }
+.badge-meta { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+
+/* Timer Bar */
+.timer-wrap {
+  margin-bottom: 14px;
+  display: none;
+}
+.timer-wrap.active { display: block; }
+.timer-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+.timer-track {
+  width: 100%;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.timer-bar {
+  height: 100%;
+  width: 100%;
+  background: var(--success);
+  transition: width 0.2s linear, background 0.2s ease;
+}
+.timer-bar.warn { background: var(--warn); }
+.timer-bar.danger { background: var(--danger); animation: pulse 0.7s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+/* Question Presentation */
+.q-prompt {
+  font-size: 1.07rem;
+  font-weight: 700;
+  margin: 0 0 14px;
+}
+.q-context {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 0.93rem;
+}
+
+/* Twin Matrix & Weil Cards */
+.dual-box {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.statement-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.statement-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.weil-connector {
+  text-align: center;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  color: var(--warn);
+  background: var(--warn-dim);
+  border: 1px dashed var(--warn);
+  border-radius: 8px;
+  padding: 5px;
+}
+
+/* Choice Buttons */
+.options-list {
+  display: grid;
+  gap: 10px;
+}
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 13px 15px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--accent); }
+.option-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.option-btn.correct {
+  border-color: var(--success) !important;
+  background: var(--success-dim) !important;
+}
+.option-btn.wrong {
+  border-color: var(--danger) !important;
+  background: var(--danger-dim) !important;
+}
+.opt-key {
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  color: var(--accent);
+}
+.option-btn.selected .opt-key { background: var(--accent); color: #06101c; border-color: transparent; }
+.option-btn.correct .opt-key { background: var(--success); color: #04150e; border-color: transparent; }
+.option-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: transparent; }
+
+/* Grid Matrix (Antwort-Raster) */
+.matrix-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+.matrix-row {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.matrix-row.row-correct { border-color: var(--success); background: var(--success-dim); }
+.matrix-row.row-wrong { border-color: var(--danger); background: var(--danger-dim); }
+.matrix-item-text {
+  font-weight: 600;
+  font-size: 0.94rem;
+  margin-bottom: 9px;
+}
+.matrix-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.chip-btn {
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+}
+.chip-btn.selected { border-color: var(--accent); background: var(--accent); color: #06101c; }
+.chip-btn.correct-hint { border-color: var(--success); color: var(--success); }
+
+/* Order Chain (Reihenfolge) */
+.order-list {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 14px;
+}
+.order-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+.order-item.correct { border-color: var(--success); background: var(--success-dim); }
+.order-item.wrong { border-color: var(--danger); background: var(--danger-dim); }
+.order-pos {
+  flex: 0 0 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  color: var(--accent);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.order-text { flex: 1; font-size: 0.93rem; font-weight: 600; }
+.order-controls { display: flex; gap: 5px; }
+.order-controls button {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 800;
+  cursor: pointer;
+}
+.order-controls button:hover:not(:disabled) { border-color: var(--accent); }
+
+/* Text Minefield */
+.minefield-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  margin-bottom: 14px;
+}
+.mine-span {
+  display: inline;
+  padding: 2px 7px;
+  margin: 0 1px;
+  border-radius: 6px;
+  background: var(--accent-dim);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.mine-span:hover { border-color: var(--accent); }
+.mine-span.selected { background: var(--accent); color: #06101c; border-color: var(--accent); }
+.mine-span.correct { background: var(--success); color: #04150e; border-color: var(--success); }
+.mine-span.wrong { background: var(--danger); color: #fff; border-color: var(--danger); }
+.mine-tag {
+  font-size: 0.76rem;
+  font-weight: 900;
+  opacity: 0.9;
+  margin-right: 4px;
+}
+
+/* Feedback Panel */
+.feedback-box {
+  margin-top: 16px;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  display: none;
+}
+.feedback-box.show { display: block; }
+.feedback-box.is-correct { border-color: var(--success); background: var(--success-dim); }
+.feedback-box.is-wrong { border-color: var(--danger); background: var(--danger-dim); }
+.feedback-title { font-weight: 800; font-size: 1rem; margin: 0 0 6px; }
+.feedback-body { font-size: 0.92rem; margin: 0; }
+.feedback-formula {
+  margin-top: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: var(--surface);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  border: 1px solid var(--border);
+}
+
+/* Setup Panel */
+.setup-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+.setup-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+.setup-group select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.format-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.legend-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+}
+.legend-item strong { color: var(--accent); display: block; margin-bottom: 2px; }
+
+.small-muted { font-size: 0.83rem; color: var(--text-muted); }
+.hidden { display: none !important; }
+
+/* Praxis-Trainer Specific Styles */
+.container-wide {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 14px 72px;
+}
+.task-switcher {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.task-pill {
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.task-pill:hover { border-color: var(--accent); }
+.task-pill.active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.task-pill strong { display: block; font-size: 0.98rem; margin-bottom: 3px; }
+.task-pill span { font-size: 0.81rem; color: var(--text-muted); }
+
+.subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.subtab-btn {
+  flex: 1 1 220px;
+  padding: 12px 16px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 0.93rem;
+  cursor: pointer;
+  text-align: center;
+}
+.subtab-btn.active {
+  background: var(--accent);
+  color: #06101c;
+  border-color: transparent;
+}
+
+details.overview-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+details.overview-box summary {
+  font-weight: 800;
+  font-size: 0.97rem;
+  cursor: pointer;
+  color: var(--accent);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+details.overview-box summary::-webkit-details-marker { display: none; }
+.overview-list {
+  margin: 12px 0 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.88rem;
+  display: grid;
+  gap: 5px;
+}
+.overview-kalk {
+  margin-top: 12px;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: var(--purple-dim);
+  border: 1px solid rgba(167,139,250,0.35);
+  font-size: 0.88rem;
+}
+
+.bs-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+}
+.bs-card.status-ok { border-color: var(--success); }
+.bs-card.status-retry { border-color: var(--warn); }
+.bs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.bs-text {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+}
+.bs-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+@media (max-width: 720px) {
+  .bs-grid { grid-template-columns: 1fr; }
+}
+.bs-side {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 11px 12px;
+}
+.bs-side-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.bs-line {
+  display: grid;
+  grid-template-columns: 1fr 118px auto;
+  gap: 6px;
+  margin-bottom: 7px;
+  align-items: center;
+}
+.bs-line input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+  min-height: 38px;
+}
+.bs-line input:focus { outline: none; border-color: var(--accent); }
+.bs-line input.amt-input { text-align: right; font-variant-numeric: tabular-nums; }
+.btn-mini {
+  padding: 5px 9px;
+  min-height: 30px;
+  font-size: 0.78rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-mini:hover { border-color: var(--accent); }
+.bs-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+.balance-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.balance-pill.balanced { background: var(--success-dim); color: var(--success); border-color: var(--success); }
+.balance-pill.unbalanced { background: var(--warn-dim); color: var(--warn); border-color: var(--warn); }
+
+.compare-panel {
+  margin-top: 14px;
+  padding: 14px 15px;
+  border-radius: 12px;
+  border: 1.5px solid var(--accent);
+  background: var(--surface-2);
+}
+.compare-note {
+  font-size: 0.83rem;
+  margin: 0 0 11px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--accent-dim);
+  color: var(--text);
+}
+.compare-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 720px) {
+  .compare-cols { grid-template-columns: 1fr; }
+}
+.compare-col {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 0.88rem;
+}
+.compare-col h4 {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.compare-row-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px dashed var(--border);
+}
+.compare-row-line:last-child { border-bottom: none; }
+.self-check-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.et-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.et-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+}
+table.et-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 980px;
+  font-size: 0.84rem;
+}
+table.et-table th, table.et-table td {
+  border: 1px solid var(--border);
+  padding: 6px 6px;
+  vertical-align: middle;
+}
+table.et-table thead th {
+  background: var(--surface-2);
+  font-weight: 800;
+  text-align: center;
+  font-size: 0.77rem;
+}
+table.et-table th.grp-ge { border-bottom: 2px solid var(--accent); color: var(--accent); }
+table.et-table th.grp-ne { border-bottom: 2px solid var(--warn); color: var(--warn); }
+table.et-table th.grp-kk { border-bottom: 2px solid var(--purple); color: var(--purple); }
+table.et-table th.grp-be { border-bottom: 2px solid var(--success); color: var(--success); }
+
+table.et-table th.sticky-col, table.et-table td.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface);
+  min-width: 215px;
+  max-width: 245px;
+  font-weight: 700;
+  text-align: left;
+  padding: 7px 10px;
+  border-right: 2px solid var(--border);
+}
+table.et-table thead th.sticky-col {
+  background: var(--surface-2);
+  z-index: 3;
+}
+table.et-table input.et-cell {
+  width: 92px;
+  padding: 6px 6px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  text-align: right;
+  font-size: 0.83rem;
+  font-variant-numeric: tabular-nums;
+}
+table.et-table input.et-cell:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+table.et-table td.cell-ok input.et-cell { border-color: var(--success); background: var(--success-dim); }
+table.et-table td.cell-err input.et-cell { border-color: var(--danger); background: var(--danger-dim); }
+.cell-soll-hint {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--danger);
+  text-align: right;
+  margin-top: 2px;
+}
+table.et-table tr.sum-row td {
+  background: var(--surface-2);
+  font-weight: 800;
+  text-align: right;
+  padding: 9px 8px;
+  font-variant-numeric: tabular-nums;
+}
+table.et-table tr.saldo-row td {
+  background: var(--surface);
+  font-weight: 900;
+  text-align: center;
+  padding: 10px 8px;
+  font-size: 0.9rem;
+}
+
+.report-card {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: var(--radius);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+}
+.report-card.all-ok { border-color: var(--success); background: var(--success-dim); }
+.rule-err-item {
+  background: var(--surface-2);
+  border-left: 4px solid var(--danger);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin-top: 10px;
+}
+.rule-err-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.rule-err-diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0;
+  font-size: 0.84rem;
+}
+@media (max-width: 640px) {
+  .rule-err-diff { grid-template-columns: 1fr; }
+}
+.diff-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+/* ===== v6 Pop-up Ergebnistabelle & Quick-Transfer Styles ===== */
+.launcher-card {
+  border: 1.5px solid var(--accent);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+  padding: 16px 18px;
+}
+.launcher-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.a2-hint {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--warn-dim);
+  border: 1px dashed var(--warn);
+  font-size: 0.85rem;
+}
+
+.bs-transfer-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.bs-transfer-badge.filled {
+  background: var(--success-dim);
+  color: var(--success);
+  border-color: var(--success);
+}
+.bs-transfer-badge.neutral-info {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: rgba(56,189,248,0.35);
+}
+
+.bs-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Floating Quick-Open FAB */
+.et-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  background: var(--accent);
+  color: #06101c;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.et-fab:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.et-fab:active { transform: scale(0.97); }
+.et-fab-count {
+  background: rgba(6, 16, 28, 0.18);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+/* Modal Backdrop & Dialog */
+.et-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 8, 15, 0.76);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.et-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.et-modal-dialog {
+  width: 100%;
+  max-width: 1240px;
+  max-height: 92vh;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(14px) scale(0.985);
+  transition: transform 0.18s ease;
+}
+.et-modal-backdrop.open .et-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.et-modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.et-modal-header h2 {
+  margin: 0;
+  font-size: 1.06rem;
+}
+.et-modal-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Active Buchungssatz Reference Strip inside Modal */
+.et-context-strip {
+  padding: 11px 18px;
+  background: var(--accent-dim);
+  border-bottom: 1px solid rgba(56,189,248,0.3);
+  flex-shrink: 0;
+}
+.et-context-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.et-context-text {
+  font-size: 0.87rem;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+.et-typed-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.83rem;
+}
+.typed-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.typed-chip strong { color: var(--accent); }
+
+.et-modal-body {
+  padding: 14px 18px 18px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.et-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* Active highlighted row inside Ergebnistabelle */
+table.et-table tr.et-row-active td {
+  background: rgba(56, 189, 248, 0.10);
+}
+table.et-table tr.et-row-active td.sticky-col {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  color: var(--accent);
+}
+table.et-table tr.et-row-hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .et-modal-backdrop { padding: 6px; }
+  .et-modal-dialog { max-height: 95vh; border-radius: 12px; }
+  .et-modal-header, .et-context-strip, .et-modal-body, .et-modal-footer { padding-left: 12px; padding-right: 12px; }
+  .et-fab { right: 12px; bottom: 12px; padding: 10px 14px; font-size: 0.84rem; }
+}
+
+/* ===== v7 Single-Row Instant Check Styles ===== */
+.sticky-row-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.row-check-btn {
+  flex: 0 0 auto;
+  padding: 4px 8px;
+  min-height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+  white-space: nowrap;
+}
+.row-check-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.row-check-btn.row-verified-ok {
+  border-color: var(--success);
+  background: var(--success-dim);
+  color: var(--success);
+}
+.row-check-btn.row-verified-err {
+  border-color: var(--danger);
+  background: var(--danger-dim);
+  color: var(--danger);
+}
+
+.single-fb-banner {
+  margin-bottom: 12px;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  font-size: 0.88rem;
+}
+.single-fb-banner.fb-ok {
+  border-color: var(--success);
+  background: var(--success-dim);
+}
+.single-fb-banner.fb-partial {
+  border-color: var(--warn);
+  background: var(--warn-dim);
+}
+.single-fb-banner.fb-err {
+  border-color: var(--danger);
+  background: var(--danger-dim);
+}
+.single-fb-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.single-fb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 7px 0;
+}
+.fb-cell-chip {
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.fb-cell-chip.ok { border-color: var(--success); color: var(--success); }
+.fb-cell-chip.err { border-color: var(--danger); color: var(--danger); }
+.fb-soll-reveal {
+  margin-top: 9px;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+.bs-transfer-badge.checked-ok {
+  background: var(--success-dim);
+  color: var(--success);
+  border-color: var(--success);
+}
+.bs-transfer-badge.checked-err {
+  background: var(--danger-dim);
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+  </style>
+</head>
+<body>
+  <div class="container-wide">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-kicker">ReWe Master-Quiz v7 · Interaktive Klausur-Werkstatt</span>
+        <h1 class="brand-title">✍️ Praxis-Trainer: Buchungssätze &amp; Pop-up Ergebnistabelle</h1>
+      </div>
+      <div class="topbar-actions">
+        <a href="./index.html" class="btn">← Zurück zum Quiz-Hub</a>
+        <button id="themeToggle" class="btn">☀️ Hell</button>
+      </div>
+    </header>
+
+    <!-- Task Switcher -->
+    <div class="task-switcher">
+      <button type="button" class="task-pill active" data-task="a1">
+        <strong>📘 Aufgabe I · Jahresabschluss (Arbeitsblatt HA)</strong>
+        <span>15 detaillierte Geschäftsvorfälle + 4 kalk. Kosten (UN-Lohn 84.000 €, EK-Zinsen 8.680 €, Miete 18.000 €, AfA 85.500 €)</span>
+      </button>
+      <button type="button" class="task-pill" data-task="a2">
+        <strong>📗 Aufgabe II · Monatsabschluss (Kontensalden)</strong>
+        <span>14 fertige Kontensalden (Energie, AfA, Verwaltung, Anlagenverkauf etc.) + UN-Lohn (+40 % LNK) &amp; Tanten-Miete</span>
+      </button>
+    </div>
+
+    <!-- Collapsible Task Sheet Overview -->
+    <details class="overview-box" open>
+      <summary>
+        <span id="overviewTitle">📄 Aufgabenblatt-Übersicht</span>
+        <span class="small-muted">ein-/ausklappen ▾</span>
+      </summary>
+      <div id="overviewBody"></div>
+    </details>
+
+    <!-- Status & Pop-up Launcher Card -->
+    <section class="card launcher-card">
+      <div class="launcher-row">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:1.06rem;">Direkt-Workflow: Abtippen, einzeln prüfen &amp; zum Schluss komplett auswerten</h2>
+          <div class="small-muted" id="bsProgressText"></div>
+          <div class="small-muted" id="launcherETMeta" style="margin-top:2px;"></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="openETMainBtn" style="font-size:0.95rem;padding:11px 18px;">
+            📊 Ergebnistabelle öffnen (Pop-up)
+          </button>
+          <button type="button" class="btn" id="revealAllBSBtn">Alle vergleichen</button>
+          <button type="button" class="btn" id="hideAllBSBtn">Ausblenden</button>
+          <button type="button" class="btn btn-danger" id="clearBSBtn">Buchungssätze leeren</button>
+        </div>
+      </div>
+      <div class="progress-track" style="margin-top:12px;"><div class="progress-fill" id="bsProgressFill"></div></div>
+      <div class="a2-hint hidden" id="a2HintBanner">
+        💡 <strong>Hinweis zu Aufgabe II:</strong> Hier liegen alle 14 Kontensalden bereits netto vor — du kannst direkt oben auf <strong>„📊 Ergebnistabelle öffnen (Pop-up)“</strong> klicken und jede Zeile einzeln oder am Ende komplett prüfen (oder optional unten erst die Buchungssätze üben).
+      </div>
+    </section>
+
+    <!-- Buchungssätze List -->
+    <section id="bsSection">
+      <div id="bsList"></div>
+    </section>
+  </div>
+
+  <!-- Floating Quick-Access Button -->
+  <button type="button" class="et-fab" id="openETFabBtn" title="Ergebnistabelle als Pop-up öffnen">
+    <span>📊 Ergebnistabelle</span>
+    <span class="et-fab-count" id="fabCount">0/20</span>
+  </button>
+
+  <!-- POP-UP MODAL: ERGEBNISTABELLE -->
+  <div class="et-modal-backdrop" id="etModalBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="etModalTitle">
+    <div class="et-modal-dialog">
+      <!-- Sticky Header -->
+      <div class="et-modal-header">
+        <div>
+          <h2 id="etModalTitle">📊 Ergebnistabelle (GE / NE / KK / BE)</h2>
+          <div class="small-muted">Netto-Erfolgskonten eintragen · <strong>Enter</strong> oder <strong>🔍 Prüfen</strong> prüft sofort genau eine Zeile (ohne Spoiler für den Rest)</div>
+        </div>
+        <div class="et-modal-header-controls">
+          <div id="nr5ToggleWrap" style="display:flex;align-items:center;gap:6px;">
+            <label for="nr5ModeSelect" class="small-muted" style="font-weight:700;">Nr. 5 (USt):</label>
+            <select id="nr5ModeSelect" style="padding:6px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:0.8rem;font-weight:600;">
+              <option value="neutral">Standard: erfolgsneutral (leer)</option>
+              <option value="ertrag">Variante: periodenfremder Ertrag (+850 €)</option>
+            </select>
+          </div>
+          <button type="button" class="btn hidden" id="toggleFocusRowBtn" style="min-height:36px;padding:6px 11px;font-size:0.82rem;">
+            🔎 Nur diesen Fall zeigen
+          </button>
+          <button type="button" class="btn btn-danger" id="closeETModalBtn" style="min-height:36px;padding:6px 12px;font-size:0.86rem;">
+            ✕ Schließen
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Buchungssatz Reference Strip -->
+      <div class="et-context-strip hidden" id="etContextStrip">
+        <div class="et-context-top">
+          <strong style="font-size:0.9rem;color:var(--accent);" id="etContextLabel"></strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-mini" style="border-color:var(--accent);color:var(--accent);" id="checkFocusRowBtn">🎯 Diesen Fall sofort prüfen</button>
+            <button type="button" class="btn-mini" id="prevCaseBtn">← Vorheriger Fall</button>
+            <button type="button" class="btn-mini" id="nextCaseBtn">Nächster Fall →</button>
+          </div>
+        </div>
+        <p class="et-context-text" id="etContextText"></p>
+        <div class="et-typed-preview" id="etTypedPreview"></div>
+      </div>
+
+      <!-- Scrollable Table + Feedback Body -->
+      <div class="et-modal-body" id="etModalBody">
+        <!-- Single-Row Instant Feedback Box -->
+        <div id="singleRowFeedback" class="single-fb-banner hidden"></div>
+
+        <div class="et-scroll">
+          <table class="et-table">
+            <thead>
+              <tr>
+                <th rowspan="2" class="sticky-col">Nr. / Erfolgskonto &amp; Einzelprüfung</th>
+                <th colspan="2" class="grp-ge">Gesamtergebnis (GE)</th>
+                <th colspan="2" class="grp-ne">Neutrales Ergebnis (NE)</th>
+                <th colspan="2" class="grp-kk">Kostenrechn. Korrekturen (KK)</th>
+                <th colspan="2" class="grp-be">Betriebsergebnis (BE)</th>
+              </tr>
+              <tr>
+                <th>Aufwand</th>
+                <th>Ertrag</th>
+                <th>Neutraler Aufw.</th>
+                <th>Neutraler Ertr.</th>
+                <th>Verr. kalk. Aufw.</th>
+                <th>Verr. kalk. Ertr.</th>
+                <th>Kosten</th>
+                <th>Leistungen</th>
+              </tr>
+            </thead>
+            <tbody id="etBody"></tbody>
+            <tfoot>
+              <tr class="sum-row">
+                <td class="sticky-col" style="text-align:left;">Summe (automatisch)</td>
+                <td id="sumCol_0">0,00</td>
+                <td id="sumCol_1">0,00</td>
+                <td id="sumCol_2">0,00</td>
+                <td id="sumCol_3">0,00</td>
+                <td id="sumCol_4">0,00</td>
+                <td id="sumCol_5">0,00</td>
+                <td id="sumCol_6">0,00</td>
+                <td id="sumCol_7">0,00</td>
+              </tr>
+              <tr class="saldo-row">
+                <td class="sticky-col" style="text-align:left;">Saldo / Ergebnis</td>
+                <td colspan="2" id="salGE" style="color:var(--accent);">GE: 0,00 €</td>
+                <td colspan="2" id="salNE" style="color:var(--warn);">NE: 0,00 €</td>
+                <td colspan="2" id="salKK" style="color:var(--purple);">KK: 0,00 €</td>
+                <td colspan="2" id="salBE" style="color:var(--success);">BE: 0,00 €</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="feedback-formula" id="liveProbeBanner" style="margin-top:12px;"></div>
+        <div id="etReport" class="report-card hidden"></div>
+      </div>
+
+      <!-- Sticky Footer -->
+      <div class="et-modal-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="checkLastEntryBtn" disabled>🎯 Letzte Eingabe prüfen</button>
+          <button type="button" class="btn" style="border-color:var(--success);color:var(--success);" id="checkETBtn">✅ Gesamte Tabelle prüfen</button>
+          <button type="button" class="btn" id="fillSolutionETBtn">📋 Musterlösung füllen</button>
+          <button type="button" class="btn btn-danger" id="clearETBtn">Leeren</button>
+        </div>
+        <button type="button" class="btn" id="closeETFooterBtn">✓ Weiter buchen (ESC)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+window.PRAXIS_DATA = {
+  "a1": {
+    "id": "a1",
+    "title": "Aufgabe I: Jahresabschluss (15 Geschäftsvorfälle + 4 kalk. Kosten)",
+    "subtitle": "Rechtsstand 2026 (7 % USt auf Speisen, 19 % Regelsteuersatz) · Zuerst Buchungssätze abtippen, dann Ergebnistabelle prüfen",
+    "defaultTab": "bs",
+    "overviewItems": [
+      "1. Wertpapiere mit einem Buchwert von 10.000,00 € werden für 19.200,00 € verkauft. Der Betrag wird auf dem Bankkonto gutgeschrieben.",
+      "2. Im Laufe des Jahres werden F&B-Rechnungen i. H. von netto 899.500,00 € ausgestellt (nur Speisen!).",
+      "3. Für Werbung gehen insgesamt Rechnungen i. H. von brutto 51.040,00 € ein.",
+      "4. Die Löhne und Gehälter betragen 319.670,00 €. An das Finanzamt werden Lohnsteuer etc. i. H. von 66.990,00 € abgeführt. Der AG-Anteil zur Sozialversicherung beträgt 70.330,00 €. Der AN-Anteil zur Sozialversicherung beträgt 71.040,00 €. (Nur die Bruttolohnverbuchung erstellen!)",
+      "5. Auf dem Bankkonto werden Umsatzsteuerbeträge aus dem Vorjahr i. H. von 850,00 € gutgeschrieben.",
+      "6. Die Zinserträge des laufenden Jahres i. H. von 13.300,00 € werden auf dem Bankkonto gutgeschrieben.",
+      "7. Ein Lieferwagen mit einem Buchwert von 12.180,00 € erleidet einen Totalschaden.",
+      "8. Im Jahr werden betriebliche Steuern und Versicherungen i. H. von 27.800,00 € überwiesen.",
+      "9. Für ein vermietetes Einfamilienhaus, das zum Betriebsvermögen gehört, werden auf dem Bankkonto 7.150,00 € Mieten gutgeschrieben.",
+      "10. Eine Gewerbesteuer-Erstattung für das Vorjahr erfolgt als Gutschrift auf dem Bankkonto für 450,00 €.",
+      "11. Der Warenbestand lt. Buchführung beträgt per 31.12. des Jahres 249.800,00 €. Der Warenbestand lt. Inventur beträgt 2.800,00 €.",
+      "12. Das Bankkonto wird mit Zinsen i. H. von 4.320,00 € belastet.",
+      "13. Für sonstige betriebliche Aufwendungen gehen Rechnungen im Nettowert von 23.480,00 € ein.",
+      "14. Ein Grundstück mit einem Buchwert von 180.000,00 € wurde für 145.100,00 € verkauft.",
+      "15. Für Sachanlagen (BGA, Fuhrpark etc.) sind Abschreibungen i. H. von 130.000,00 € zu buchen."
+    ],
+    "overviewKalk": [
+      "Kalk. Unternehmerlohn inkl. Lohnnebenkosten (LNK): 84.000,00 €",
+      "Kalk. EK-Zinsen: 8.680,00 €",
+      "Kalk. Miete: 18.000,00 €",
+      "Kalk. Abschreibungen: 85.500,00 €"
+    ],
+    "buchungssaetze": [
+      {
+        "id": "1",
+        "label": "Fall 1",
+        "group": "fibu",
+        "text": "Wertpapiere mit einem Buchwert von 10.000,00 € werden für 19.200,00 € verkauft. Der Betrag wird auf dem Bankkonto gutgeschrieben.",
+        "soll": [
+          {
+            "konto": "Bank",
+            "betrag": 19200.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Wertpapiere",
+            "betrag": 10000.0
+          },
+          {
+            "konto": "Erträge aus Wertpapierverkauf",
+            "betrag": 9200.0
+          }
+        ],
+        "hint": "Verkauf über Buchwert: 19.200 € – 10.000 € = 9.200 € Kursgewinn (betriebsfremder Ertrag → NE)."
+      },
+      {
+        "id": "2",
+        "label": "Fall 2",
+        "group": "fibu",
+        "text": "Im Laufe des Jahres werden F&B-Rechnungen i. H. von netto 899.500,00 € ausgestellt (nur Speisen!).",
+        "soll": [
+          {
+            "konto": "Forderungen a. LL",
+            "betrag": 962465.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Umsatzerlöse Speisen (7 %)",
+            "betrag": 899500.0
+          },
+          {
+            "konto": "Umsatzsteuer (7 %)",
+            "betrag": 62965.0
+          }
+        ],
+        "hint": "Rechtsstand 2026: 7 % USt auf Speisen → 899.500 € × 0,07 = 62.965 € USt; Brutto = 962.465 €."
+      },
+      {
+        "id": "3",
+        "label": "Fall 3",
+        "group": "fibu",
+        "text": "Für Werbung gehen insgesamt Rechnungen i. H. von brutto 51.040,00 € ein.",
+        "soll": [
+          {
+            "konto": "Werbekosten",
+            "betrag": 42890.76
+          },
+          {
+            "konto": "Vorsteuer (19 %)",
+            "betrag": 8149.24
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Verbindlichkeiten a. LL",
+            "betrag": 51040.0
+          }
+        ],
+        "hint": "Brutto auf Netto bei 19 %: 51.040 € ÷ 1,19 = 42.890,76 € netto; Vorsteuer = 8.149,24 €."
+      },
+      {
+        "id": "4a",
+        "label": "Fall 4a (Bruttolohn)",
+        "group": "fibu",
+        "text": "Bruttolöhne & Gehälter: 319.670,00 € | Lohnsteuer etc.: 66.990,00 € | AN-Anteil SV: 71.040,00 €. (Erst Bruttolohnverbuchung!)",
+        "soll": [
+          {
+            "konto": "Löhne und Gehälter",
+            "betrag": 319670.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank (Nettolohn)",
+            "betrag": 181640.0
+          },
+          {
+            "konto": "Verb. ggü. Finanzbehörden (LSt)",
+            "betrag": 66990.0
+          },
+          {
+            "konto": "Verb. i. R. d. sozialen Sicherheit (AN-SV)",
+            "betrag": 71040.0
+          }
+        ],
+        "hint": "Nettolohn = 319.670 € – 66.990 € (LSt) – 71.040 € (AN-SV) = 181.640,00 €. Der AG-Anteil kommt in den separaten Satz 4b!"
+      },
+      {
+        "id": "4b",
+        "label": "Fall 4b (AG-Anteil SV)",
+        "group": "fibu",
+        "text": "Der Arbeitgeber-Anteil zur Sozialversicherung beträgt 70.330,00 €.",
+        "soll": [
+          {
+            "konto": "Gesetzliche soziale Aufwendungen (AG-SV)",
+            "betrag": 70330.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Verb. i. R. d. sozialen Sicherheit",
+            "betrag": 70330.0
+          }
+        ],
+        "hint": "Eigener Aufwand des Arbeitgebers → zusammen mit 319.670 € entstehen exakt 390.000 € Personalkosten im BE."
+      },
+      {
+        "id": "5",
+        "label": "Fall 5",
+        "group": "fibu",
+        "text": "Auf dem Bankkonto werden Umsatzsteuerbeträge aus dem Vorjahr i. H. von 850,00 € gutgeschrieben.",
+        "soll": [
+          {
+            "konto": "Bank",
+            "betrag": 850.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Forderungen ggü. Finanzamt (USt-Erstattung VJ)",
+            "betrag": 850.0
+          }
+        ],
+        "hint": "Umsatzsteuer ist ein durchlaufender Posten (Bestandskonto → erfolgsneutral für die Ergebnistabelle; manche Lehrer buchen es alternativ als periodenfremden Ertrag)."
+      },
+      {
+        "id": "6",
+        "label": "Fall 6",
+        "group": "fibu",
+        "text": "Die Zinserträge des laufenden Jahres i. H. von 13.300,00 € werden auf dem Bankkonto gutgeschrieben.",
+        "soll": [
+          {
+            "konto": "Bank",
+            "betrag": 13300.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Zinserträge",
+            "betrag": 13300.0
+          }
+        ],
+        "hint": "Zinserträge sind im Gastronomie-/Hotelbetrieb betriebsfremd → gehören ins Neutrale Ergebnis (NE Ertrag)."
+      },
+      {
+        "id": "7",
+        "label": "Fall 7",
+        "group": "fibu",
+        "text": "Ein Lieferwagen mit einem Buchwert von 12.180,00 € erleidet einen Totalschaden.",
+        "soll": [
+          {
+            "konto": "Außerordentliche Aufwendungen (Schadensfall)",
+            "betrag": 12180.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Fuhrpark",
+            "betrag": 12180.0
+          }
+        ],
+        "hint": "Außerplanmäßige Vollabschreibung wegen Totalschaden → außerordentlicher neutraler Aufwand (NE Aufwand)."
+      },
+      {
+        "id": "8",
+        "label": "Fall 8",
+        "group": "fibu",
+        "text": "Im Jahr werden betriebliche Steuern und Versicherungen i. H. von 27.800,00 € überwiesen.",
+        "soll": [
+          {
+            "konto": "Betriebliche Steuern und Versicherungen",
+            "betrag": 27800.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank",
+            "betrag": 27800.0
+          }
+        ],
+        "hint": "Steuern und Versicherungen enthalten keine abziehbare Vorsteuer → Grundkosten 1:1 ins BE."
+      },
+      {
+        "id": "9",
+        "label": "Fall 9",
+        "group": "fibu",
+        "text": "Für ein vermietetes Einfamilienhaus, das zum Betriebsvermögen gehört, werden auf dem Bankkonto 7.150,00 € Mieten gutgeschrieben.",
+        "soll": [
+          {
+            "konto": "Bank",
+            "betrag": 7150.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Mieterträge (betriebsfremd)",
+            "betrag": 7150.0
+          }
+        ],
+        "hint": "Wohnungsvermietung gehört nicht zum Kerngeschäft → betriebsfremder neutraler Ertrag (NE Ertrag)."
+      },
+      {
+        "id": "10",
+        "label": "Fall 10",
+        "group": "fibu",
+        "text": "Eine Gewerbesteuer-Erstattung für das Vorjahr erfolgt als Gutschrift auf dem Bankkonto für 450,00 €.",
+        "soll": [
+          {
+            "konto": "Bank",
+            "betrag": 450.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Erträge aus Gewerbesteuererstattung Vorjahr",
+            "betrag": 450.0
+          }
+        ],
+        "hint": "Gewerbesteuer ist eine Aufwandsteuer; die Erstattung für das Vorjahr ist ein periodenfremder neutraler Ertrag (NE Ertrag)."
+      },
+      {
+        "id": "11",
+        "label": "Fall 11",
+        "group": "fibu",
+        "text": "Der Warenbestand lt. Buchführung beträgt per 31.12. des Jahres 249.800,00 €. Der Warenbestand lt. Inventur beträgt 2.800,00 €.",
+        "soll": [
+          {
+            "konto": "Wareneinsatz",
+            "betrag": 247000.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Warenbestand",
+            "betrag": 247000.0
+          }
+        ],
+        "hint": "Bestandsminderung (Verbrauch) = 249.800 € – 2.800 € = 247.000 € → Grundkosten im BE!"
+      },
+      {
+        "id": "12",
+        "label": "Fall 12",
+        "group": "fibu",
+        "text": "Das Bankkonto wird mit Zinsen i. H. von 4.320,00 € belastet.",
+        "soll": [
+          {
+            "konto": "Zinsaufwendungen (FK-Zinsen)",
+            "betrag": 4320.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank",
+            "betrag": 4320.0
+          }
+        ],
+        "hint": "Laufende Fremdkapitalzinsen (umsatzsteuerfrei) → bleiben als Grundkosten im BE, da unten nur EK-Zinsen kalkulatorisch ergänzt werden."
+      },
+      {
+        "id": "13",
+        "label": "Fall 13",
+        "group": "fibu",
+        "text": "Für sonstige betriebliche Aufwendungen gehen Rechnungen im Nettowert von 23.480,00 € ein.",
+        "soll": [
+          {
+            "konto": "Sonstige betriebliche Aufwendungen",
+            "betrag": 23480.0
+          },
+          {
+            "konto": "Vorsteuer (19 %)",
+            "betrag": 4461.2
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Verbindlichkeiten a. LL",
+            "betrag": 27941.2
+          }
+        ],
+        "hint": "Externe Eingangsrechnungen → im Buchungssatz 19 % VSt (4.461,20 €) mitbuchen; in die Ergebnistabelle kommt nur Netto 23.480,00 €!"
+      },
+      {
+        "id": "14",
+        "label": "Fall 14",
+        "group": "fibu",
+        "text": "Ein Grundstück mit einem Buchwert von 180.000,00 € wurde für 145.100,00 € verkauft.",
+        "soll": [
+          {
+            "konto": "Bank / Forderungen a. LL",
+            "betrag": 145100.0
+          },
+          {
+            "konto": "Aufwendungen aus Anlagenabgang",
+            "betrag": 34900.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Grundstücke",
+            "betrag": 180000.0
+          }
+        ],
+        "hint": "Verkauf unter Buchwert: 180.000 € – 145.100 € = 34.900 € Buchverlust (außerordentlicher Aufwand → nur 34.900 € in die Tabelle!)."
+      },
+      {
+        "id": "15",
+        "label": "Fall 15",
+        "group": "fibu",
+        "text": "Für Sachanlagen (BGA, Fuhrpark etc.) sind Abschreibungen i. H. von 130.000,00 € zu buchen.",
+        "soll": [
+          {
+            "konto": "Abschreibungen auf Sachanlagen",
+            "betrag": 130000.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Sachanlagen (BGA, Fuhrpark etc.)",
+            "betrag": 130000.0
+          }
+        ],
+        "hint": "Bilanzielle AfA in der FiBu → wird in der Ergebnistabelle über KK Aufwand neutralisiert, weil unten 85.500 € kalk. AfA angegeben sind!"
+      },
+      {
+        "id": "16a",
+        "label": "Kalk. 16a (UN-Lohn)",
+        "group": "kalk",
+        "text": "Kalkulatorischer Unternehmerlohn inkl. Lohnnebenkosten (LNK): 84.000,00 € (ausschließlich als kostenrechnerische Korrektur!).",
+        "soll": [
+          {
+            "konto": "6980 Kalkulatorischer Unternehmerlohn",
+            "betrag": 84000.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "6990 Verrechnete kalkulatorische Kosten",
+            "betrag": 84000.0
+          }
+        ],
+        "hint": "Reine Zusatzkosten: 0 € in GE → +84.000 € in KK Ertrag und 84.000 € in BE Kosten."
+      },
+      {
+        "id": "16b",
+        "label": "Kalk. 16b (EK-Zinsen)",
+        "group": "kalk",
+        "text": "Kalkulatorische Eigenkapitalzinsen: 8.680,00 €.",
+        "soll": [
+          {
+            "konto": "6980 Kalkulatorische EK-Zinsen",
+            "betrag": 8680.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "6990 Verrechnete kalkulatorische Kosten",
+            "betrag": 8680.0
+          }
+        ],
+        "hint": "Zusatzkosten auf das Eigenkapital (Opportunitätskosten): 0 € in GE → +8.680 € in KK Ertrag und 8.680 € in BE Kosten."
+      },
+      {
+        "id": "16c",
+        "label": "Kalk. 16c (Miete)",
+        "group": "kalk",
+        "text": "Kalkulatorische Miete: 18.000,00 €.",
+        "soll": [
+          {
+            "konto": "6980 Kalkulatorische Miete",
+            "betrag": 18000.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "6990 Verrechnete kalkulatorische Kosten",
+            "betrag": 18000.0
+          }
+        ],
+        "hint": "Zusatzkosten (da in Aufgabe I kein eigener Mietaufwand gebucht wurde): 0 € in GE → +18.000 € in KK Ertrag und 18.000 € in BE Kosten."
+      },
+      {
+        "id": "16d",
+        "label": "Kalk. 16d (AfA)",
+        "group": "kalk",
+        "text": "Kalkulatorische Abschreibungen: 85.500,00 €.",
+        "soll": [
+          {
+            "konto": "6980 Kalkulatorische Abschreibungen",
+            "betrag": 85500.0
+          }
+        ],
+        "haben": [
+          {
+            "konto": "6990 Verrechnete kalkulatorische Kosten",
+            "betrag": 85500.0
+          }
+        ],
+        "hint": "Anderskosten (ersetzt die 130.000 € bilanzielle AfA): 0 € in GE → +85.500 € in KK Ertrag und 85.500 € in BE Kosten."
+      }
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "konto": "1 · Erträge aus WP-Verkauf",
+        "kind": "ne_ertr",
+        "expected": [
+          0,
+          9200,
+          0,
+          9200,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [
+          19200,
+          10000
+        ],
+        "ruleTitle": "Regel 3: Sachliche Abgrenzung (betriebsfremd → NE)",
+        "ruleText": "Wertpapiergeschäfte gehören nicht zum Kerngeschäft (betriebsfremd). In die Ergebnistabelle fließt außerdem nur der Kursgewinn (19.200 € – 10.000 € = 9.200 €) in GE Ertrag und NE Ertrag – nicht der Verkaufspreis (19.200 €) oder Buchwert (10.000 €)."
+      },
+      {
+        "id": "2",
+        "konto": "2 · Umsatzerlöse Speisen",
+        "kind": "be_leist",
+        "expected": [
+          0,
+          899500,
+          0,
+          0,
+          0,
+          0,
+          0,
+          899500
+        ],
+        "traps": [
+          962465,
+          62965
+        ],
+        "ruleTitle": "Regel 1 & 2: Netto-Prinzip & Kerngeschäft (GE Ertrag → BE Leistungen)",
+        "ruleText": "Speisenumsätze sind betriebstypische Zweckerträge und wandern 1:1 von GE Ertrag in BE Leistungen. Wichtig: Immer den Nettobetrag (899.500,00 €) eintragen – die 7 % Umsatzsteuer (62.965 €) bzw. der Bruttobetrag (962.465 €) gehören als Bestandskonto nicht in die Tabelle."
+      },
+      {
+        "id": "3",
+        "konto": "3 · Werbekosten",
+        "kind": "be_kost",
+        "expected": [
+          42890.76,
+          0,
+          0,
+          0,
+          0,
+          0,
+          42890.76,
+          0
+        ],
+        "traps": [
+          51040,
+          8149.24
+        ],
+        "ruleTitle": "Regel 1 & 2: Netto-Grundkosten (GE Aufwand → BE Kosten)",
+        "ruleText": "Werbung ist betriebsbedingter Zweckaufwand (Grundkosten: 1:1 von GE Aufwand in BE Kosten). Achtung Brutto-Falle: 51.040,00 € ÷ 1,19 = 42.890,76 € netto! Die 19 % Vorsteuer (8.149,24 €) ist ein Bestandskonto."
+      },
+      {
+        "id": "4a",
+        "konto": "4a · Löhne & Gehälter (Brutto)",
+        "kind": "be_kost",
+        "expected": [
+          319670,
+          0,
+          0,
+          0,
+          0,
+          0,
+          319670,
+          0
+        ],
+        "traps": [
+          181640
+        ],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (Bruttolohn, nicht Nettolohn!)",
+        "ruleText": "Aufwand und Kosten bemessen sich immer am vollen Bruttolohn (319.670,00 €), nicht an der reinen Banküberweisung (Nettolohn 181.640 €). Der Betrag wandert 1:1 von GE Aufwand in BE Kosten."
+      },
+      {
+        "id": "4b",
+        "konto": "4b · Ges. soz. Aufwendungen (AG-SV)",
+        "kind": "be_kost",
+        "expected": [
+          70330,
+          0,
+          0,
+          0,
+          0,
+          0,
+          70330,
+          0
+        ],
+        "traps": [
+          71040
+        ],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (Arbeitgeberanteil SV)",
+        "ruleText": "Der Arbeitgeberanteil zur Sozialversicherung (70.330,00 € – nicht den AN-Anteil 71.040 €!) ist betriebsbedingter Personalaufwand und geht 1:1 von GE Aufwand in BE Kosten."
+      },
+      {
+        "id": "5",
+        "konto": "5 · USt-Erstattung Vorjahr (850 €)",
+        "kind": "neutral_zero",
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "altExpected": [
+          0,
+          850,
+          0,
+          850,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [
+          850
+        ],
+        "ruleTitle": "Regel 1: Bestandskonten-Verbot (USt ist erfolgsneutral!)",
+        "ruleText": "Die Umsatzsteuer ist für vorsteuerabzugsberechtigte Betriebe ein durchlaufender Posten (Bestandskonto). Deshalb bleibt Zeile 5 standardmäßig komplett leer (0 €). (Hinweis: Falls du oben die Unterrichtsvariante 'periodenfremder Ertrag' aktivierst, gehören 850 € in GE Ertrag & NE Ertrag.)"
+      },
+      {
+        "id": "6",
+        "konto": "6 · Zinserträge",
+        "kind": "ne_ertr",
+        "expected": [
+          0,
+          13300,
+          0,
+          13300,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 3: Sachliche Abgrenzung (betriebsfremd → NE)",
+        "ruleText": "Zinserträge aus Geldanlagen gehören im Gastronomie-/Hotelbetrieb nicht zum operativen Betriebszweck → GE Ertrag und NE Ertrag (13.300,00 €), niemals BE Leistungen."
+      },
+      {
+        "id": "7",
+        "konto": "7 · Außerord. Aufw. (Totalschaden)",
+        "kind": "ne_aufw",
+        "expected": [
+          12180,
+          0,
+          12180,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [
+          12800,
+          12980
+        ],
+        "ruleTitle": "Regel 3: Sachliche Abgrenzung (außerordentlich → NE)",
+        "ruleText": "Ein Totalschaden am Lieferwagen (12.180,00 € — auf den Zahlendreher achten!) ist ein außerordentliches Ereignis und wird daher in GE Aufwand und NE Aufwand abgegrenzt (0 € im BE)."
+      },
+      {
+        "id": "8",
+        "konto": "8 · Betr. Steuern & Versicherungen",
+        "kind": "be_kost",
+        "expected": [
+          27800,
+          0,
+          0,
+          0,
+          0,
+          0,
+          27800,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (GE Aufwand → BE Kosten)",
+        "ruleText": "Laufende betriebliche Steuern und Versicherungen (27.800,00 €) sind betriebsbedingt, periodengerecht und ordentlich → 1:1 von GE Aufwand in BE Kosten."
+      },
+      {
+        "id": "9",
+        "konto": "9 · Mieterträge (Einfamilienhaus)",
+        "kind": "ne_ertr",
+        "expected": [
+          0,
+          7150,
+          0,
+          7150,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 3: Sachliche Abgrenzung (betriebsfremd → NE)",
+        "ruleText": "Die Vermietung eines Einfamilienhauses (7.150,00 €) ist betriebsfremd → GE Ertrag und NE Ertrag, niemals im BE."
+      },
+      {
+        "id": "10",
+        "konto": "10 · GewSt-Erstattung Vorjahr",
+        "kind": "ne_ertr",
+        "expected": [
+          0,
+          450,
+          0,
+          450,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 3: Sachliche Abgrenzung (periodenfremd → NE)",
+        "ruleText": "Eine Gewerbesteuer-Erstattung betrifft ein vergangenes Geschäftsjahr (periodenfremd!) → 450,00 € in GE Ertrag und NE Ertrag, nicht ins BE."
+      },
+      {
+        "id": "11",
+        "konto": "11 · Wareneinsatz",
+        "kind": "be_kost",
+        "expected": [
+          247000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          247000,
+          0
+        ],
+        "traps": [
+          249800,
+          2800,
+          267000
+        ],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (Wareneinsatz = Buchbestand – Inventur)",
+        "ruleText": "Der Wareneinsatz beträgt 249.800 € – 2.800 € = 247.000,00 €. Er gehört als zentrale Grundkostenart 1:1 in GE Aufwand und BE Kosten (niemals in NE Aufwand!)."
+      },
+      {
+        "id": "12",
+        "konto": "12 · Zinsaufwendungen (FK-Zinsen)",
+        "kind": "be_kost",
+        "expected": [
+          4320,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4320,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (FK-Zinsen bleiben im BE!)",
+        "ruleText": "Weil in den Zusatzangaben ausdrücklich nur kalkulatorische Eigenkapitalzinsen (8.680 €) genannt sind, bleiben die echten Bankzinsen (4.320,00 €) ganz regulär als Grundkosten in GE Aufwand und BE Kosten (zusammen 13.000 € Zinskosten im BE)."
+      },
+      {
+        "id": "13",
+        "konto": "13 · Sonstige betriebl. Aufwendungen",
+        "kind": "be_kost",
+        "expected": [
+          23480,
+          0,
+          0,
+          0,
+          0,
+          0,
+          23480,
+          0
+        ],
+        "traps": [
+          27941.2,
+          4461.2
+        ],
+        "ruleTitle": "Regel 1 & 2: Netto-Grundkosten (GE Aufwand → BE Kosten)",
+        "ruleText": "Sonstige betriebliche Aufwendungen wandern mit ihrem Nettobetrag (23.480,00 €) 1:1 von GE Aufwand in BE Kosten. Die 19 % Vorsteuer (4.461,20 €) bleibt als Bestandskonto draußen."
+      },
+      {
+        "id": "14",
+        "konto": "14 · Aufw. aus Anlagenabgang (Grundstück)",
+        "kind": "ne_aufw",
+        "expected": [
+          34900,
+          0,
+          34900,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [
+          145100,
+          180000
+        ],
+        "ruleTitle": "Regel 1 & 3: Bestandskonten-Verbot & außerordentlich (→ NE)",
+        "ruleText": "In die Ergebnistabelle gehört ausschließlich der Buchverlust (180.000 € – 145.100 € = 34.900,00 €) in GE Aufwand und NE Aufwand! Die 145.100 € sind nur der Kaufpreis auf dem Bestandskonto (Bank/Forderungen) und KEIN Ertrag!"
+      },
+      {
+        "id": "15",
+        "konto": "15 · Bilanzielle Abschreibungen",
+        "kind": "kk_ersatz",
+        "expected": [
+          130000,
+          0,
+          0,
+          0,
+          130000,
+          0,
+          0,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 4: Anderskosten – Keine Doppelzählung! (GE Aufw. → KK Aufw.)",
+        "ruleText": "Die bilanzielle AfA (130.000,00 €) darf NICHT ins Betriebsergebnis (BE), weil sie durch die kalkulatorische AfA (85.500 €) ersetzt wird! Sie wird daher über KK Aufwand komplett neutralisiert."
+      },
+      {
+        "id": "16a",
+        "konto": "16a · Kalk. Unternehmerlohn",
+        "kind": "kalk_kosten",
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          84000,
+          84000,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 5: Zusatzkosten – GuV (GE) bleibt unberührt!",
+        "ruleText": "Der kalkulatorische Unternehmerlohn (84.000,00 €) darf NIEMALS in GE eingetragen werden! Er steht ausschließlich als Kosten im BE und als neutralisierendes Gegengewicht in KK Ertrag."
+      },
+      {
+        "id": "16b",
+        "konto": "16b · Kalk. EK-Zinsen",
+        "kind": "kalk_kosten",
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          8680,
+          8680,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 5: Zusatzkosten – GuV (GE) bleibt unberührt!",
+        "ruleText": "Kalkulatorische EK-Zinsen (8.680,00 €) sind aufwandslose Zusatzkosten → 0 € im GE, dafür 8.680,00 € in KK Ertrag und BE Kosten."
+      },
+      {
+        "id": "16c",
+        "konto": "16c · Kalk. Miete",
+        "kind": "kalk_kosten",
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          18000,
+          18000,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 5: Zusatzkosten – GuV (GE) bleibt unberührt!",
+        "ruleText": "Die kalkulatorische Miete (18.000,00 €) wird als fiktive Kostenart über KK Ertrag neutralisiert und in BE Kosten angesetzt (GE bleibt leer)."
+      },
+      {
+        "id": "16d",
+        "konto": "16d · Kalk. Abschreibungen",
+        "kind": "kalk_kosten",
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          85500,
+          85500,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 4 & 5: Kalkulatorische AfA (KK Ertrag + BE Kosten)",
+        "ruleText": "Die realistische kalkulatorische AfA (85.500,00 €) steht in KK Ertrag und BE Kosten (0 € im GE). Zusammen mit den 130.000 € in KK Aufwand ergibt das exakt die Anderskosten-Korrektur."
+      }
+    ]
+  },
+  "a2": {
+    "id": "a2",
+    "title": "Aufgabe II: Monatsabschluss (14 Kontensalden + 2 kalk. Kosten)",
+    "subtitle": "Alle Kontensalden liegen bereits netto vor · Direkt Ergebnistabelle ausfüllen & prüfen (Buchungssätze optional als Tab 2)",
+    "defaultTab": "et",
+    "overviewItems": [
+      "Energiekosten: 1.700,00 €  |  Umsätze: 35.000,00 €",
+      "Abschreibungen: 2.000,00 €  |  Reparaturkosten: 1.400,00 €",
+      "Verwaltungskosten: 3.100,00 €  |  Warenkosten: 9.000,00 €",
+      "Aufwendungen aus Anlagenverkauf: 2.700,00 €  |  Personalkosten: 10.600,00 €",
+      "Steuern, Vers., Beiträge: 850,00 €  |  Fremdkapitalzinsen: 1.500,00 €",
+      "Erträge aus Anlagenverkauf: 2.995,00 €  |  Mietaufwand: 4.000,00 €",
+      "Gewerbesteuer-Erst. Vorjahr: 650,00 €  |  Zinserträge: 1.200,00 €"
+    ],
+    "overviewKalk": [
+      "Für den Einzelunternehmer ist ein Gehalt von 3.500,00 € zzgl. 40 % Lohnnebenkosten (LNK) anzusetzen.",
+      "Der Unternehmer hat die Betriebsräume von seiner Tante gemietet. Die ortsübliche Miete beträgt 4.500,00 €."
+    ],
+    "buchungssaetze": [
+      {
+        "id": "1",
+        "label": "Saldo 1",
+        "group": "fibu",
+        "text": "Energiekosten: 1.700,00 € (vereinfacht netto gegen Bank).",
+        "soll": [
+          {
+            "konto": "Energiekosten",
+            "betrag": 1700
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank",
+            "betrag": 1700
+          }
+        ],
+        "hint": "Grundkosten → GE Aufwand & BE Kosten."
+      },
+      {
+        "id": "2",
+        "label": "Saldo 2",
+        "group": "fibu",
+        "text": "Abschreibungen: 2.000,00 €.",
+        "soll": [
+          {
+            "konto": "Abschreibungen auf Sachanlagen",
+            "betrag": 2000
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Sachanlagen",
+            "betrag": 2000
+          }
+        ],
+        "hint": "Da keine kalk. AfA angegeben ist → Grundkosten im BE!"
+      },
+      {
+        "id": "3",
+        "label": "Saldo 3",
+        "group": "fibu",
+        "text": "Verwaltungskosten: 3.100,00 €.",
+        "soll": [
+          {
+            "konto": "Verwaltungskosten",
+            "betrag": 3100
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank",
+            "betrag": 3100
+          }
+        ],
+        "hint": "Grundkosten → GE Aufwand & BE Kosten."
+      },
+      {
+        "id": "4",
+        "label": "Saldo 4",
+        "group": "fibu",
+        "text": "Aufwendungen aus Anlagenverkauf: 2.700,00 €.",
+        "soll": [
+          {
+            "konto": "Aufwendungen aus Anlagenverkauf",
+            "betrag": 2700
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Sachanlagen",
+            "betrag": 2700
+          }
+        ],
+        "hint": "Verlust aus Anlagenverkauf unter Buchwert → außerordentlich (GE Aufw. & NE Aufw.)."
+      },
+      {
+        "id": "5",
+        "label": "Saldo 5",
+        "group": "fibu",
+        "text": "Steuern, Vers., Beiträge: 850,00 €.",
+        "soll": [
+          {
+            "konto": "Steuern, Versicherungen, Beiträge",
+            "betrag": 850
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank",
+            "betrag": 850
+          }
+        ],
+        "hint": "Laufende betriebliche Abgaben → Grundkosten im BE."
+      },
+      {
+        "id": "6",
+        "label": "Saldo 6",
+        "group": "fibu",
+        "text": "Erträge aus Anlagenverkauf: 2.995,00 €.",
+        "soll": [
+          {
+            "konto": "Bank",
+            "betrag": 2995
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Erträge aus Anlagenverkauf",
+            "betrag": 2995
+          }
+        ],
+        "hint": "Gewinn aus Anlagenverkauf über Buchwert → außerordentlich (GE Ertr. & NE Ertr.)."
+      },
+      {
+        "id": "7",
+        "label": "Saldo 7",
+        "group": "fibu",
+        "text": "Gewerbesteuer-Erstattung Vorjahr: 650,00 €.",
+        "soll": [
+          {
+            "konto": "Bank",
+            "betrag": 650
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Gewerbesteuer-Erstattung Vorjahr",
+            "betrag": 650
+          }
+        ],
+        "hint": "Periodenfremder neutraler Ertrag → GE Ertr. & NE Ertr."
+      },
+      {
+        "id": "8",
+        "label": "Saldo 8",
+        "group": "fibu",
+        "text": "Umsätze: 35.000,00 €.",
+        "soll": [
+          {
+            "konto": "Bank / Forderungen a. LL",
+            "betrag": 35000
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Umsatzerlöse",
+            "betrag": 35000
+          }
+        ],
+        "hint": "Kerngeschäft → GE Ertr. & BE Leistungen."
+      },
+      {
+        "id": "9",
+        "label": "Saldo 9",
+        "group": "fibu",
+        "text": "Reparaturkosten: 1.400,00 €.",
+        "soll": [
+          {
+            "konto": "Reparaturkosten",
+            "betrag": 1400
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank",
+            "betrag": 1400
+          }
+        ],
+        "hint": "Laufende Instandhaltung → Grundkosten im BE."
+      },
+      {
+        "id": "10",
+        "label": "Saldo 10",
+        "group": "fibu",
+        "text": "Warenkosten: 9.000,00 €.",
+        "soll": [
+          {
+            "konto": "Warenkosten (Wareneinsatz)",
+            "betrag": 9000
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Warenbestand / Bank",
+            "betrag": 9000
+          }
+        ],
+        "hint": "Grundkosten → GE Aufw. & BE Kosten."
+      },
+      {
+        "id": "11",
+        "label": "Saldo 11",
+        "group": "fibu",
+        "text": "Personalkosten: 10.600,00 €.",
+        "soll": [
+          {
+            "konto": "Personalkosten",
+            "betrag": 10600
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank",
+            "betrag": 10600
+          }
+        ],
+        "hint": "Grundkosten → GE Aufw. & BE Kosten."
+      },
+      {
+        "id": "12",
+        "label": "Saldo 12",
+        "group": "fibu",
+        "text": "Fremdkapitalzinsen: 1.500,00 €.",
+        "soll": [
+          {
+            "konto": "Fremdkapitalzinsen",
+            "betrag": 1500
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank",
+            "betrag": 1500
+          }
+        ],
+        "hint": "Da keine kalk. Zinsen angegeben sind → Grundkosten im BE!"
+      },
+      {
+        "id": "13",
+        "label": "Saldo 13",
+        "group": "fibu",
+        "text": "Mietaufwand (an die Tante gezahlt): 4.000,00 €.",
+        "soll": [
+          {
+            "konto": "Mietaufwand",
+            "betrag": 4000
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Bank",
+            "betrag": 4000
+          }
+        ],
+        "hint": "Anderskosten-Fall! Wird in der Ergebnistabelle über KK Aufwand neutralisiert."
+      },
+      {
+        "id": "14",
+        "label": "Saldo 14",
+        "group": "fibu",
+        "text": "Zinserträge: 1.200,00 €.",
+        "soll": [
+          {
+            "konto": "Bank",
+            "betrag": 1200
+          }
+        ],
+        "haben": [
+          {
+            "konto": "Zinserträge",
+            "betrag": 1200
+          }
+        ],
+        "hint": "Betriebsfremder neutraler Ertrag → GE Ertr. & NE Ertr."
+      },
+      {
+        "id": "15",
+        "label": "Kalk. 15 (UN-Lohn)",
+        "group": "kalk",
+        "text": "Kalk. Unternehmerlohn: 3.500,00 € zzgl. 40 % Lohnnebenkosten (LNK).",
+        "soll": [
+          {
+            "konto": "6980 Kalkulatorischer Unternehmerlohn",
+            "betrag": 4900
+          }
+        ],
+        "haben": [
+          {
+            "konto": "6990 Verrechnete kalkulatorische Kosten",
+            "betrag": 4900
+          }
+        ],
+        "hint": "Nebenrechnung: 3.500 € × 1,40 = 4.900,00 € (Zusatzkosten → KK Ertr. + BE Kosten)."
+      },
+      {
+        "id": "16",
+        "label": "Kalk. 16 (Miete)",
+        "group": "kalk",
+        "text": "Kalkulatorische Miete (ortsübliche Vergleichsmiete): 4.500,00 €.",
+        "soll": [
+          {
+            "konto": "6980 Kalkulatorische Miete",
+            "betrag": 4500
+          }
+        ],
+        "haben": [
+          {
+            "konto": "6990 Verrechnete kalkulatorische Kosten",
+            "betrag": 4500
+          }
+        ],
+        "hint": "Ersetzt die 4.000 € Familienmiete an die Tante (Anderskosten → KK Ertr. + BE Kosten)."
+      }
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "konto": "Energiekosten",
+        "kind": "be_kost",
+        "expected": [
+          1700,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1700,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (GE Aufwand → BE Kosten)",
+        "ruleText": "Energiekosten (1.700,00 €) sind laufender betrieblicher Zweckaufwand → 1:1 von GE Aufwand in BE Kosten."
+      },
+      {
+        "id": "2",
+        "konto": "Abschreibungen",
+        "kind": "be_kost",
+        "expected": [
+          2000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          2000,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten (keine kalk. AfA vorgegeben!)",
+        "ruleText": "Anders als in Aufgabe I gibt es in Aufgabe II KEINE abweichende kalkulatorische Abschreibung! Deshalb bleiben die 2.000,00 € ganz regulär als Grundkosten in GE Aufwand und BE Kosten (nicht in KK!)."
+      },
+      {
+        "id": "3",
+        "konto": "Verwaltungskosten",
+        "kind": "be_kost",
+        "expected": [
+          3100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3100,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (GE Aufwand → BE Kosten)",
+        "ruleText": "Verwaltungskosten (3.100,00 €) sind betriebsbedingte Grundkosten → 1:1 von GE Aufwand in BE Kosten."
+      },
+      {
+        "id": "4",
+        "konto": "Aufwendungen aus Anlagenverkauf",
+        "kind": "ne_aufw",
+        "expected": [
+          2700,
+          0,
+          2700,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 3: Sachliche Abgrenzung (außerordentlich → NE Aufwand)",
+        "ruleText": "Aufwendungen aus Anlagenverkauf (2.700,00 €) sind ein außerordentlicher Verlust → gehören in GE Aufwand und NE Aufwand (nicht in Ertrag und nicht ins BE!)."
+      },
+      {
+        "id": "5",
+        "konto": "Steuern, Vers., Beiträge",
+        "kind": "be_kost",
+        "expected": [
+          850,
+          0,
+          0,
+          0,
+          0,
+          0,
+          850,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (GE Aufwand → BE Kosten)",
+        "ruleText": "Laufende betriebliche Steuern, Versicherungen und Beiträge (850,00 €) wandern 1:1 von GE Aufwand in BE Kosten."
+      },
+      {
+        "id": "6",
+        "konto": "Erträge aus Anlagenverkauf",
+        "kind": "ne_ertr",
+        "expected": [
+          0,
+          2995,
+          0,
+          2995,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 3: Sachliche Abgrenzung (außerordentlich → NE Ertrag)",
+        "ruleText": "Erträge aus Anlagenverkauf (2.995,00 €) gehören nicht zum regulären Tagesgeschäft → GE Ertrag und NE Ertrag, 0 € im BE."
+      },
+      {
+        "id": "7",
+        "konto": "Gewerbesteuer-Erst. Vorjahr",
+        "kind": "ne_ertr",
+        "expected": [
+          0,
+          650,
+          0,
+          650,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 3: Sachliche Abgrenzung (periodenfremd → NE Ertrag)",
+        "ruleText": "Die Gewerbesteuer-Erstattung betrifft das Vorjahr (periodenfremd!) → 650,00 € in GE Ertrag und NE Ertrag."
+      },
+      {
+        "id": "8",
+        "konto": "Umsätze",
+        "kind": "be_leist",
+        "expected": [
+          0,
+          35000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          35000
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Kerngeschäft (GE Ertrag → BE Leistungen)",
+        "ruleText": "Umsätze (35.000,00 €) sind betriebliche Leistungen → 1:1 von GE Ertrag in BE Leistungen."
+      },
+      {
+        "id": "9",
+        "konto": "Reparaturkosten",
+        "kind": "be_kost",
+        "expected": [
+          1400,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1400,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (GE Aufwand → BE Kosten)",
+        "ruleText": "Reparaturkosten (1.400,00 €) sind betriebsbedingter Zweckaufwand → 1:1 von GE Aufwand in BE Kosten."
+      },
+      {
+        "id": "10",
+        "konto": "Warenkosten",
+        "kind": "be_kost",
+        "expected": [
+          9000,
+          0,
+          0,
+          0,
+          0,
+          0,
+          9000,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (GE Aufwand → BE Kosten)",
+        "ruleText": "Warenkosten (9.000,00 €) sind betriebsbedingte Grundkosten → GE Aufwand und BE Kosten."
+      },
+      {
+        "id": "11",
+        "konto": "Personalkosten",
+        "kind": "be_kost",
+        "expected": [
+          10600,
+          0,
+          0,
+          0,
+          0,
+          0,
+          10600,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten 1:1 (GE Aufwand → BE Kosten)",
+        "ruleText": "Personalkosten (10.600,00 €) sind Grundkosten → 1:1 von GE Aufwand in BE Kosten."
+      },
+      {
+        "id": "12",
+        "konto": "Fremdkapitalzinsen",
+        "kind": "be_kost",
+        "expected": [
+          1500,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1500,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 2: Grundkosten (keine kalk. Gesamtzinsen vorgegeben!)",
+        "ruleText": "Da in Aufgabe II keine kalkulatorischen Gesamtkapitalzinsen vorgegeben sind, bleiben die Fremdkapitalzinsen (1.500,00 €) regulär als Grundkosten in GE Aufwand und BE Kosten."
+      },
+      {
+        "id": "13",
+        "konto": "Mietaufwand (an Tante)",
+        "kind": "kk_ersatz",
+        "expected": [
+          4000,
+          0,
+          0,
+          0,
+          4000,
+          0,
+          0,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 4: Anderskosten – Keine Doppelzählung! (GE Aufw. → KK Aufw.)",
+        "ruleText": "Die günstige Familienmiete an die Tante (4.000,00 €) wird komplett durch die ortsübliche Miete (4.500 €) ersetzt! Deshalb muss 4.000 € in KK Aufwand neutralisiert werden und darf NICHT in BE Kosten stehen (sonst stünden 8.500 € Miete im BE!)."
+      },
+      {
+        "id": "14",
+        "konto": "Zinserträge",
+        "kind": "ne_ertr",
+        "expected": [
+          0,
+          1200,
+          0,
+          1200,
+          0,
+          0,
+          0,
+          0
+        ],
+        "traps": [],
+        "ruleTitle": "Regel 3: Sachliche Abgrenzung (betriebsfremd → NE Ertrag)",
+        "ruleText": "Zinserträge (1.200,00 €) sind betriebsfremd → gehören in GE Ertrag und NE Ertrag, 0 € im BE."
+      },
+      {
+        "id": "15",
+        "konto": "Kalk. Unternehmerlohn (inkl. 40 % LNK)",
+        "kind": "kalk_kosten",
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4900,
+          4900,
+          0
+        ],
+        "traps": [
+          3500,
+          1400
+        ],
+        "ruleTitle": "Regel 5: Zusatzkosten + 40 % LNK nicht vergessen!",
+        "ruleText": "Rechnung: 3.500,00 € × 1,40 (inkl. 40 % LNK) = 4.900,00 €. Als Zusatzkosten darf der Betrag NIEMALS in GE stehen, sondern ausschließlich in KK Ertrag und BE Kosten."
+      },
+      {
+        "id": "16",
+        "konto": "Kalk. Miete (ortsüblich)",
+        "kind": "kalk_kosten",
+        "expected": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          4500,
+          4500,
+          0
+        ],
+        "traps": [
+          500
+        ],
+        "ruleTitle": "Regel 4 & 5: Volle ortsübliche Miete (4.500 €) in KK Ertrag & BE Kosten!",
+        "ruleText": "In die KLR kommt die volle ortsübliche Vergleichsmiete von 4.500,00 € (nicht nur die Differenz von 500 €!), da die 4.000 € Familienmiete oben komplett über KK Aufwand neutralisiert wurden. GE bleibt leer."
+      }
+    ]
+  }
+};
+  </script>
+  <script>
+(function () {
+  const STORAGE_KEY = "rewe_master_quiz_v1";
+  const COL_NAMES = [
+    "GE Aufwand", "GE Ertrag",
+    "NE Aufwand", "NE Ertrag",
+    "KK Aufwand", "KK Ertrag",
+    "BE Kosten", "BE Leistungen"
+  ];
+
+  function loadStore() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); }
+    catch (e) { return {}; }
+  }
+  function saveStore(s) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); }
+    catch (e) {}
+  }
+  function getPraxisStore() {
+    const s = loadStore();
+    if (!s.praxis) s.praxis = { bsInputs: {}, selfCheck: {}, etInputs: {}, etScore: {}, etRowStatus: {}, nr5Mode: "neutral" };
+    if (!s.praxis.bsInputs) s.praxis.bsInputs = {};
+    if (!s.praxis.selfCheck) s.praxis.selfCheck = {};
+    if (!s.praxis.etInputs) s.praxis.etInputs = {};
+    if (!s.praxis.etScore) s.praxis.etScore = {};
+    if (!s.praxis.etRowStatus) s.praxis.etRowStatus = {};
+    if (!s.praxis.nr5Mode) s.praxis.nr5Mode = "neutral";
+    return s;
+  }
+
+  function initTheme() {
+    const saved = localStorage.getItem("rewe_quiz_theme") || "dark";
+    document.documentElement.setAttribute("data-theme", saved);
+    const btn = document.getElementById("themeToggle");
+    if (btn) {
+      btn.textContent = saved === "dark" ? "☀️ Hell" : "🌙 Dunkel";
+      btn.onclick = () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        const next = cur === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("rewe_quiz_theme", next);
+        btn.textContent = next === "dark" ? "☀️ Hell" : "🌙 Dunkel";
+      };
+    }
+  }
+
+  function parseDE(raw) {
+    if (raw === null || raw === undefined) return 0;
+    let s = String(raw).trim().replace(/€/g, "").replace(/\s+/g, "").replace(/–/g, "-");
+    if (!s) return 0;
+    if (s.includes(",") && s.includes(".")) {
+      s = s.replace(/\./g, "").replace(",", ".");
+    } else if (s.includes(",")) {
+      s = s.replace(",", ".");
+    } else if (/^\-?\d{1,3}(\.\d{3})+$/.test(s)) {
+      s = s.replace(/\./g, "");
+    }
+    const n = parseFloat(s);
+    return Number.isFinite(n) ? Math.round(n * 100) / 100 : 0;
+  }
+
+  function fmtDE(val) {
+    const n = Math.round((val || 0) * 100) / 100;
+    return n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+  }
+
+  function fmtShort(val) {
+    const n = Math.round((val || 0) * 100) / 100;
+    return n.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function eq(a, b) {
+    return Math.abs((a || 0) - (b || 0)) <= 0.02;
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  let activeTask = "a1";
+  let revealedBS = {};
+  let modalOpen = false;
+  let focusRowId = null;      // row ID when opened from a specific Buchungssatz
+  let onlyActiveRow = false;  // filter toggle inside modal
+  let lastEditedRowId = null; // tracks the most recently edited row in the table
+  let lastEditedColIdx = null;// tracks the exact last edited column (e.g. NE Ertrag)
+
+  function getTask() {
+    return window.PRAXIS_DATA[activeTask];
+  }
+
+  function getExpectedRow(row) {
+    const st = getPraxisStore().praxis;
+    if (activeTask === "a1" && row.id === "5" && st.nr5Mode === "ertrag") {
+      return row.altExpected;
+    }
+    return row.expected;
+  }
+
+  function ensureBSInput(taskId, bsId) {
+    const s = getPraxisStore();
+    if (!s.praxis.bsInputs[taskId]) s.praxis.bsInputs[taskId] = {};
+    if (!s.praxis.bsInputs[taskId][bsId]) {
+      s.praxis.bsInputs[taskId][bsId] = {
+        soll: [{ konto: "", betrag: "" }],
+        haben: [{ konto: "", betrag: "" }]
+      };
+      saveStore(s);
+    }
+    return s.praxis.bsInputs[taskId][bsId];
+  }
+
+  function updateBSInput(taskId, bsId, updater) {
+    const s = getPraxisStore();
+    if (!s.praxis.bsInputs[taskId]) s.praxis.bsInputs[taskId] = {};
+    if (!s.praxis.bsInputs[taskId][bsId]) {
+      s.praxis.bsInputs[taskId][bsId] = { soll: [{ konto: "", betrag: "" }], haben: [{ konto: "", betrag: "" }] };
+    }
+    updater(s.praxis.bsInputs[taskId][bsId]);
+    saveStore(s);
+  }
+
+  function getETMatrix(taskId) {
+    const s = getPraxisStore();
+    if (!s.praxis.etInputs[taskId]) s.praxis.etInputs[taskId] = {};
+    return s.praxis.etInputs[taskId];
+  }
+
+  function setETCell(taskId, rowId, colIdx, val) {
+    const s = getPraxisStore();
+    if (!s.praxis.etInputs[taskId]) s.praxis.etInputs[taskId] = {};
+    if (!s.praxis.etInputs[taskId][rowId]) s.praxis.etInputs[taskId][rowId] = ["", "", "", "", "", "", "", ""];
+    s.praxis.etInputs[taskId][rowId][colIdx] = val;
+    if (s.praxis.etRowStatus[taskId] && s.praxis.etRowStatus[taskId][rowId]) {
+      delete s.praxis.etRowStatus[taskId][rowId];
+    }
+    saveStore(s);
+  }
+
+  function setRowStatus(taskId, rowId, status) {
+    const s = getPraxisStore();
+    if (!s.praxis.etRowStatus[taskId]) s.praxis.etRowStatus[taskId] = {};
+    s.praxis.etRowStatus[taskId][rowId] = status;
+    saveStore(s);
+  }
+
+  function getRowStatus(taskId, rowId) {
+    const s = getPraxisStore().praxis;
+    return (s.etRowStatus[taskId] && s.etRowStatus[taskId][rowId]) || null;
+  }
+
+  function isRowFilled(taskId, rowId) {
+    const mat = getETMatrix(taskId);
+    const vals = mat[rowId] || [];
+    return vals.some(v => Math.abs(parseDE(v)) > 0.005);
+  }
+
+  function getFilledRowCount(taskId) {
+    const task = window.PRAXIS_DATA[taskId];
+    return task.rows.filter(r => isRowFilled(taskId, r.id)).length;
+  }
+
+  function updateLauncherAndFab() {
+    const task = getTask();
+    const total = task.rows.length;
+    const filled = getFilledRowCount(activeTask);
+    const s = getPraxisStore().praxis;
+    const scoreBadge = s.etScore[activeTask] ? ` · Letzte Gesamtprüfung: ${s.etScore[activeTask]}` : "";
+
+    document.getElementById("fabCount").textContent = `${filled}/${total}`;
+    document.getElementById("launcherETMeta").innerHTML =
+      `Ergebnistabelle: <strong>${filled} / ${total} Zeilen</strong> befüllt${esc(scoreBadge)}`;
+
+    const a2Hint = document.getElementById("a2HintBanner");
+    if (activeTask === "a2") a2Hint.classList.remove("hidden");
+    else a2Hint.classList.add("hidden");
+  }
+
+  function updateCardTransferBadge(rowId) {
+    const el = document.getElementById(`trBadge_${rowId}`);
+    if (!el) return;
+    const st = getPraxisStore().praxis;
+    const rowSt = getRowStatus(activeTask, rowId);
+    const filled = isRowFilled(activeTask, rowId);
+
+    if (rowSt === "ok") {
+      el.className = "bs-transfer-badge checked-ok";
+      el.textContent = "📊 Tabelle: geprüft ✓";
+    } else if (rowSt === "err") {
+      el.className = "bs-transfer-badge checked-err";
+      el.textContent = "📊 Tabelle: Korrektur nötig";
+    } else if (filled) {
+      el.className = "bs-transfer-badge filled";
+      el.textContent = "📊 Tabelle: eingetragen";
+    } else if (activeTask === "a1" && rowId === "5" && st.nr5Mode === "neutral") {
+      el.className = "bs-transfer-badge neutral-info";
+      el.textContent = "📊 Tabelle: leer (erfolgsneutral)";
+    } else {
+      el.className = "bs-transfer-badge";
+      el.textContent = "📊 Tabelle: offen";
+    }
+  }
+
+  function updateLastCheckBtnLabel() {
+    const btn = document.getElementById("checkLastEntryBtn");
+    const targetId = lastEditedRowId || focusRowId;
+    if (!targetId) {
+      btn.textContent = "🎯 Letzte Eingabe prüfen";
+      btn.disabled = true;
+      btn.title = "Tippe zuerst einen Wert in eine Tabellenzeile ein oder wähle eine Zeile.";
+      return;
+    }
+    const task = getTask();
+    const row = task.rows.find(r => r.id === targetId);
+    btn.disabled = false;
+    const shortLabel = row ? (activeTask === "a1" ? `Fall ${row.id}` : row.konto.split(" ")[0]) : targetId;
+    const colHint = (lastEditedRowId === targetId && lastEditedColIdx !== null) ? ` · ${COL_NAMES[lastEditedColIdx]}` : "";
+    btn.textContent = `🎯 Letzte Eingabe prüfen (${shortLabel}${colHint})`;
+    btn.title = `Prüft nur die Zeile „${row ? row.konto : targetId}“ (ohne den Rest der Tabelle zu verraten).`;
+  }
+
+  function renderAll() {
+    const task = getTask();
+
+    document.querySelectorAll(".task-pill").forEach(b => {
+      b.classList.toggle("active", b.dataset.task === activeTask);
+    });
+
+    document.getElementById("overviewTitle").textContent = `📄 Aufgabenblatt-Übersicht: ${task.title}`;
+    const listHtml = task.overviewItems.map(it => `<li>${esc(it)}</li>`).join("");
+    const kalkHtml = task.overviewKalk.map(it => `<div>• <strong>${esc(it)}</strong></div>`).join("");
+    document.getElementById("overviewBody").innerHTML =
+      `<ol class="overview-list">${listHtml}</ol>` +
+      `<div class="overview-kalk"><strong>Zusatzangaben (kalkulatorische Kosten):</strong>${kalkHtml}</div>`;
+
+    renderBuchungssaetze();
+    updateLauncherAndFab();
+  }
+
+  function updateBSProgressBar() {
+    const task = getTask();
+    const s = getPraxisStore();
+    const sc = s.praxis.selfCheck[activeTask] || {};
+    const total = task.buchungssaetze.length;
+    const okCount = task.buchungssaetze.filter(b => sc[b.id] === "ok").length;
+    const retryCount = task.buchungssaetze.filter(b => sc[b.id] === "retry").length;
+    const pct = Math.round((okCount / total) * 100);
+    document.getElementById("bsProgressText").innerHTML =
+      `Buchungssätze (Selbstkontrolle): <strong>${okCount} / ${total}</strong> passen (${pct} %) · ` +
+      `<span style="color:var(--warn);">${retryCount} zum Wiederholen</span>`;
+    document.getElementById("bsProgressFill").style.width = pct + "%";
+  }
+
+  function checkAmountsMatch(userLines, expLines) {
+    const uAmts = userLines.map(x => parseDE(x.betrag)).filter(v => v > 0).sort((a, b) => a - b);
+    const eAmts = expLines.map(x => x.betrag).sort((a, b) => a - b);
+    if (uAmts.length !== eAmts.length) return false;
+    return uAmts.every((v, i) => eq(v, eAmts[i]));
+  }
+
+  function renderBSCard(bs) {
+    const st = getPraxisStore();
+    const inp = ensureBSInput(activeTask, bs.id);
+    const sc = (st.praxis.selfCheck[activeTask] || {})[bs.id] || null;
+    const revKey = `${activeTask}_${bs.id}`;
+    const isRev = !!revealedBS[revKey];
+
+    const sollSum = inp.soll.reduce((a, r) => a + parseDE(r.betrag), 0);
+    const habenSum = inp.haben.reduce((a, r) => a + parseDE(r.betrag), 0);
+    const isBalanced = sollSum > 0 && eq(sollSum, habenSum);
+
+    const card = document.createElement("div");
+    card.className = "bs-card" + (sc === "ok" ? " status-ok" : sc === "retry" ? " status-retry" : "");
+    card.id = `bsCard_${bs.id}`;
+
+    const groupBadge = bs.group === "kalk"
+      ? `<span class="badge badge-type">Kostenrechn. Korrektur (6980 an 6990)</span>`
+      : `<span class="badge badge-topic">FiBu-Buchungssatz</span>`;
+    const statusBadge = sc === "ok"
+      ? `<span class="badge" style="background:var(--success-dim);color:var(--success);border-color:var(--success);">✅ Selbstcheck: Passt</span>`
+      : sc === "retry"
+        ? `<span class="badge" style="background:var(--warn-dim);color:var(--warn);border-color:var(--warn);">⚠️ Nochmal üben</span>`
+        : `<span class="badge badge-meta">Offen</span>`;
+
+    const rowSt = getRowStatus(activeTask, bs.id);
+    const filled = isRowFilled(activeTask, bs.id);
+    let trClass = "bs-transfer-badge";
+    let trText = "📊 Tabelle: offen";
+    if (rowSt === "ok") {
+      trClass = "bs-transfer-badge checked-ok";
+      trText = "📊 Tabelle: geprüft ✓";
+    } else if (rowSt === "err") {
+      trClass = "bs-transfer-badge checked-err";
+      trText = "📊 Tabelle: Korrektur nötig";
+    } else if (filled) {
+      trClass = "bs-transfer-badge filled";
+      trText = "📊 Tabelle: eingetragen";
+    } else if (activeTask === "a1" && bs.id === "5" && st.praxis.nr5Mode === "neutral") {
+      trClass = "bs-transfer-badge neutral-info";
+      trText = "📊 Tabelle: leer (erfolgsneutral)";
+    }
+
+    const buildSideHtml = (sideName, sideKey, rows) => {
+      const linesHtml = rows.map((r, i) => `
+        <div class="bs-line">
+          <input type="text" placeholder="Kontoname (${sideName})..." value="${esc(r.konto)}"
+                 data-bs="${bs.id}" data-side="${sideKey}" data-idx="${i}" data-field="konto" />
+          <input type="text" inputmode="decimal" class="amt-input" placeholder="Betrag €" value="${esc(r.betrag)}"
+                 data-bs="${bs.id}" data-side="${sideKey}" data-idx="${i}" data-field="betrag" />
+          ${rows.length > 1
+            ? `<button type="button" class="btn-mini" data-del="${bs.id}" data-side="${sideKey}" data-idx="${i}" title="Zeile entfernen">×</button>`
+            : `<span style="width:26px;"></span>`}
+        </div>`).join("");
+      return `
+        <div class="bs-side">
+          <div class="bs-side-head">
+            <span>${sideName}</span>
+            <button type="button" class="btn-mini" data-add="${bs.id}" data-side="${sideKey}">+ ${sideName}-Zeile</button>
+          </div>
+          ${linesHtml}
+        </div>`;
+    };
+
+    let compareHtml = "";
+    if (isRev) {
+      const sollOk = checkAmountsMatch(inp.soll, bs.soll);
+      const habenOk = checkAmountsMatch(inp.haben, bs.haben);
+      const amtStatus = (sollOk && habenOk)
+        ? `<span class="badge" style="background:var(--success-dim);color:var(--success);border-color:var(--success);">💶 Beträge stimmen mit Musterlösung überein ✓</span>`
+        : `<span class="badge" style="background:var(--warn-dim);color:var(--warn);border-color:var(--warn);">💶 Beträge weichen ab – kurz gegenrechnen</span>`;
+
+      const fmtLines = arr => arr.map(r =>
+        `<div class="compare-row-line"><span>${esc(r.konto || "— (leer)")}</span><strong>${fmtDE(parseDE(r.betrag))}</strong></div>`
+      ).join("");
+      const fmtExp = arr => arr.map(r =>
+        `<div class="compare-row-line"><span>${esc(r.konto)}</span><strong>${fmtDE(r.betrag)}</strong></div>`
+      ).join("");
+
+      compareHtml = `
+        <div class="compare-panel">
+          <div class="compare-note">
+            <strong>Fairer Konten-Vergleich:</strong> Kontonamen werden bewusst <em>nicht</em> automatisch rot markiert, da Bezeichnungen je nach Kontenrahmen variieren (z. B. <em>Warenkosten</em> vs. <em>Wareneinsatz</em>). Vergleiche deine Eingabe mit unserer Musterlösung und bewerte unten selbst!
+          </div>
+          <div style="margin-bottom:10px;">${amtStatus}</div>
+          <div class="compare-cols">
+            <div class="compare-col">
+              <h4>Deine Eingabe</h4>
+              <div class="small-muted" style="font-weight:700;margin-bottom:3px;">SOLL:</div>
+              ${fmtLines(inp.soll)}
+              <div class="small-muted" style="font-weight:700;margin:8px 0 3px;">HABEN:</div>
+              ${fmtLines(inp.haben)}
+            </div>
+            <div class="compare-col" style="border-color:var(--accent);">
+              <h4>Musterlösung (Unsere Kontonamen)</h4>
+              <div class="small-muted" style="font-weight:700;margin-bottom:3px;">SOLL:</div>
+              ${fmtExp(bs.soll)}
+              <div class="small-muted" style="font-weight:700;margin:8px 0 3px;">HABEN:</div>
+              ${fmtExp(bs.haben)}
+            </div>
+          </div>
+          <div class="feedback-formula" style="margin-top:10px;">💡 <strong>Rechenweg / Hinweis:</strong> ${esc(bs.hint)}</div>
+          <div class="self-check-bar">
+            <span class="small-muted"><strong>Deine Selbstbewertung:</strong> Passt dein Kontoname inhaltlich?</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn" style="min-height:36px;padding:6px 12px;border-color:var(--success);color:var(--success);" data-mark="${bs.id}" data-val="ok">✅ Mein Konto passt</button>
+              <button type="button" class="btn" style="min-height:36px;padding:6px 12px;border-color:var(--warn);color:var(--warn);" data-mark="${bs.id}" data-val="retry">⚠️ Abweichung / nochmal üben</button>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    card.innerHTML = `
+      <div class="bs-header">
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+          <strong style="font-size:1rem;">${esc(bs.label)}</strong>
+          ${groupBadge}
+        </div>
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+          <span class="${trClass}" id="trBadge_${bs.id}">${trText}</span>
+          ${statusBadge}
+        </div>
+      </div>
+      <div class="bs-text">${esc(bs.text)}</div>
+      <div class="bs-grid">
+        ${buildSideHtml("Soll", "soll", inp.soll)}
+        ${buildSideHtml("Haben", "haben", inp.haben)}
+      </div>
+      <div class="bs-footer">
+        <span class="balance-pill ${sollSum === 0 && habenSum === 0 ? "" : (isBalanced ? "balanced" : "unbalanced")}" id="bal_${bs.id}">
+          ${sollSum === 0 && habenSum === 0
+            ? "Soll: 0,00 € · Haben: 0,00 €"
+            : isBalanced
+              ? `⚖️ Soll = Haben: ${fmtDE(sollSum)} ✓`
+              : `⚠️ Unausgeglichen · Soll: ${fmtDE(sollSum)} | Haben: ${fmtDE(habenSum)}`}
+        </span>
+        <div class="bs-footer-actions">
+          <button type="button" class="btn btn-primary" style="min-height:38px;padding:7px 14px;font-size:0.86rem;" data-open-et="${bs.id}">
+            📊 In Tabelle übertragen
+          </button>
+          <button type="button" class="btn" style="min-height:38px;padding:7px 14px;font-size:0.86rem;" data-toggle-rev="${bs.id}">
+            ${isRev ? "Vergleich ausblenden" : "🔍 Musterlösung"}
+          </button>
+        </div>
+      </div>
+      ${compareHtml}`;
+
+    return card;
+  }
+
+  function renderBuchungssaetze() {
+    const task = getTask();
+    const list = document.getElementById("bsList");
+    list.innerHTML = "";
+    task.buchungssaetze.forEach(bs => list.appendChild(renderBSCard(bs)));
+    updateBSProgressBar();
+  }
+
+  document.getElementById("bsList").addEventListener("input", e => {
+    const el = e.target;
+    if (!el.dataset || !el.dataset.bs) return;
+    const bsId = el.dataset.bs;
+    const side = el.dataset.side;
+    const i = Number(el.dataset.idx);
+    const field = el.dataset.field;
+    updateBSInput(activeTask, bsId, obj => {
+      obj[side][i][field] = el.value;
+    });
+    const inp = ensureBSInput(activeTask, bsId);
+    const sollSum = inp.soll.reduce((a, r) => a + parseDE(r.betrag), 0);
+    const habenSum = inp.haben.reduce((a, r) => a + parseDE(r.betrag), 0);
+    const isBalanced = sollSum > 0 && eq(sollSum, habenSum);
+    const pill = document.getElementById(`bal_${bsId}`);
+    if (pill) {
+      pill.className = "balance-pill " + (sollSum === 0 && habenSum === 0 ? "" : (isBalanced ? "balanced" : "unbalanced"));
+      pill.textContent = sollSum === 0 && habenSum === 0
+        ? "Soll: 0,00 € · Haben: 0,00 €"
+        : isBalanced
+          ? `⚖️ Soll = Haben: ${fmtDE(sollSum)} ✓`
+          : `⚠️ Unausgeglichen · Soll: ${fmtDE(sollSum)} | Haben: ${fmtDE(habenSum)}`;
+    }
+  });
+
+  document.getElementById("bsList").addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const task = getTask();
+    if (btn.dataset.openEt) {
+      openETModal(btn.dataset.openEt);
+    } else if (btn.dataset.add) {
+      const bsId = btn.dataset.add;
+      const side = btn.dataset.side;
+      updateBSInput(activeTask, bsId, obj => obj[side].push({ konto: "", betrag: "" }));
+      const bs = task.buchungssaetze.find(x => x.id === bsId);
+      document.getElementById(`bsCard_${bsId}`).replaceWith(renderBSCard(bs));
+    } else if (btn.dataset.del) {
+      const bsId = btn.dataset.del;
+      const side = btn.dataset.side;
+      const i = Number(btn.dataset.idx);
+      updateBSInput(activeTask, bsId, obj => {
+        if (obj[side].length > 1) obj[side].splice(i, 1);
+      });
+      const bs = task.buchungssaetze.find(x => x.id === bsId);
+      document.getElementById(`bsCard_${bsId}`).replaceWith(renderBSCard(bs));
+    } else if (btn.dataset.toggleRev) {
+      const bsId = btn.dataset.toggleRev;
+      const key = `${activeTask}_${bsId}`;
+      revealedBS[key] = !revealedBS[key];
+      const bs = task.buchungssaetze.find(x => x.id === bsId);
+      document.getElementById(`bsCard_${bsId}`).replaceWith(renderBSCard(bs));
+    } else if (btn.dataset.mark) {
+      const bsId = btn.dataset.mark;
+      const val = btn.dataset.val;
+      const s = getPraxisStore();
+      if (!s.praxis.selfCheck[activeTask]) s.praxis.selfCheck[activeTask] = {};
+      s.praxis.selfCheck[activeTask][bsId] = val;
+      saveStore(s);
+      const bs = task.buchungssaetze.find(x => x.id === bsId);
+      document.getElementById(`bsCard_${bsId}`).replaceWith(renderBSCard(bs));
+      updateBSProgressBar();
+    }
+  });
+
+  document.getElementById("revealAllBSBtn").onclick = () => {
+    const task = getTask();
+    task.buchungssaetze.forEach(bs => { revealedBS[`${activeTask}_${bs.id}`] = true; });
+    renderBuchungssaetze();
+  };
+  document.getElementById("hideAllBSBtn").onclick = () => {
+    const task = getTask();
+    task.buchungssaetze.forEach(bs => { revealedBS[`${activeTask}_${bs.id}`] = false; });
+    renderBuchungssaetze();
+  };
+  document.getElementById("clearBSBtn").onclick = () => {
+    if (!confirm("Alle eigenen Buchungssatz-Eingaben dieser Aufgabe leeren?")) return;
+    const s = getPraxisStore();
+    s.praxis.bsInputs[activeTask] = {};
+    s.praxis.selfCheck[activeTask] = {};
+    saveStore(s);
+    const task = getTask();
+    task.buchungssaetze.forEach(bs => { revealedBS[`${activeTask}_${bs.id}`] = false; });
+    renderBuchungssaetze();
+  };
+
+  // ===========================================================================
+  // POP-UP ERGEBNISTABELLE + DIREKTE EINZELZEILEN-PRÜFUNG
+  // ===========================================================================
+  function hideSingleFeedback() {
+    const box = document.getElementById("singleRowFeedback");
+    box.classList.add("hidden");
+    box.classList.remove("fb-ok", "fb-partial", "fb-err");
+  }
+
+  function renderContextStrip() {
+    const strip = document.getElementById("etContextStrip");
+    const focusToggleBtn = document.getElementById("toggleFocusRowBtn");
+    const task = getTask();
+
+    if (!focusRowId) {
+      strip.classList.add("hidden");
+      focusToggleBtn.classList.add("hidden");
+      onlyActiveRow = false;
+      updateLastCheckBtnLabel();
+      return;
+    }
+
+    const bsIdx = task.buchungssaetze.findIndex(b => b.id === focusRowId);
+    const bs = task.buchungssaetze[bsIdx];
+    if (!bs) {
+      strip.classList.add("hidden");
+      focusToggleBtn.classList.add("hidden");
+      updateLastCheckBtnLabel();
+      return;
+    }
+
+    strip.classList.remove("hidden");
+    focusToggleBtn.classList.remove("hidden");
+    focusToggleBtn.textContent = onlyActiveRow ? "📋 Alle Zeilen zeigen" : "🔎 Nur diesen Fall zeigen";
+
+    const inp = ensureBSInput(activeTask, bs.id);
+    const sollFilled = inp.soll.filter(r => r.konto.trim() || parseDE(r.betrag) > 0);
+    const habenFilled = inp.haben.filter(r => r.konto.trim() || parseDE(r.betrag) > 0);
+
+    let typedHtml = "";
+    if (sollFilled.length === 0 && habenFilled.length === 0) {
+      typedHtml = `<span class="small-muted">ℹ️ Für <strong>${esc(bs.label)}</strong> hast du im Buchungssatz noch nichts eingetippt — du kannst die Beträge trotzdem direkt unten in die markierte Zeile eintragen.</span>`;
+    } else {
+      const sChips = sollFilled.map(r => `<span class="typed-chip"><strong>Soll:</strong> ${esc(r.konto || "Konto")} · <strong>${fmtDE(parseDE(r.betrag))}</strong></span>`).join("");
+      const hChips = habenFilled.map(r => `<span class="typed-chip"><strong>Haben:</strong> ${esc(r.konto || "Konto")} · <strong>${fmtDE(parseDE(r.betrag))}</strong></span>`).join("");
+      typedHtml = `${sChips}<span class="small-muted" style="font-weight:800;">an</span>${hChips}`;
+    }
+
+    document.getElementById("etContextLabel").textContent = `Übertrag für ${bs.label} (${bsIdx + 1} / ${task.buchungssaetze.length})`;
+    document.getElementById("etContextText").textContent = bs.text;
+    document.getElementById("etTypedPreview").innerHTML = typedHtml;
+    document.getElementById("prevCaseBtn").disabled = bsIdx <= 0;
+    document.getElementById("nextCaseBtn").disabled = bsIdx >= task.buchungssaetze.length - 1;
+    updateLastCheckBtnLabel();
+  }
+
+  function applyRowFocusVisuals(shouldScrollAndFocus) {
+    const task = getTask();
+    task.rows.forEach(row => {
+      const tr = document.getElementById(`etRow_${row.id}`);
+      if (!tr) return;
+      const isAct = focusRowId && row.id === focusRowId;
+      tr.classList.toggle("et-row-active", !!isAct);
+      tr.classList.toggle("et-row-hidden", !!(focusRowId && onlyActiveRow && !isAct));
+    });
+
+    if (shouldScrollAndFocus && focusRowId) {
+      const tr = document.getElementById(`etRow_${focusRowId}`);
+      if (tr) {
+        setTimeout(() => {
+          tr.scrollIntoView({ behavior: "smooth", block: "center" });
+          const firstInp = tr.querySelector("input.et-cell");
+          if (firstInp && window.innerWidth > 768) firstInp.focus();
+        }, 120);
+      }
+    }
+  }
+
+  function renderErgebnistabelle(shouldScroll) {
+    const task = getTask();
+    const mat = getETMatrix(activeTask);
+    const st = getPraxisStore().praxis;
+
+    document.getElementById("etModalTitle").textContent = `📊 Ergebnistabelle — ${activeTask === "a1" ? "Aufgabe I (Jahresabschluss)" : "Aufgabe II (Monatsabschluss)"}`;
+
+    const nr5Wrap = document.getElementById("nr5ToggleWrap");
+    if (activeTask === "a1") {
+      nr5Wrap.classList.remove("hidden");
+      document.getElementById("nr5ModeSelect").value = st.nr5Mode || "neutral";
+    } else {
+      nr5Wrap.classList.add("hidden");
+    }
+
+    const tbody = document.getElementById("etBody");
+    tbody.innerHTML = "";
+    task.rows.forEach(row => {
+      const vals = mat[row.id] || ["", "", "", "", "", "", "", ""];
+      const rowSt = getRowStatus(activeTask, row.id);
+      const btnCls = rowSt === "ok" ? " row-verified-ok" : rowSt === "err" ? " row-verified-err" : "";
+      const btnLbl = rowSt === "ok" ? "✓ OK" : rowSt === "err" ? "✕ Prüfen" : "🔍 Prüfen";
+
+      const tr = document.createElement("tr");
+      tr.id = `etRow_${row.id}`;
+      let cells = `<td class="sticky-col">
+        <div class="sticky-row-inner">
+          <span>${esc(row.konto)}</span>
+          <button type="button" class="row-check-btn${btnCls}" id="rowChkBtn_${row.id}" data-check-row="${row.id}" title="Nur diese eine Zeile sofort prüfen">${btnLbl}</button>
+        </div>
+      </td>`;
+      for (let c = 0; c < 8; c++) {
+        cells += `<td id="etCell_${row.id}_${c}">
+          <input type="text" inputmode="decimal" class="et-cell" placeholder="0"
+                 value="${esc(vals[c] || "")}" data-row="${row.id}" data-col="${c}" />
+          <span class="cell-soll-hint hidden" id="etHint_${row.id}_${c}"></span>
+        </td>`;
+      }
+      tr.innerHTML = cells;
+      tbody.appendChild(tr);
+    });
+
+    document.getElementById("etReport").classList.add("hidden");
+    hideSingleFeedback();
+    renderContextStrip();
+    applyRowFocusVisuals(!!shouldScroll);
+    recalcLiveSums();
+    updateLastCheckBtnLabel();
+  }
+
+  function openETModal(rowId = null) {
+    focusRowId = rowId;
+    if (rowId) {
+      lastEditedRowId = rowId;
+      lastEditedColIdx = null;
+    } else {
+      onlyActiveRow = false;
+    }
+    modalOpen = true;
+    renderErgebnistabelle(true);
+    const backdrop = document.getElementById("etModalBackdrop");
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeETModal() {
+    modalOpen = false;
+    const backdrop = document.getElementById("etModalBackdrop");
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    updateLauncherAndFab();
+  }
+
+  function recalcLiveSums() {
+    const task = getTask();
+    const mat = getETMatrix(activeTask);
+    const sums = [0, 0, 0, 0, 0, 0, 0, 0];
+    task.rows.forEach(row => {
+      const vals = mat[row.id] || [];
+      for (let c = 0; c < 8; c++) sums[c] += parseDE(vals[c]);
+    });
+    for (let c = 0; c < 8; c++) {
+      document.getElementById(`sumCol_${c}`).textContent = fmtShort(sums[c]);
+    }
+    const ge = Math.round((sums[1] - sums[0]) * 100) / 100;
+    const ne = Math.round((sums[3] - sums[2]) * 100) / 100;
+    const kk = Math.round((sums[5] - sums[4]) * 100) / 100;
+    const be = Math.round((sums[7] - sums[6]) * 100) / 100;
+    const probe = Math.round((ne + kk + be) * 100) / 100;
+
+    const fmtS = v => (v > 0 ? "+ " : v < 0 ? "– " : "") + fmtDE(Math.abs(v));
+    document.getElementById("salGE").textContent = `GE: ${fmtS(ge)}`;
+    document.getElementById("salNE").textContent = `NE: ${fmtS(ne)}`;
+    document.getElementById("salKK").textContent = `KK: ${fmtS(kk)}`;
+    document.getElementById("salBE").textContent = `BE: ${fmtS(be)}`;
+
+    const pEl = document.getElementById("liveProbeBanner");
+    const ok = eq(probe, ge);
+    pEl.innerHTML = `<strong>Kontrollgleichung (Pflicht-Probe):</strong> NE (${fmtS(ne)}) + KK (${fmtS(kk)}) + BE (${fmtS(be)}) = <strong>${fmtS(probe)}</strong> ` +
+      (ok
+        ? `<span style="color:var(--success);font-weight:800;">= GE (${fmtS(ge)}) ✓</span>`
+        : `<span style="color:var(--danger);font-weight:800;">≠ GE (${fmtS(ge)}) — Abweichung: ${fmtDE(Math.abs(probe - ge))}</span>`);
+  }
+
+  // Track edits + clear old marks on edited row
+  document.getElementById("etBody").addEventListener("input", e => {
+    const el = e.target;
+    if (!el.classList.contains("et-cell")) return;
+    const rId = el.dataset.row;
+    const cIdx = Number(el.dataset.col);
+    lastEditedRowId = rId;
+    lastEditedColIdx = cIdx;
+
+    setETCell(activeTask, rId, cIdx, el.value);
+    const td = document.getElementById(`etCell_${rId}_${cIdx}`);
+    if (td) td.classList.remove("cell-ok", "cell-err");
+    const hint = document.getElementById(`etHint_${rId}_${cIdx}`);
+    if (hint) hint.classList.add("hidden");
+
+    const rBtn = document.getElementById(`rowChkBtn_${rId}`);
+    if (rBtn) {
+      rBtn.classList.remove("row-verified-ok", "row-verified-err");
+      rBtn.textContent = "🔍 Prüfen";
+    }
+
+    recalcLiveSums();
+    updateCardTransferBadge(rId);
+    updateLauncherAndFab();
+    updateLastCheckBtnLabel();
+  });
+
+  // Also track focus on a cell so clicking into any row updates the quick-check button
+  document.getElementById("etBody").addEventListener("focusin", e => {
+    const el = e.target;
+    if (!el.classList.contains("et-cell")) return;
+    lastEditedRowId = el.dataset.row;
+    lastEditedColIdx = Number(el.dataset.col);
+    updateLastCheckBtnLabel();
+  });
+
+  // Pressing Enter inside any Ergebnistabelle cell immediately checks that single row!
+  document.getElementById("etBody").addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.classList.contains("et-cell")) {
+      e.preventDefault();
+      checkSingleRow(e.target.dataset.row, Number(e.target.dataset.col), false);
+    }
+  });
+
+  // Delegated click on per-row "🔍 Prüfen" button
+  document.getElementById("etBody").addEventListener("click", e => {
+    const btn = e.target.closest("button[data-check-row]");
+    if (!btn) return;
+    const rId = btn.dataset.checkRow;
+    const colToHighlight = (lastEditedRowId === rId) ? lastEditedColIdx : null;
+    lastEditedRowId = rId;
+    updateLastCheckBtnLabel();
+    checkSingleRow(rId, colToHighlight, false);
+  });
+
+  document.getElementById("nr5ModeSelect").onchange = e => {
+    const s = getPraxisStore();
+    s.praxis.nr5Mode = e.target.value;
+    saveStore(s);
+    document.getElementById("etReport").classList.add("hidden");
+    hideSingleFeedback();
+    updateCardTransferBadge("5");
+  };
+
+  document.getElementById("toggleFocusRowBtn").onclick = () => {
+    onlyActiveRow = !onlyActiveRow;
+    renderContextStrip();
+    applyRowFocusVisuals(true);
+  };
+
+  document.getElementById("prevCaseBtn").onclick = () => {
+    const task = getTask();
+    const idx = task.buchungssaetze.findIndex(b => b.id === focusRowId);
+    if (idx > 0) {
+      focusRowId = task.buchungssaetze[idx - 1].id;
+      lastEditedRowId = focusRowId;
+      lastEditedColIdx = null;
+      hideSingleFeedback();
+      renderContextStrip();
+      applyRowFocusVisuals(true);
+    }
+  };
+  document.getElementById("nextCaseBtn").onclick = () => {
+    const task = getTask();
+    const idx = task.buchungssaetze.findIndex(b => b.id === focusRowId);
+    if (idx >= 0 && idx < task.buchungssaetze.length - 1) {
+      focusRowId = task.buchungssaetze[idx + 1].id;
+      lastEditedRowId = focusRowId;
+      lastEditedColIdx = null;
+      hideSingleFeedback();
+      renderContextStrip();
+      applyRowFocusVisuals(true);
+    }
+  };
+
+  function describeEntry(vec) {
+    const parts = [];
+    for (let c = 0; c < 8; c++) {
+      if (Math.abs(vec[c]) > 0.005) parts.push(`${COL_NAMES[c]}: ${fmtDE(vec[c])}`);
+    }
+    return parts.length ? parts.join(" · ") : "— (Zeile komplett leer)";
+  }
+
+  function diagnoseRowViolation(row, uVec, eVec) {
+    const uNonZero = uVec.map((v, i) => ({ v, i })).filter(x => Math.abs(x.v) > 0.005);
+    const eNonZero = eVec.map((v, i) => ({ v, i })).filter(x => Math.abs(x.v) > 0.005);
+
+    if (row.traps && row.traps.length > 0) {
+      for (const x of uNonZero) {
+        for (const trap of row.traps) {
+          if (eq(x.v, trap)) {
+            if (row.id === "14" && activeTask === "a1") {
+              return {
+                badge: "Regel 1: Bestandskonten-Verbot",
+                detail: `Du hast ${fmtDE(x.v)} bei „${COL_NAMES[x.i]}“ eingetragen — das ist der Verkaufspreis bzw. Buchwert (Bestandskonto Bank/Grundstück), kein Erfolg! In die Ergebnistabelle darf nur der Buchverlust von 34.900,00 € (GE Aufwand & NE Aufwand).`
+              };
+            }
+            if (row.id === "15" && activeTask === "a2" && eq(trap, 3500)) {
+              return {
+                badge: "Regel 7: Lohnnebenkosten (+40 % LNK) vergessen!",
+                detail: `Du hast nur das nackte Grundgehalt (3.500,00 €) eingetragen. Laut Aufgabenstellung kommen zwingend 40 % LNK dazu: 3.500 € × 1,40 = 4.900,00 € (in KK Ertrag & BE Kosten)!`
+              };
+            }
+            if ((row.id === "2" || row.id === "3" || row.id === "13") && activeTask === "a1") {
+              return {
+                badge: "Regel 1: Netto-Prinzip (USt/VSt raus!)",
+                detail: `Du hast einen Brutto- oder Steuerbetrag (${fmtDE(x.v)}) eingetragen. Umsatz- und Vorsteuer sind erfolgsneutrale Bestandskonten — in die Ergebnistabelle kommt immer nur der reine Nettobetrag!`
+              };
+            }
+            return { badge: row.ruleTitle, detail: row.ruleText };
+          }
+        }
+      }
+    }
+
+    // Wrong side (Aufwand vs. Ertrag swap within same block)
+    const expAufwSide = eNonZero.some(e => e.i % 2 === 0);
+    const expErtrSide = eNonZero.some(e => e.i % 2 === 1);
+    const usrWrongSide = uNonZero.find(u => {
+      if (eVec[u.i] > 0) return false;
+      const partnerCol = (u.i % 2 === 0) ? u.i + 1 : u.i - 1;
+      return eVec[partnerCol] > 0;
+    });
+    if (usrWrongSide) {
+      const partnerCol = (usrWrongSide.i % 2 === 0) ? usrWrongSide.i + 1 : usrWrongSide.i - 1;
+      return {
+        badge: "Aufwand/Ertrag bzw. Kosten/Leistungen vertauscht!",
+        detail: `Du hast ${fmtDE(usrWrongSide.v)} in „${COL_NAMES[usrWrongSide.i]}“ eingetragen — das ist genau die falsche Seite desselben Blocks! Richtig gehört es auf die Gegenseite „${COL_NAMES[partnerCol]}“. ${row.ruleText}`
+      };
+    }
+
+    if (row.kind === "kalk_kosten" && (uVec[0] > 0 || uVec[1] > 0)) {
+      return {
+        badge: "Regel 5: Zusatz-/Kalk. Kosten – GuV (GE) bleibt unberührt!",
+        detail: `Kalkulatorische Kosten dürfen NIEMALS in die Spalten des Gesamtergebnisses (GE) eingetragen werden, sonst verfälschst du den steuerlichen Gewinn! Sie gehören ausschließlich in KK Ertrag und BE Kosten.`
+      };
+    }
+
+    if (row.kind === "kk_ersatz" && (uVec[6] > 0 || uVec[7] > 0)) {
+      return { badge: "Regel 4: Anderskosten – Keine Doppelzählung im BE!", detail: row.ruleText };
+    }
+
+    if ((row.kind === "ne_aufw" || row.kind === "ne_ertr") && (uVec[6] > 0 || uVec[7] > 0)) {
+      const wrongBe = uNonZero.find(u => u.i === 6 || u.i === 7);
+      return {
+        badge: "Regel 3: Sachliche Abgrenzung (1 von 3 reicht fürs NE!)",
+        detail: `Du hast ${fmtDE(wrongBe.v)} in „${COL_NAMES[wrongBe.i]}“ (Betriebsergebnis) eingetragen — falsche Abgrenzung! Da dieser Vorgang betriebsfremd, periodenfremd oder außerordentlich ist, gehört er ins Neutrale Ergebnis (NE).`
+      };
+    }
+
+    if ((row.kind === "be_kost" || row.kind === "be_leist") && (uVec[2] > 0 || uVec[3] > 0 || uVec[4] > 0 || uVec[5] > 0)) {
+      const wrongCol = uNonZero.find(u => u.i >= 2 && u.i <= 5);
+      return {
+        badge: "Regel 2: Grundkosten / Kerngeschäft (1:1 von GE nach BE)",
+        detail: `Du hast ${fmtDE(wrongCol.v)} bei „${COL_NAMES[wrongCol.i]}“ eingetragen — falsches Konto/falsche Spalte! ${row.ruleText}`
+      };
+    }
+
+    if (uNonZero.length === 1 && eNonZero.length === 2) {
+      const enteredIsRight = eNonZero.some(e => e.i === uNonZero[0].i && eq(uNonZero[0].v, e.v));
+      const missingCol = eNonZero.find(e => !eq(uVec[e.i], e.v));
+      if (enteredIsRight && missingCol) {
+        return {
+          badge: "Teilweise richtig — Übertrag in zweite Spalte fehlt!",
+          detail: `Deine Eingabe bei „${COL_NAMES[uNonZero[0].i]}“ (${fmtDE(uNonZero[0].v)}) ist schon exakt richtig! Dir fehlt nur noch der zugehörige Übertrag in „${COL_NAMES[missingCol.i]}“.`
+        };
+      }
+      if (missingCol) {
+        return {
+          badge: "Regel 6: Übertrag in Zielspalte fehlt!",
+          detail: `Du hast nur eine Spalte ausgefüllt, und es fehlt noch der Übertrag in die zweite Zielspalte. ${row.ruleText}`
+        };
+      }
+    }
+
+    if (uNonZero.length === 0 && eNonZero.length > 0) {
+      return { badge: "Zeile ist noch leer", detail: row.ruleText };
+    }
+
+    return { badge: row.ruleTitle, detail: row.ruleText };
+  }
+
+  // ===== SINGLE-ROW INSTANT CHECK (without spoiling the rest of the table!) =====
+  function checkSingleRow(rowId, highlightColIdx, revealSollNow) {
+    const task = getTask();
+    const row = task.rows.find(r => r.id === rowId);
+    if (!row) return;
+
+    const mat = getETMatrix(activeTask);
+    const eVec = getExpectedRow(row);
+    const raw = mat[row.id] || ["", "", "", "", "", "", "", ""];
+    const uVec = raw.map(v => parseDE(v));
+
+    let rowOk = true;
+    const cellChecks = []; // per user-filled cell status
+
+    for (let c = 0; c < 8; c++) {
+      const td = document.getElementById(`etCell_${row.id}_${c}`);
+      const hint = document.getElementById(`etHint_${row.id}_${c}`);
+      td.classList.remove("cell-ok", "cell-err");
+      hint.classList.add("hidden");
+
+      const matches = eq(uVec[c], eVec[c]);
+      if (matches) {
+        if (eVec[c] > 0) td.classList.add("cell-ok");
+      } else {
+        rowOk = false;
+        // Highlight ONLY cells where user typed something wrong OR if revealSollNow is true
+        if (uVec[c] > 0) {
+          td.classList.add("cell-err");
+          if (revealSollNow) {
+            hint.textContent = eVec[c] > 0 ? `Soll: ${fmtShort(eVec[c])}` : `Soll: leer`;
+            hint.classList.remove("hidden");
+          }
+        } else if (revealSollNow && eVec[c] > 0) {
+          td.classList.add("cell-err");
+          hint.textContent = `Soll: ${fmtShort(eVec[c])}`;
+          hint.classList.remove("hidden");
+        }
+      }
+
+      if (Math.abs(uVec[c]) > 0.005) {
+        cellChecks.push({ col: c, val: uVec[c], ok: matches, expectedHere: eVec[c] });
+      }
+    }
+
+    setRowStatus(activeTask, row.id, rowOk ? "ok" : "err");
+    updateCardTransferBadge(row.id);
+
+    const rBtn = document.getElementById(`rowChkBtn_${row.id}`);
+    if (rBtn) {
+      rBtn.classList.remove("row-verified-ok", "row-verified-err");
+      rBtn.classList.add(rowOk ? "row-verified-ok" : "row-verified-err");
+      rBtn.textContent = rowOk ? "✓ OK" : "✕ Korrektur";
+    }
+
+    const box = document.getElementById("singleRowFeedback");
+    box.classList.remove("hidden", "fb-ok", "fb-partial", "fb-err");
+
+    // Specific feedback on the EXACT column the user last typed in (if applicable)
+    let focusColSentence = "";
+    if (highlightColIdx !== null && highlightColIdx !== undefined && highlightColIdx >= 0 && highlightColIdx < 8) {
+      const uVal = uVec[highlightColIdx];
+      const eVal = eVec[highlightColIdx];
+      const colName = COL_NAMES[highlightColIdx];
+      if (Math.abs(uVal) > 0.005) {
+        if (eq(uVal, eVal)) {
+          focusColSentence = `🎯 Deine Eingabe in <strong>„${colName}“ (${fmtDE(uVal)})</strong> ist <strong style="color:var(--success);">genau richtig!</strong>`;
+        } else if (eVal > 0) {
+          focusColSentence = `🎯 Deine Spalte <strong>„${colName}“</strong> ist zwar die richtige Spalte, aber der Betrag (${fmtDE(uVal)}) stimmt noch nicht!`;
+        } else {
+          focusColSentence = `🎯 Deine Eingabe in <strong>„${colName}“ (${fmtDE(uVal)})</strong> liegt in der <strong style="color:var(--danger);">falschen Spalte!</strong> (Hier gehört nichts hin.)`;
+        }
+      }
+    }
+
+    if (rowOk) {
+      box.classList.add("fb-ok");
+      const summary = describeEntry(eVec);
+      box.innerHTML = `
+        <div class="single-fb-head">
+          <strong style="color:var(--success);font-size:0.95rem;">✅ Einzelprüfung bestanden: ${esc(row.konto)}</strong>
+          <button type="button" class="btn-mini" id="closeSingleFbBtn">✕</button>
+        </div>
+        ${focusColSentence ? `<div style="margin-bottom:4px;">${focusColSentence}</div>` : ""}
+        <div>Die gesamte Zeile sitzt auf den Cent genau: <strong>${esc(summary)}</strong></div>`;
+    } else {
+      const diag = diagnoseRowViolation(row, uVec, eVec);
+      const anyRightEntered = cellChecks.some(x => x.ok);
+      const allEnteredRight = cellChecks.length > 0 && cellChecks.every(x => x.ok);
+      box.classList.add(allEnteredRight ? "fb-partial" : "fb-err");
+
+      const chipsHtml = cellChecks.length
+        ? `<div class="single-fb-chips">${cellChecks.map(ch =>
+            `<span class="fb-cell-chip ${ch.ok ? "ok" : "err"}">${ch.ok ? "✅" : "❌"} ${esc(COL_NAMES[ch.col])}: ${fmtDE(ch.val)}</span>`
+          ).join("")}</div>`
+        : `<div class="single-fb-chips"><span class="fb-cell-chip err">⚠️ In dieser Zeile steht noch kein Wert</span></div>`;
+
+      const sollSection = revealSollNow
+        ? `<div class="fb-soll-reveal">
+            <strong>Berichtigung (Soll) für ${esc(row.konto)}:</strong><br/>
+            <strong style="color:var(--success);">${esc(describeEntry(eVec))}</strong>
+            <div style="margin-top:6px;"><strong>Regel-Erklärung:</strong> ${esc(row.ruleText)}</div>
+          </div>`
+        : `<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:9px;">
+            <button type="button" class="btn-mini" style="border-color:var(--accent);color:var(--accent);" id="revealSingleSollBtn">👁️ Exakte Soll-Spalten für diese Zeile anzeigen</button>
+            <span class="small-muted">Oder korrigiere die Zeile direkt unten und drücke erneut „Prüfen“ / Enter!</span>
+          </div>`;
+
+      box.innerHTML = `
+        <div class="single-fb-head">
+          <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
+            <strong style="font-size:0.95rem;">${allEnteredRight ? "⚠️ Fast fertig" : "❌ Korrektur nötig"}: ${esc(row.konto)}</strong>
+            <span class="badge badge-hardcore">${esc(diag.badge)}</span>
+          </div>
+          <button type="button" class="btn-mini" id="closeSingleFbBtn">✕</button>
+        </div>
+        ${focusColSentence ? `<div style="margin-bottom:5px;">${focusColSentence}</div>` : ""}
+        ${chipsHtml}
+        <div><strong>Hinweis:</strong> ${esc(diag.detail)}</div>
+        ${sollSection}`;
+
+      const revBtn = document.getElementById("revealSingleSollBtn");
+      if (revBtn) {
+        revBtn.onclick = () => checkSingleRow(row.id, highlightColIdx, true);
+      }
+    }
+
+    const closeBtn = document.getElementById("closeSingleFbBtn");
+    if (closeBtn) closeBtn.onclick = hideSingleFeedback;
+
+    // Scroll modal body gently to top so feedback banner is immediately visible
+    const bodyEl = document.getElementById("etModalBody");
+    if (bodyEl) bodyEl.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("checkLastEntryBtn").onclick = () => {
+    const targetId = lastEditedRowId || focusRowId;
+    if (!targetId) {
+      alert("Tippe erst einen Wert in eine Zeile der Ergebnistabelle ein (oder klicke auf '🔍 Prüfen' direkt in einer Zeile).");
+      return;
+    }
+    const colIdx = (lastEditedRowId === targetId) ? lastEditedColIdx : null;
+    checkSingleRow(targetId, colIdx, false);
+  };
+
+  document.getElementById("checkFocusRowBtn").onclick = () => {
+    if (!focusRowId) return;
+    const colIdx = (lastEditedRowId === focusRowId) ? lastEditedColIdx : null;
+    checkSingleRow(focusRowId, colIdx, false);
+  };
+
+  // ===== FULL TABLE CHECK AT THE END =====
+  document.getElementById("checkETBtn").onclick = () => {
+    hideSingleFeedback();
+    if (onlyActiveRow) {
+      onlyActiveRow = false;
+      renderContextStrip();
+      applyRowFocusVisuals(false);
+    }
+
+    const task = getTask();
+    const mat = getETMatrix(activeTask);
+    let okRows = 0;
+    const errors = [];
+    const expSums = [0, 0, 0, 0, 0, 0, 0, 0];
+    const usrSums = [0, 0, 0, 0, 0, 0, 0, 0];
+
+    task.rows.forEach(row => {
+      const eVec = getExpectedRow(row);
+      const raw = mat[row.id] || ["", "", "", "", "", "", "", ""];
+      const uVec = raw.map(v => parseDE(v));
+      let rowOk = true;
+
+      for (let c = 0; c < 8; c++) {
+        expSums[c] += eVec[c];
+        usrSums[c] += uVec[c];
+        const td = document.getElementById(`etCell_${row.id}_${c}`);
+        const hint = document.getElementById(`etHint_${row.id}_${c}`);
+        td.classList.remove("cell-ok", "cell-err");
+        hint.classList.add("hidden");
+
+        if (eq(uVec[c], eVec[c])) {
+          if (eVec[c] > 0) td.classList.add("cell-ok");
+        } else {
+          rowOk = false;
+          td.classList.add("cell-err");
+          hint.textContent = eVec[c] > 0 ? `Soll: ${fmtShort(eVec[c])}` : `Soll: leer`;
+          hint.classList.remove("hidden");
+        }
+      }
+
+      setRowStatus(activeTask, row.id, rowOk ? "ok" : "err");
+      updateCardTransferBadge(row.id);
+      const rBtn = document.getElementById(`rowChkBtn_${row.id}`);
+      if (rBtn) {
+        rBtn.classList.remove("row-verified-ok", "row-verified-err");
+        rBtn.classList.add(rowOk ? "row-verified-ok" : "row-verified-err");
+        rBtn.textContent = rowOk ? "✓ OK" : "✕ Korrektur";
+      }
+
+      if (rowOk) {
+        okRows++;
+      } else {
+        const diag = diagnoseRowViolation(row, uVec, eVec);
+        errors.push({
+          konto: row.konto,
+          userDesc: describeEntry(uVec),
+          expDesc: describeEntry(eVec),
+          badge: diag.badge,
+          detail: diag.detail
+        });
+      }
+    });
+
+    const totalRows = task.rows.length;
+    const s = getPraxisStore();
+    s.praxis.etScore[activeTask] = `${okRows}/${totalRows} Zeilen ✓`;
+    saveStore(s);
+    updateLauncherAndFab();
+
+    const calcSal = arr => [
+      Math.round((arr[1] - arr[0]) * 100) / 100,
+      Math.round((arr[3] - arr[2]) * 100) / 100,
+      Math.round((arr[5] - arr[4]) * 100) / 100,
+      Math.round((arr[7] - arr[6]) * 100) / 100
+    ];
+    const [uGE, uNE, uKK, uBE] = calcSal(usrSums);
+    const [eGE, eNE, eKK, eBE] = calcSal(expSums);
+    const fmtS = v => (v > 0 ? "+ " : v < 0 ? "– " : "") + fmtDE(Math.abs(v));
+
+    const rep = document.getElementById("etReport");
+    rep.classList.remove("hidden", "all-ok");
+    if (errors.length === 0) {
+      rep.classList.add("all-ok");
+      rep.innerHTML = `
+        <h3 style="margin:0 0 6px;color:var(--success);">🎉 Perfekt! Alle ${totalRows} / ${totalRows} Zeilen 100 % fehlerfrei!</h3>
+        <p style="margin:0 0 10px;">Sowohl die sachliche Abgrenzung (NE) als auch alle kostenrechnerischen Korrekturen (KK) und das Betriebsergebnis (BE) sitzen auf den Cent genau.</p>
+        <div class="feedback-formula">
+          GE: <strong>${fmtS(eGE)}</strong> · NE: <strong>${fmtS(eNE)}</strong> · KK: <strong>${fmtS(eKK)}</strong> · BE: <strong>${fmtS(eBE)}</strong><br/>
+          Kontrollprobe: NE (${fmtS(eNE)}) + KK (${fmtS(eKK)}) + BE (${fmtS(eBE)}) = <strong>${fmtS(eGE)}</strong> = GE ✓
+        </div>`;
+    } else {
+      const errHtml = errors.map(er => `
+        <div class="rule-err-item">
+          <div class="rule-err-head">
+            <strong>${esc(er.konto)}</strong>
+            <span class="badge badge-hardcore">${esc(er.badge)}</span>
+          </div>
+          <div class="rule-err-diff">
+            <div class="diff-box"><span class="small-muted">Dein Eintrag:</span><br/><strong style="color:var(--danger);">${esc(er.userDesc)}</strong></div>
+            <div class="diff-box"><span class="small-muted">Berichtigung (Soll):</span><br/><strong style="color:var(--success);">${esc(er.expDesc)}</strong></div>
+          </div>
+          <div style="font-size:0.87rem;"><strong>Erklärung:</strong> ${esc(er.detail)}</div>
+        </div>`).join("");
+
+      rep.innerHTML = `
+        <h3 style="margin:0 0 6px;">📋 Gesamt-Berichtigung &amp; Regel-Auswertung: ${okRows} / ${totalRows} Zeilen fehlerfrei (${errors.length} Korrektur${errors.length === 1 ? "" : "en"})</h3>
+        <div class="hero-stats" style="margin:10px 0 12px;">
+          <div class="stat-box">
+            <div class="stat-label">GE (Ist vs. Soll)</div>
+            <div style="font-size:0.9rem;font-weight:800;color:${eq(uGE, eGE) ? 'var(--success)' : 'var(--danger)'};">${fmtS(uGE)}</div>
+            <div class="small-muted">Soll: ${fmtS(eGE)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">NE (Ist vs. Soll)</div>
+            <div style="font-size:0.9rem;font-weight:800;color:${eq(uNE, eNE) ? 'var(--success)' : 'var(--danger)'};">${fmtS(uNE)}</div>
+            <div class="small-muted">Soll: ${fmtS(eNE)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">KK (Ist vs. Soll)</div>
+            <div style="font-size:0.9rem;font-weight:800;color:${eq(uKK, eKK) ? 'var(--success)' : 'var(--danger)'};">${fmtS(uKK)}</div>
+            <div class="small-muted">Soll: ${fmtS(eKK)}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">BE (Ist vs. Soll)</div>
+            <div style="font-size:0.9rem;font-weight:800;color:${eq(uBE, eBE) ? 'var(--success)' : 'var(--danger)'};">${fmtS(uBE)}</div>
+            <div class="small-muted">Soll: ${fmtS(eBE)}</div>
+          </div>
+        </div>
+        ${errHtml}`;
+    }
+    rep.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  document.getElementById("fillSolutionETBtn").onclick = () => {
+    if (!confirm("Soll die komplette Musterlösung in die Tabelle eingetragen werden?")) return;
+    const task = getTask();
+    const s = getPraxisStore();
+    s.praxis.etInputs[activeTask] = {};
+    s.praxis.etRowStatus[activeTask] = {};
+    task.rows.forEach(row => {
+      const eVec = getExpectedRow(row);
+      s.praxis.etInputs[activeTask][row.id] = eVec.map(v => v > 0 ? fmtShort(v) : "");
+    });
+    saveStore(s);
+    renderErgebnistabelle(false);
+    document.getElementById("checkETBtn").click();
+  };
+
+  document.getElementById("clearETBtn").onclick = () => {
+    if (!confirm("Alle Werte in dieser Ergebnistabelle leeren?")) return;
+    const s = getPraxisStore();
+    s.praxis.etInputs[activeTask] = {};
+    s.praxis.etRowStatus[activeTask] = {};
+    saveStore(s);
+    lastEditedRowId = focusRowId;
+    lastEditedColIdx = null;
+    renderErgebnistabelle(false);
+    getTask().rows.forEach(r => updateCardTransferBadge(r.id));
+    updateLauncherAndFab();
+  };
+
+  // Open / Close Popup bindings
+  document.getElementById("openETMainBtn").onclick = () => openETModal(null);
+  document.getElementById("openETFabBtn").onclick = () => openETModal(null);
+  document.getElementById("closeETModalBtn").onclick = closeETModal;
+  document.getElementById("closeETFooterBtn").onclick = closeETModal;
+  document.getElementById("etModalBackdrop").addEventListener("click", e => {
+    if (e.target.id === "etModalBackdrop") closeETModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && modalOpen) closeETModal();
+  });
+
+  // Task Switcher
+  document.querySelectorAll(".task-pill").forEach(b => {
+    b.onclick = () => {
+      activeTask = b.dataset.task;
+      focusRowId = null;
+      lastEditedRowId = null;
+      lastEditedColIdx = null;
+      onlyActiveRow = false;
+      renderAll();
+    };
+  });
+
+  initTheme();
+  renderAll();
+})();
+
+  </script>
+</body>
+</html>
