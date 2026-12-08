@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Praxis-Trainer: Buchungssätze &amp; Ergebnistabelle · ReWe Master-Quiz</title>
+  <title>Praxis-Trainer: Buchungssätze &amp; Pop-up Ergebnistabelle · ReWe Master-Quiz</title>
   <style>
 /* ReWe Master-Quiz — 8-Formate-Chaos-Engine Stylesheet */
 :root {
@@ -942,14 +942,226 @@ table.et-table tr.saldo-row td {
   padding: 7px 10px;
 }
 
+/* ===== v6 Pop-up Ergebnistabelle & Quick-Transfer Styles ===== */
+.launcher-card {
+  border: 1.5px solid var(--accent);
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%);
+  padding: 16px 18px;
+}
+.launcher-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.a2-hint {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: var(--warn-dim);
+  border: 1px dashed var(--warn);
+  font-size: 0.85rem;
+}
+
+.bs-transfer-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+}
+.bs-transfer-badge.filled {
+  background: var(--success-dim);
+  color: var(--success);
+  border-color: var(--success);
+}
+.bs-transfer-badge.neutral-info {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: rgba(56,189,248,0.35);
+}
+
+.bs-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Floating Quick-Open FAB */
+.et-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255,255,255,0.18);
+  background: var(--accent);
+  color: #06101c;
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.et-fab:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.et-fab:active { transform: scale(0.97); }
+.et-fab-count {
+  background: rgba(6, 16, 28, 0.18);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+/* Modal Backdrop & Dialog */
+.et-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(5, 8, 15, 0.76);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+.et-modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.et-modal-dialog {
+  width: 100%;
+  max-width: 1240px;
+  max-height: 92vh;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(14px) scale(0.985);
+  transition: transform 0.18s ease;
+}
+.et-modal-backdrop.open .et-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+.et-modal-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.et-modal-header h2 {
+  margin: 0;
+  font-size: 1.06rem;
+}
+.et-modal-header-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Active Buchungssatz Reference Strip inside Modal */
+.et-context-strip {
+  padding: 11px 18px;
+  background: var(--accent-dim);
+  border-bottom: 1px solid rgba(56,189,248,0.3);
+  flex-shrink: 0;
+}
+.et-context-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.et-context-text {
+  font-size: 0.87rem;
+  margin: 0 0 8px;
+  color: var(--text);
+}
+.et-typed-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.83rem;
+}
+.typed-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-variant-numeric: tabular-nums;
+}
+.typed-chip strong { color: var(--accent); }
+
+.et-modal-body {
+  padding: 14px 18px 18px;
+  overflow-y: auto;
+  flex: 1 1 auto;
+}
+
+.et-modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+/* Active highlighted row inside Ergebnistabelle */
+table.et-table tr.et-row-active td {
+  background: rgba(56, 189, 248, 0.10);
+}
+table.et-table tr.et-row-active td.sticky-col {
+  background: var(--surface-2);
+  border-left: 4px solid var(--accent);
+  color: var(--accent);
+}
+table.et-table tr.et-row-hidden {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .et-modal-backdrop { padding: 6px; }
+  .et-modal-dialog { max-height: 95vh; border-radius: 12px; }
+  .et-modal-header, .et-context-strip, .et-modal-body, .et-modal-footer { padding-left: 12px; padding-right: 12px; }
+  .et-fab { right: 12px; bottom: 12px; padding: 10px 14px; font-size: 0.84rem; }
+}
+
   </style>
 </head>
 <body>
   <div class="container-wide">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-kicker">ReWe Master-Quiz · Interaktive Klausur-Werkstatt</span>
-        <h1 class="brand-title">✍️ Praxis-Trainer: Buchungssätze &amp; Ergebnistabelle</h1>
+        <span class="brand-kicker">ReWe Master-Quiz v6 · Interaktive Klausur-Werkstatt</span>
+        <h1 class="brand-title">✍️ Praxis-Trainer: Buchungssätze &amp; Pop-up Ergebnistabelle</h1>
       </div>
       <div class="topbar-actions">
         <a href="./index.html" class="btn">← Zurück zum Quiz-Hub</a>
@@ -957,6 +1169,7 @@ table.et-table tr.saldo-row td {
       </div>
     </header>
 
+    <!-- Task Switcher -->
     <div class="task-switcher">
       <button type="button" class="task-pill active" data-task="a1">
         <strong>📘 Aufgabe I · Jahresabschluss (Arbeitsblatt HA)</strong>
@@ -968,6 +1181,7 @@ table.et-table tr.saldo-row td {
       </button>
     </div>
 
+    <!-- Collapsible Task Sheet Overview -->
     <details class="overview-box" open>
       <summary>
         <span id="overviewTitle">📄 Aufgabenblatt-Übersicht</span>
@@ -976,51 +1190,82 @@ table.et-table tr.saldo-row td {
       <div id="overviewBody"></div>
     </details>
 
-    <div class="subtabs" id="subtabsBar">
-      <button type="button" class="subtab-btn active" id="tabBS"></button>
-      <button type="button" class="subtab-btn" id="tabET"></button>
-    </div>
-
-    <section id="bsSection">
-      <div class="card" style="padding:16px 18px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
-          <div>
-            <h2 style="margin:0 0 3px;font-size:1.05rem;">Buchungssatz-Abtippmaske (mit fairer Selbstkontrolle)</h2>
-            <div class="small-muted" id="bsProgressText"></div>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn" id="revealAllBSBtn">Alle vergleichen</button>
-            <button type="button" class="btn" id="hideAllBSBtn">Alle ausblenden</button>
-            <button type="button" class="btn btn-danger" id="clearBSBtn">Eingaben leeren</button>
-          </div>
+    <!-- Status & Pop-up Launcher Card -->
+    <section class="card launcher-card">
+      <div class="launcher-row">
+        <div>
+          <h2 style="margin:0 0 4px;font-size:1.06rem;">Direkt-Workflow: Abtippen &amp; sofort ins Pop-up übertragen</h2>
+          <div class="small-muted" id="bsProgressText"></div>
+          <div class="small-muted" id="launcherETMeta" style="margin-top:2px;"></div>
         </div>
-        <div class="progress-track"><div class="progress-fill" id="bsProgressFill"></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="openETMainBtn" style="font-size:0.95rem;padding:11px 18px;">
+            📊 Ergebnistabelle öffnen (Pop-up)
+          </button>
+          <button type="button" class="btn" id="revealAllBSBtn">Alle vergleichen</button>
+          <button type="button" class="btn" id="hideAllBSBtn">Ausblenden</button>
+          <button type="button" class="btn btn-danger" id="clearBSBtn">Buchungssätze leeren</button>
+        </div>
       </div>
-
-      <div id="bsList"></div>
+      <div class="progress-track" style="margin-top:12px;"><div class="progress-fill" id="bsProgressFill"></div></div>
+      <div class="a2-hint hidden" id="a2HintBanner">
+        💡 <strong>Hinweis zu Aufgabe II:</strong> Hier liegen alle 14 Kontensalden bereits netto vor — du kannst direkt oben auf <strong>„📊 Ergebnistabelle öffnen (Pop-up)“</strong> klicken und die komplette Tabelle am Stück ausfüllen (oder optional unten erst die Buchungssätze üben).
+      </div>
     </section>
 
-    <section id="etSection" class="hidden">
-      <div class="card" style="padding:16px 18px;">
-        <div class="et-toolbar">
-          <div>
-            <h2 style="margin:0 0 3px;font-size:1.05rem;">Ergebnistabelle: Sachliche Kostenabgrenzung (GE / NE / KK / BE)</h2>
-            <div class="small-muted">Trage die Netto-Beträge der Erfolgskonten in die richtigen Spalten ein (leere Felder = 0 €). Auf dem Tablet seitlich wischen.</div>
+    <!-- Buchungssätze List -->
+    <section id="bsSection">
+      <div id="bsList"></div>
+    </section>
+  </div>
+
+  <!-- Floating Quick-Access Button -->
+  <button type="button" class="et-fab" id="openETFabBtn" title="Ergebnistabelle als Pop-up öffnen">
+    <span>📊 Ergebnistabelle</span>
+    <span class="et-fab-count" id="fabCount">0/20</span>
+  </button>
+
+  <!-- POP-UP MODAL: ERGEBNISTABELLE -->
+  <div class="et-modal-backdrop" id="etModalBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="etModalTitle">
+    <div class="et-modal-dialog">
+      <!-- Sticky Header -->
+      <div class="et-modal-header">
+        <div>
+          <h2 id="etModalTitle">📊 Ergebnistabelle (GE / NE / KK / BE)</h2>
+          <div class="small-muted">Netto-Erfolgskonten eintragen (leere Felder = 0 €) · Auf dem Tablet seitlich wischen</div>
+        </div>
+        <div class="et-modal-header-controls">
+          <div id="nr5ToggleWrap" style="display:flex;align-items:center;gap:6px;">
+            <label for="nr5ModeSelect" class="small-muted" style="font-weight:700;">Nr. 5 (USt):</label>
+            <select id="nr5ModeSelect" style="padding:6px 9px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:0.8rem;font-weight:600;">
+              <option value="neutral">Standard: erfolgsneutral (leer)</option>
+              <option value="ertrag">Variante: periodenfremder Ertrag (+850 €)</option>
+            </select>
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <div id="nr5ToggleWrap" style="display:flex;align-items:center;gap:6px;">
-              <label for="nr5ModeSelect" class="small-muted" style="font-weight:700;">Nr. 5 (USt):</label>
-              <select id="nr5ModeSelect" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font-size:0.82rem;font-weight:600;">
-                <option value="neutral">Standard: erfolgsneutral (leer)</option>
-                <option value="ertrag">Variante: periodenfremder Ertrag (+850 €)</option>
-              </select>
-            </div>
-            <button type="button" class="btn btn-primary" id="checkETBtn">✅ Tabelle prüfen &amp; Berichtigen</button>
-            <button type="button" class="btn" id="fillSolutionETBtn">📋 Musterlösung füllen</button>
-            <button type="button" class="btn btn-danger" id="clearETBtn">Leeren</button>
+          <button type="button" class="btn hidden" id="toggleFocusRowBtn" style="min-height:36px;padding:6px 11px;font-size:0.82rem;">
+            🔎 Nur diesen Fall zeigen
+          </button>
+          <button type="button" class="btn btn-danger" id="closeETModalBtn" style="min-height:36px;padding:6px 12px;font-size:0.86rem;">
+            ✕ Schließen
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Buchungssatz Reference Strip -->
+      <div class="et-context-strip hidden" id="etContextStrip">
+        <div class="et-context-top">
+          <strong style="font-size:0.9rem;color:var(--accent);" id="etContextLabel"></strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-mini" id="prevCaseBtn">← Vorheriger Fall</button>
+            <button type="button" class="btn-mini" id="nextCaseBtn">Nächster Fall →</button>
           </div>
         </div>
+        <p class="et-context-text" id="etContextText"></p>
+        <div class="et-typed-preview" id="etTypedPreview"></div>
+      </div>
 
+      <!-- Scrollable Table + Report Body -->
+      <div class="et-modal-body">
         <div class="et-scroll">
           <table class="et-table">
             <thead>
@@ -1069,7 +1314,17 @@ table.et-table tr.saldo-row td {
         <div class="feedback-formula" id="liveProbeBanner" style="margin-top:12px;"></div>
         <div id="etReport" class="report-card hidden"></div>
       </div>
-    </section>
+
+      <!-- Sticky Footer -->
+      <div class="et-modal-footer">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" id="checkETBtn">✅ Tabelle prüfen &amp; Berichtigen</button>
+          <button type="button" class="btn" id="fillSolutionETBtn">📋 Musterlösung füllen</button>
+          <button type="button" class="btn btn-danger" id="clearETBtn">Tabelle leeren</button>
+        </div>
+        <button type="button" class="btn" id="closeETFooterBtn">✓ Weiter buchen (ESC)</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -2618,8 +2873,10 @@ window.PRAXIS_DATA = {
   }
 
   let activeTask = "a1";
-  let activeTab = "bs";
   let revealedBS = {};
+  let modalOpen = false;
+  let focusRowId = null;     // row ID when opened from a specific Buchungssatz
+  let onlyActiveRow = false; // filter toggle inside modal
 
   function getTask() {
     return window.PRAXIS_DATA[activeTask];
@@ -2656,33 +2913,70 @@ window.PRAXIS_DATA = {
     saveStore(s);
   }
 
+  function getETMatrix(taskId) {
+    const s = getPraxisStore();
+    if (!s.praxis.etInputs[taskId]) s.praxis.etInputs[taskId] = {};
+    return s.praxis.etInputs[taskId];
+  }
+
+  function setETCell(taskId, rowId, colIdx, val) {
+    const s = getPraxisStore();
+    if (!s.praxis.etInputs[taskId]) s.praxis.etInputs[taskId] = {};
+    if (!s.praxis.etInputs[taskId][rowId]) s.praxis.etInputs[taskId][rowId] = ["", "", "", "", "", "", "", ""];
+    s.praxis.etInputs[taskId][rowId][colIdx] = val;
+    saveStore(s);
+  }
+
+  function isRowFilled(taskId, rowId) {
+    const mat = getETMatrix(taskId);
+    const vals = mat[rowId] || [];
+    return vals.some(v => Math.abs(parseDE(v)) > 0.005);
+  }
+
+  function getFilledRowCount(taskId) {
+    const task = window.PRAXIS_DATA[taskId];
+    return task.rows.filter(r => isRowFilled(taskId, r.id)).length;
+  }
+
+  function updateLauncherAndFab() {
+    const task = getTask();
+    const total = task.rows.length;
+    const filled = getFilledRowCount(activeTask);
+    const s = getPraxisStore().praxis;
+    const scoreBadge = s.etScore[activeTask] ? ` · Letzte Prüfung: ${s.etScore[activeTask]}` : "";
+
+    document.getElementById("fabCount").textContent = `${filled}/${total}`;
+    document.getElementById("launcherETMeta").innerHTML =
+      `Ergebnistabelle: <strong>${filled} / ${total} Zeilen</strong> befüllt${esc(scoreBadge)}`;
+
+    const a2Hint = document.getElementById("a2HintBanner");
+    if (activeTask === "a2") a2Hint.classList.remove("hidden");
+    else a2Hint.classList.add("hidden");
+  }
+
+  function updateCardTransferBadge(rowId) {
+    const el = document.getElementById(`trBadge_${rowId}`);
+    if (!el) return;
+    const st = getPraxisStore().praxis;
+    const filled = isRowFilled(activeTask, rowId);
+    if (filled) {
+      el.className = "bs-transfer-badge filled";
+      el.textContent = "📊 Tabelle: eingetragen ✓";
+    } else if (activeTask === "a1" && rowId === "5" && st.nr5Mode === "neutral") {
+      el.className = "bs-transfer-badge neutral-info";
+      el.textContent = "📊 Tabelle: leer (erfolgsneutral)";
+    } else {
+      el.className = "bs-transfer-badge";
+      el.textContent = "📊 Tabelle: offen";
+    }
+  }
+
   function renderAll() {
     const task = getTask();
 
     document.querySelectorAll(".task-pill").forEach(b => {
       b.classList.toggle("active", b.dataset.task === activeTask);
     });
-
-    const tabBS = document.getElementById("tabBS");
-    const tabET = document.getElementById("tabET");
-    if (activeTask === "a1") {
-      tabBS.textContent = "1. Buchungssätze abtippen (15 Fälle + 4 kalk. Kosten)";
-      tabET.textContent = "2. Ergebnistabelle prüfen (GE / NE / KK / BE)";
-    } else {
-      tabET.textContent = "1. Ergebnistabelle prüfen (GE / NE / KK / BE)";
-      tabBS.textContent = "2. Buchungssätze üben (optional · 16 Stück)";
-    }
-    tabBS.classList.toggle("active", activeTab === "bs");
-    tabET.classList.toggle("active", activeTab === "et");
-
-    const subtabsEl = document.getElementById("subtabsBar");
-    if (activeTask === "a2") {
-      subtabsEl.appendChild(tabET);
-      subtabsEl.appendChild(tabBS);
-    } else {
-      subtabsEl.appendChild(tabBS);
-      subtabsEl.appendChild(tabET);
-    }
 
     document.getElementById("overviewTitle").textContent = `📄 Aufgabenblatt-Übersicht: ${task.title}`;
     const listHtml = task.overviewItems.map(it => `<li>${esc(it)}</li>`).join("");
@@ -2691,11 +2985,8 @@ window.PRAXIS_DATA = {
       `<ol class="overview-list">${listHtml}</ol>` +
       `<div class="overview-kalk"><strong>Zusatzangaben (kalkulatorische Kosten):</strong>${kalkHtml}</div>`;
 
-    document.getElementById("bsSection").classList.toggle("hidden", activeTab !== "bs");
-    document.getElementById("etSection").classList.toggle("hidden", activeTab !== "et");
-
-    if (activeTab === "bs") renderBuchungssaetze();
-    else renderErgebnistabelle();
+    renderBuchungssaetze();
+    updateLauncherAndFab();
   }
 
   function updateBSProgressBar() {
@@ -2707,8 +2998,8 @@ window.PRAXIS_DATA = {
     const retryCount = task.buchungssaetze.filter(b => sc[b.id] === "retry").length;
     const pct = Math.round((okCount / total) * 100);
     document.getElementById("bsProgressText").innerHTML =
-      `Selbstkontrolle: <strong>${okCount} / ${total}</strong> passen (${pct} %) · ` +
-      `<span style="color:var(--warn);">${retryCount} zum Wiederholen markiert</span>`;
+      `Buchungssätze (Selbstkontrolle): <strong>${okCount} / ${total}</strong> passen (${pct} %) · ` +
+      `<span style="color:var(--warn);">${retryCount} zum Wiederholen</span>`;
     document.getElementById("bsProgressFill").style.width = pct + "%";
   }
 
@@ -2742,6 +3033,17 @@ window.PRAXIS_DATA = {
       : sc === "retry"
         ? `<span class="badge" style="background:var(--warn-dim);color:var(--warn);border-color:var(--warn);">⚠️ Nochmal üben</span>`
         : `<span class="badge badge-meta">Offen</span>`;
+
+    const filled = isRowFilled(activeTask, bs.id);
+    let trClass = "bs-transfer-badge";
+    let trText = "📊 Tabelle: offen";
+    if (filled) {
+      trClass = "bs-transfer-badge filled";
+      trText = "📊 Tabelle: eingetragen ✓";
+    } else if (activeTask === "a1" && bs.id === "5" && st.praxis.nr5Mode === "neutral") {
+      trClass = "bs-transfer-badge neutral-info";
+      trText = "📊 Tabelle: leer (erfolgsneutral)";
+    }
 
     const buildSideHtml = (sideName, sideKey, rows) => {
       const linesHtml = rows.map((r, i) => `
@@ -2818,7 +3120,10 @@ window.PRAXIS_DATA = {
           <strong style="font-size:1rem;">${esc(bs.label)}</strong>
           ${groupBadge}
         </div>
-        ${statusBadge}
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+          <span class="${trClass}" id="trBadge_${bs.id}">${trText}</span>
+          ${statusBadge}
+        </div>
       </div>
       <div class="bs-text">${esc(bs.text)}</div>
       <div class="bs-grid">
@@ -2833,9 +3138,14 @@ window.PRAXIS_DATA = {
               ? `⚖️ Soll = Haben: ${fmtDE(sollSum)} ✓`
               : `⚠️ Unausgeglichen · Soll: ${fmtDE(sollSum)} | Haben: ${fmtDE(habenSum)}`}
         </span>
-        <button type="button" class="btn btn-primary" style="min-height:38px;padding:7px 14px;font-size:0.86rem;" data-toggle-rev="${bs.id}">
-          ${isRev ? "Vergleich ausblenden" : "🔍 Mit Musterlösung vergleichen"}
-        </button>
+        <div class="bs-footer-actions">
+          <button type="button" class="btn btn-primary" style="min-height:38px;padding:7px 14px;font-size:0.86rem;" data-open-et="${bs.id}">
+            📊 In Tabelle übertragen
+          </button>
+          <button type="button" class="btn" style="min-height:38px;padding:7px 14px;font-size:0.86rem;" data-toggle-rev="${bs.id}">
+            ${isRev ? "Vergleich ausblenden" : "🔍 Musterlösung"}
+          </button>
+        </div>
       </div>
       ${compareHtml}`;
 
@@ -2850,6 +3160,7 @@ window.PRAXIS_DATA = {
     updateBSProgressBar();
   }
 
+  // Delegated Buchungssatz input & button events
   document.getElementById("bsList").addEventListener("input", e => {
     const el = e.target;
     if (!el.dataset || !el.dataset.bs) return;
@@ -2879,7 +3190,9 @@ window.PRAXIS_DATA = {
     const btn = e.target.closest("button");
     if (!btn) return;
     const task = getTask();
-    if (btn.dataset.add) {
+    if (btn.dataset.openEt) {
+      openETModal(btn.dataset.openEt);
+    } else if (btn.dataset.add) {
       const bsId = btn.dataset.add;
       const side = btn.dataset.side;
       updateBSInput(activeTask, bsId, obj => obj[side].push({ konto: "", betrag: "" }));
@@ -2934,24 +3247,82 @@ window.PRAXIS_DATA = {
     renderBuchungssaetze();
   };
 
-  function getETMatrix(taskId) {
-    const s = getPraxisStore();
-    if (!s.praxis.etInputs[taskId]) s.praxis.etInputs[taskId] = {};
-    return s.praxis.etInputs[taskId];
+  // ===========================================================================
+  // POP-UP ERGEBNISTABELLE & REGEL-PRÜFER
+  // ===========================================================================
+  function renderContextStrip() {
+    const strip = document.getElementById("etContextStrip");
+    const focusToggleBtn = document.getElementById("toggleFocusRowBtn");
+    const task = getTask();
+
+    if (!focusRowId) {
+      strip.classList.add("hidden");
+      focusToggleBtn.classList.add("hidden");
+      onlyActiveRow = false;
+      return;
+    }
+
+    const bsIdx = task.buchungssaetze.findIndex(b => b.id === focusRowId);
+    const bs = task.buchungssaetze[bsIdx];
+    if (!bs) {
+      strip.classList.add("hidden");
+      focusToggleBtn.classList.add("hidden");
+      return;
+    }
+
+    strip.classList.remove("hidden");
+    focusToggleBtn.classList.remove("hidden");
+    focusToggleBtn.textContent = onlyActiveRow ? "📋 Alle Zeilen zeigen" : "🔎 Nur diesen Fall zeigen";
+
+    const inp = ensureBSInput(activeTask, bs.id);
+    const sollFilled = inp.soll.filter(r => r.konto.trim() || parseDE(r.betrag) > 0);
+    const habenFilled = inp.haben.filter(r => r.konto.trim() || parseDE(r.betrag) > 0);
+
+    let typedHtml = "";
+    if (sollFilled.length === 0 && habenFilled.length === 0) {
+      typedHtml = `<span class="small-muted">ℹ️ Für <strong>${esc(bs.label)}</strong> hast du im Buchungssatz noch nichts eingetippt — du kannst die Beträge trotzdem direkt unten in die markierte Zeile eintragen.</span>`;
+    } else {
+      const sChips = sollFilled.map(r => `<span class="typed-chip"><strong>Soll:</strong> ${esc(r.konto || "Konto")} · <strong>${fmtDE(parseDE(r.betrag))}</strong></span>`).join("");
+      const hChips = habenFilled.map(r => `<span class="typed-chip"><strong>Haben:</strong> ${esc(r.konto || "Konto")} · <strong>${fmtDE(parseDE(r.betrag))}</strong></span>`).join("");
+      typedHtml = `${sChips}<span class="small-muted" style="font-weight:800;">an</span>${hChips}`;
+    }
+
+    document.getElementById("etContextLabel").textContent = `Übertrag für ${bs.label} (${bsIdx + 1} / ${task.buchungssaetze.length})`;
+    document.getElementById("etContextText").textContent = bs.text;
+    document.getElementById("etTypedPreview").innerHTML = typedHtml;
+    document.getElementById("prevCaseBtn").disabled = bsIdx <= 0;
+    document.getElementById("nextCaseBtn").disabled = bsIdx >= task.buchungssaetze.length - 1;
   }
 
-  function setETCell(taskId, rowId, colIdx, val) {
-    const s = getPraxisStore();
-    if (!s.praxis.etInputs[taskId]) s.praxis.etInputs[taskId] = {};
-    if (!s.praxis.etInputs[taskId][rowId]) s.praxis.etInputs[taskId][rowId] = ["", "", "", "", "", "", "", ""];
-    s.praxis.etInputs[taskId][rowId][colIdx] = val;
-    saveStore(s);
+  function applyRowFocusVisuals(shouldScrollAndFocus) {
+    const task = getTask();
+    task.rows.forEach(row => {
+      const tr = document.getElementById(`etRow_${row.id}`);
+      if (!tr) return;
+      const isAct = focusRowId && row.id === focusRowId;
+      tr.classList.toggle("et-row-active", !!isAct);
+      tr.classList.toggle("et-row-hidden", !!(focusRowId && onlyActiveRow && !isAct));
+    });
+
+    if (shouldScrollAndFocus && focusRowId) {
+      const tr = document.getElementById(`etRow_${focusRowId}`);
+      if (tr) {
+        setTimeout(() => {
+          tr.scrollIntoView({ behavior: "smooth", block: "center" });
+          // Focus first input of that row nicely (only on non-touch or gently)
+          const firstInp = tr.querySelector("input.et-cell");
+          if (firstInp && window.innerWidth > 768) firstInp.focus();
+        }, 120);
+      }
+    }
   }
 
-  function renderErgebnistabelle() {
+  function renderErgebnistabelle(shouldScroll) {
     const task = getTask();
     const mat = getETMatrix(activeTask);
     const st = getPraxisStore().praxis;
+
+    document.getElementById("etModalTitle").textContent = `📊 Ergebnistabelle — ${activeTask === "a1" ? "Aufgabe I (Jahresabschluss)" : "Aufgabe II (Monatsabschluss)"}`;
 
     const nr5Wrap = document.getElementById("nr5ToggleWrap");
     if (activeTask === "a1") {
@@ -2980,7 +3351,29 @@ window.PRAXIS_DATA = {
     });
 
     document.getElementById("etReport").classList.add("hidden");
+    renderContextStrip();
+    applyRowFocusVisuals(!!shouldScroll);
     recalcLiveSums();
+  }
+
+  function openETModal(rowId = null) {
+    focusRowId = rowId;
+    if (!rowId) onlyActiveRow = false;
+    modalOpen = true;
+    renderErgebnistabelle(true);
+    const backdrop = document.getElementById("etModalBackdrop");
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeETModal() {
+    modalOpen = false;
+    const backdrop = document.getElementById("etModalBackdrop");
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    updateLauncherAndFab();
   }
 
   function recalcLiveSums() {
@@ -3017,12 +3410,16 @@ window.PRAXIS_DATA = {
   document.getElementById("etBody").addEventListener("input", e => {
     const el = e.target;
     if (!el.classList.contains("et-cell")) return;
-    setETCell(activeTask, el.dataset.row, Number(el.dataset.col), el.value);
-    const td = document.getElementById(`etCell_${el.dataset.row}_${el.dataset.col}`);
+    const rId = el.dataset.row;
+    const cIdx = Number(el.dataset.col);
+    setETCell(activeTask, rId, cIdx, el.value);
+    const td = document.getElementById(`etCell_${rId}_${cIdx}`);
     if (td) td.classList.remove("cell-ok", "cell-err");
-    const hint = document.getElementById(`etHint_${el.dataset.row}_${el.dataset.col}`);
+    const hint = document.getElementById(`etHint_${rId}_${cIdx}`);
     if (hint) hint.classList.add("hidden");
     recalcLiveSums();
+    updateCardTransferBadge(rId);
+    updateLauncherAndFab();
   });
 
   document.getElementById("nr5ModeSelect").onchange = e => {
@@ -3030,6 +3427,32 @@ window.PRAXIS_DATA = {
     s.praxis.nr5Mode = e.target.value;
     saveStore(s);
     document.getElementById("etReport").classList.add("hidden");
+    updateCardTransferBadge("5");
+  };
+
+  document.getElementById("toggleFocusRowBtn").onclick = () => {
+    onlyActiveRow = !onlyActiveRow;
+    renderContextStrip();
+    applyRowFocusVisuals(true);
+  };
+
+  document.getElementById("prevCaseBtn").onclick = () => {
+    const task = getTask();
+    const idx = task.buchungssaetze.findIndex(b => b.id === focusRowId);
+    if (idx > 0) {
+      focusRowId = task.buchungssaetze[idx - 1].id;
+      renderContextStrip();
+      applyRowFocusVisuals(true);
+    }
+  };
+  document.getElementById("nextCaseBtn").onclick = () => {
+    const task = getTask();
+    const idx = task.buchungssaetze.findIndex(b => b.id === focusRowId);
+    if (idx >= 0 && idx < task.buchungssaetze.length - 1) {
+      focusRowId = task.buchungssaetze[idx + 1].id;
+      renderContextStrip();
+      applyRowFocusVisuals(true);
+    }
   };
 
   function describeEntry(vec) {
@@ -3080,10 +3503,7 @@ window.PRAXIS_DATA = {
     }
 
     if (row.kind === "kk_ersatz" && (uVec[6] > 0 || uVec[7] > 0)) {
-      return {
-        badge: "Regel 4: Anderskosten – Keine Doppelzählung im BE!",
-        detail: row.ruleText
-      };
+      return { badge: "Regel 4: Anderskosten – Keine Doppelzählung im BE!", detail: row.ruleText };
     }
 
     if ((row.kind === "ne_aufw" || row.kind === "ne_ertr") && (uVec[6] > 0 || uVec[7] > 0)) {
@@ -3118,6 +3538,13 @@ window.PRAXIS_DATA = {
   }
 
   document.getElementById("checkETBtn").onclick = () => {
+    // When checking the full table, automatically show all rows so all red/green marks are visible
+    if (onlyActiveRow) {
+      onlyActiveRow = false;
+      renderContextStrip();
+      applyRowFocusVisuals(false);
+    }
+
     const task = getTask();
     const mat = getETMatrix(activeTask);
     let okRows = 0;
@@ -3167,6 +3594,7 @@ window.PRAXIS_DATA = {
     const s = getPraxisStore();
     s.praxis.etScore[activeTask] = `${okRows}/${totalRows} Zeilen ✓`;
     saveStore(s);
+    updateLauncherAndFab();
 
     const calcSal = arr => [
       Math.round((arr[1] - arr[0]) * 100) / 100,
@@ -3242,7 +3670,8 @@ window.PRAXIS_DATA = {
       s.praxis.etInputs[activeTask][row.id] = eVec.map(v => v > 0 ? fmtShort(v) : "");
     });
     saveStore(s);
-    renderErgebnistabelle();
+    renderErgebnistabelle(false);
+    task.rows.forEach(r => updateCardTransferBadge(r.id));
     document.getElementById("checkETBtn").click();
   };
 
@@ -3251,18 +3680,32 @@ window.PRAXIS_DATA = {
     const s = getPraxisStore();
     s.praxis.etInputs[activeTask] = {};
     saveStore(s);
-    renderErgebnistabelle();
+    renderErgebnistabelle(false);
+    getTask().rows.forEach(r => updateCardTransferBadge(r.id));
+    updateLauncherAndFab();
   };
 
+  // Open / Close Popup bindings
+  document.getElementById("openETMainBtn").onclick = () => openETModal(null);
+  document.getElementById("openETFabBtn").onclick = () => openETModal(null);
+  document.getElementById("closeETModalBtn").onclick = closeETModal;
+  document.getElementById("closeETFooterBtn").onclick = closeETModal;
+  document.getElementById("etModalBackdrop").addEventListener("click", e => {
+    if (e.target.id === "etModalBackdrop") closeETModal();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && modalOpen) closeETModal();
+  });
+
+  // Task Switcher
   document.querySelectorAll(".task-pill").forEach(b => {
     b.onclick = () => {
       activeTask = b.dataset.task;
-      activeTab = window.PRAXIS_DATA[activeTask].defaultTab;
+      focusRowId = null;
+      onlyActiveRow = false;
       renderAll();
     };
   });
-  document.getElementById("tabBS").onclick = () => { activeTab = "bs"; renderAll(); };
-  document.getElementById("tabET").onclick = () => { activeTab = "et"; renderAll(); };
 
   initTheme();
   renderAll();

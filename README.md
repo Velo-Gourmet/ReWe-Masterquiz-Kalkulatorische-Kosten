@@ -1,4 +1,4 @@
-# ReWe Master-Quiz v5 — NIGHTMARE / KLON-EDITION (228 Fragen + Praxis-Trainer)
+# ReWe Master-Quiz v6 — NIGHTMARE / KLON-EDITION (228 Fragen + Praxis-Trainer)
 
 100 % eigenständiges GitHub-Pages-Paket (**nur 6 reine HTML-Dateien**, keine `.js`- oder `.css`-Uploads nötig).
 
@@ -17,3 +17,7 @@
 
 ## Dateien zum Hochladen auf GitHub (nur diese 6 HTML-Dateien!)
 `index.html`, `praxis.html`, `teil1.html`, `teil2.html`, `teil3.html`, `teil4.html`
+
+## Neu in v6 (Pop-up Ergebnistabelle)
+- In `praxis.html` öffnet sich die **Ergebnistabelle (GE / NE / KK / BE)** jetzt direkt als **Pop-up** über jeden einzelnen Buchungssatz (`📊 In Tabelle übertragen`) oder jederzeit über den schwebenden Button unten rechts.
+- Oben im Pop-up werden deine selbst abgetippten **Soll-/Haben-Werte** eingeblendet, die passende Tabellenzeile automatisch hervorgehoben und ein optionaler Fokus-Filter (*Nur diesen Fall zeigen*) sowie *Vorheriger/Nächster Fall* bereitgestellt.
